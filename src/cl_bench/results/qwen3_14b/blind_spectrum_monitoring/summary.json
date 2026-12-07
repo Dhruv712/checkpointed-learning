@@ -1,0 +1,104 @@
+[
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "stateless",
+    "model": "Qwen/Qwen3-14B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2194,
+    "raw_gain_g": 0.0,
+    "normalized_gain_pct": 0.0,
+    "general_control_kl_div": 0.0,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2191,
+      "Stage 2: Mixed Drift (31-60)": 0.2175,
+      "Stage 3: Full Grid (61-90)": 0.2216
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "stateful_icl",
+    "model": "Qwen/Qwen3-14B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2647,
+    "raw_gain_g": 0.0453,
+    "normalized_gain_pct": 5.8,
+    "general_control_kl_div": 0.0,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2766,
+      "Stage 2: Mixed Drift (31-60)": 0.2734,
+      "Stage 3: Full Grid (61-90)": 0.2441
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "icl_notepad",
+    "model": "Qwen/Qwen3-14B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2482,
+    "raw_gain_g": 0.0288,
+    "normalized_gain_pct": 3.69,
+    "general_control_kl_div": 0.0,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2767,
+      "Stage 2: Mixed Drift (31-60)": 0.2433,
+      "Stage 3: Full Grid (61-90)": 0.2247
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "online_sft_full",
+    "model": "Qwen/Qwen3-14B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2694,
+    "raw_gain_g": 0.05,
+    "normalized_gain_pct": 6.41,
+    "general_control_kl_div": 0.0606,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2813,
+      "Stage 2: Mixed Drift (31-60)": 0.2796,
+      "Stage 3: Full Grid (61-90)": 0.2472
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "online_rep_align_nullspace",
+    "model": "Qwen/Qwen3-14B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2565,
+    "raw_gain_g": 0.0371,
+    "normalized_gain_pct": 4.75,
+    "general_control_kl_div": 0.0038,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2451,
+      "Stage 2: Mixed Drift (31-60)": 0.2632,
+      "Stage 3: Full Grid (61-90)": 0.2613
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "online_rep_align_neurogenesis",
+    "model": "Qwen/Qwen3-14B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2484,
+    "raw_gain_g": 0.029,
+    "normalized_gain_pct": 3.72,
+    "general_control_kl_div": 0.0093,
+    "neuro_branches_spawned": 2,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2299,
+      "Stage 2: Mixed Drift (31-60)": 0.2617,
+      "Stage 3: Full Grid (61-90)": 0.2537
+    }
+  }
+]

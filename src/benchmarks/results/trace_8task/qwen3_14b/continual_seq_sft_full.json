@@ -1,0 +1,166 @@
+{
+  "benchmark": "trace_8task",
+  "method": "seq_sft_full",
+  "model": "Qwen/Qwen3-14B",
+  "train_per_task": 60,
+  "epochs_per_task": 6,
+  "acquisition_macro_D": 54.41,
+  "final_macro_score_P": 49.24,
+  "average_forgetting_F": 5.9,
+  "backward_transfer_BWT": -5.9,
+  "final_general_control_kl_div": 0.556,
+  "final_macro_routing_acc": null,
+  "oracle_final_macro_score_P": null,
+  "oracle_routing_gap": null,
+  "diagonal_task_scores": {
+    "c_stance": 60.0,
+    "fomc": 40.0,
+    "meetingbank": 30.03,
+    "py150": 55.54,
+    "scienceqa": 87.5,
+    "numglue_cm": 65.0,
+    "numglue_ds": 52.5,
+    "20minuten": 44.72
+  },
+  "final_task_scores": {
+    "c_stance": 32.5,
+    "fomc": 30.0,
+    "meetingbank": 20.3,
+    "py150": 61.44,
+    "scienceqa": 90.0,
+    "numglue_cm": 62.5,
+    "numglue_ds": 52.5,
+    "20minuten": 44.72
+  },
+  "forgetting_by_task": {
+    "c_stance": 27.5,
+    "fomc": 10.0,
+    "meetingbank": 9.73,
+    "py150": -5.9,
+    "scienceqa": -2.5,
+    "numglue_cm": 2.5,
+    "numglue_ds": 0.0
+  },
+  "oracle_task_scores": null,
+  "stages": [
+    {
+      "observed_macro_score": 60.0,
+      "task_scores": {
+        "c_stance": 60.0
+      },
+      "oracle_task_scores": null,
+      "oracle_macro_score": null,
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.0969,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 1,
+      "taught_task": "c_stance"
+    },
+    {
+      "observed_macro_score": 40.0,
+      "task_scores": {
+        "fomc": 40.0
+      },
+      "oracle_task_scores": null,
+      "oracle_macro_score": null,
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.5198,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 2,
+      "taught_task": "fomc"
+    },
+    {
+      "observed_macro_score": 30.03,
+      "task_scores": {
+        "meetingbank": 30.03
+      },
+      "oracle_task_scores": null,
+      "oracle_macro_score": null,
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.5851,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 3,
+      "taught_task": "meetingbank"
+    },
+    {
+      "observed_macro_score": 55.54,
+      "task_scores": {
+        "py150": 55.54
+      },
+      "oracle_task_scores": null,
+      "oracle_macro_score": null,
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.6101,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 4,
+      "taught_task": "py150"
+    },
+    {
+      "observed_macro_score": 87.5,
+      "task_scores": {
+        "scienceqa": 87.5
+      },
+      "oracle_task_scores": null,
+      "oracle_macro_score": null,
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.6745,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 5,
+      "taught_task": "scienceqa"
+    },
+    {
+      "observed_macro_score": 65.0,
+      "task_scores": {
+        "numglue_cm": 65.0
+      },
+      "oracle_task_scores": null,
+      "oracle_macro_score": null,
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.7571,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 6,
+      "taught_task": "numglue_cm"
+    },
+    {
+      "observed_macro_score": 52.5,
+      "task_scores": {
+        "numglue_ds": 52.5
+      },
+      "oracle_task_scores": null,
+      "oracle_macro_score": null,
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.5919,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 7,
+      "taught_task": "numglue_ds"
+    },
+    {
+      "observed_macro_score": 49.24,
+      "task_scores": {
+        "c_stance": 32.5,
+        "fomc": 30.0,
+        "meetingbank": 20.3,
+        "py150": 61.44,
+        "scienceqa": 90.0,
+        "numglue_cm": 62.5,
+        "numglue_ds": 52.5,
+        "20minuten": 44.72
+      },
+      "oracle_task_scores": null,
+      "oracle_macro_score": null,
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.556,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 8,
+      "taught_task": "20minuten"
+    }
+  ]
+}

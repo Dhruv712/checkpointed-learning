@@ -1,0 +1,106 @@
+[
+  {
+    "method": "seq_sft",
+    "model": "Qwen/Qwen3-4B",
+    "final_avg_test_hit_rate": 0.23,
+    "final_shift_cosine": 0.0903,
+    "mean_plasticity_diagonal_hit_rate": 0.3736,
+    "mean_backward_forgetting": 0.1795,
+    "final_near_control_hit_rate": 0.4534,
+    "final_far_control_hit_rate": 0.64,
+    "final_near_control_kl_div": 1.1557,
+    "final_far_control_kl_div": 0.6286,
+    "diagonal_hit_rates": [
+      0.0835,
+      0.393,
+      0.425,
+      0.35,
+      0.6165
+    ],
+    "final_scenario_hit_rates": [
+      0.0835,
+      0.25,
+      0.2,
+      0.0,
+      0.6165
+    ]
+  },
+  {
+    "method": "seq_rep_align_naive",
+    "model": "Qwen/Qwen3-4B",
+    "final_avg_test_hit_rate": 0.2183,
+    "final_shift_cosine": 0.8351,
+    "mean_plasticity_diagonal_hit_rate": 0.4846,
+    "mean_backward_forgetting": 0.3329,
+    "final_near_control_hit_rate": 0.4866,
+    "final_far_control_hit_rate": 0.5666,
+    "final_near_control_kl_div": 0.7716,
+    "final_far_control_kl_div": 0.4897,
+    "diagonal_hit_rates": [
+      0.6665,
+      0.548,
+      0.3,
+      0.475,
+      0.4335
+    ],
+    "final_scenario_hit_rates": [
+      0.1665,
+      0.1665,
+      0.325,
+      0.0,
+      0.4335
+    ]
+  },
+  {
+    "method": "seq_rep_align_nullspace",
+    "model": "Qwen/Qwen3-4B",
+    "final_avg_test_hit_rate": 0.3859,
+    "final_shift_cosine": 0.8763,
+    "mean_plasticity_diagonal_hit_rate": 0.4429,
+    "mean_backward_forgetting": 0.0713,
+    "final_near_control_hit_rate": 0.4766,
+    "final_far_control_hit_rate": 0.5,
+    "final_near_control_kl_div": 0.7623,
+    "final_far_control_kl_div": 0.4484,
+    "diagonal_hit_rates": [
+      0.5,
+      0.7145,
+      0.425,
+      0.225,
+      0.35
+    ],
+    "final_scenario_hit_rates": [
+      0.6665,
+      0.238,
+      0.55,
+      0.125,
+      0.35
+    ]
+  },
+  {
+    "method": "seq_rep_align_neurogenesis",
+    "model": "Qwen/Qwen3-4B",
+    "final_avg_test_hit_rate": 0.5983,
+    "final_shift_cosine": 0.8704,
+    "mean_plasticity_diagonal_hit_rate": 0.5983,
+    "mean_backward_forgetting": 0.0,
+    "final_near_control_hit_rate": 0.5666,
+    "final_far_control_hit_rate": 0.6334,
+    "final_near_control_kl_div": 0.5409,
+    "final_far_control_kl_div": 0.0,
+    "diagonal_hit_rates": [
+      1.0,
+      0.5,
+      0.55,
+      0.225,
+      0.7165
+    ],
+    "final_scenario_hit_rates": [
+      1.0,
+      0.5,
+      0.55,
+      0.225,
+      0.7165
+    ]
+  }
+]

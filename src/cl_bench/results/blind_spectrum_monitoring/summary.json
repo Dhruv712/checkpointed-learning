@@ -1,0 +1,138 @@
+[
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "stateless",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2194,
+    "raw_gain_g": 0.0,
+    "normalized_gain_pct": 0.0,
+    "general_control_kl_div": 0.0,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2191,
+      "Stage 2: Mixed Drift (31-60)": 0.2175,
+      "Stage 3: Full Grid (61-90)": 0.2215
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "stateful_icl",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2374,
+    "raw_gain_g": 0.018,
+    "normalized_gain_pct": 2.31,
+    "general_control_kl_div": 0.0,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2434,
+      "Stage 2: Mixed Drift (31-60)": 0.2394,
+      "Stage 3: Full Grid (61-90)": 0.2294
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "icl_notepad",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2533,
+    "raw_gain_g": 0.0339,
+    "normalized_gain_pct": 4.34,
+    "general_control_kl_div": 0.0,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2761,
+      "Stage 2: Mixed Drift (31-60)": 0.2498,
+      "Stage 3: Full Grid (61-90)": 0.2339
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "online_sft_full",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.269,
+    "raw_gain_g": 0.0496,
+    "normalized_gain_pct": 6.35,
+    "general_control_kl_div": 0.4671,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2778,
+      "Stage 2: Mixed Drift (31-60)": 0.28,
+      "Stage 3: Full Grid (61-90)": 0.2491
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "online_rep_align_nullspace",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2337,
+    "raw_gain_g": 0.0143,
+    "normalized_gain_pct": 1.83,
+    "general_control_kl_div": 0.0113,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2283,
+      "Stage 2: Mixed Drift (31-60)": 0.2386,
+      "Stage 3: Full Grid (61-90)": 0.2344
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "online_rep_align_neurogenesis",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2234,
+    "raw_gain_g": 0.004,
+    "normalized_gain_pct": 0.51,
+    "general_control_kl_div": 0.0133,
+    "neuro_branches_spawned": 4,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2268,
+      "Stage 2: Mixed Drift (31-60)": 0.213,
+      "Stage 3: Full Grid (61-90)": 0.2302
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "cls_notepad_nullspace",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2667,
+    "raw_gain_g": 0.0473,
+    "normalized_gain_pct": 6.06,
+    "general_control_kl_div": 0.0198,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2829,
+      "Stage 2: Mixed Drift (31-60)": 0.272,
+      "Stage 3: Full Grid (61-90)": 0.245
+    }
+  },
+  {
+    "task": "blind_spectrum_monitoring",
+    "method": "cls_notepad_neurogenesis",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.2194,
+    "stateful_reward_r_sf": 0.2598,
+    "raw_gain_g": 0.0404,
+    "normalized_gain_pct": 5.18,
+    "general_control_kl_div": 0.0147,
+    "neuro_branches_spawned": 2,
+    "stage_rewards": {
+      "Stage 1: Wideband (1-30)": 0.2901,
+      "Stage 2: Mixed Drift (31-60)": 0.2555,
+      "Stage 3: Full Grid (61-90)": 0.2339
+    }
+  }
+]

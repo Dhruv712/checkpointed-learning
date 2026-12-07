@@ -1,0 +1,199 @@
+{
+  "benchmark": "cl_5task",
+  "model": "Qwen/Qwen3-4B",
+  "num_tasks_T": 5,
+  "num_clusters_K": 4,
+  "min_merge_sim_cutoff": 0.25,
+  "replay_per_task": 12,
+  "sleep_epochs": 5,
+  "parameter_budget_layer_ranks": {
+    "wake_neurogenesis_calibrated": 1080,
+    "sleep_1a_pure_midlayer": 800,
+    "sleep_1a_compression_pct": 25.9,
+    "sleep_1b_split_cortex_readout": 820,
+    "sleep_1b_compression_pct": 24.1
+  },
+  "discovered_clusters": {
+    "cluster_1": {
+      "member_adapters": [
+        "task_1"
+      ],
+      "member_tasks": [
+        "dbpedia"
+      ]
+    },
+    "cluster_2": {
+      "member_adapters": [
+        "task_3"
+      ],
+      "member_tasks": [
+        "yahoo"
+      ]
+    },
+    "cluster_3": {
+      "member_adapters": [
+        "task_4"
+      ],
+      "member_tasks": [
+        "agnews"
+      ]
+    },
+    "cluster_4": {
+      "member_adapters": [
+        "task_2",
+        "task_5"
+      ],
+      "member_tasks": [
+        "amazon",
+        "yelp"
+      ]
+    }
+  },
+  "merge_history": [
+    {
+      "merged_adapters": [
+        "task_2",
+        "task_5"
+      ],
+      "merged_tasks": [
+        "amazon",
+        "yelp"
+      ],
+      "mean_cosine_sim": 0.7628
+    }
+  ],
+  "periodic_cycle1_midstream_sleep": {
+    "after_task_stage": 2,
+    "observed_tasks": [
+      "dbpedia",
+      "amazon"
+    ],
+    "wake_branches_before_night1": 2,
+    "night1_piles_after_sleep": 2,
+    "night1_clusters": [
+      [
+        "dbpedia"
+      ],
+      [
+        "amazon"
+      ]
+    ],
+    "night1_merges": []
+  },
+  "wake_pre_sleep_neurogenesis_calibrated": {
+    "final_macro_score_P": 73.6,
+    "macro_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 58.0,
+      "yahoo": 68.0,
+      "agnews": 78.0,
+      "yelp": 66.0
+    }
+  },
+  "sleep_1a_pure_midlayer_2a_many_to_one": {
+    "final_macro_score_P": 71.6,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 58.0,
+      "yahoo": 64.0,
+      "agnews": 76.0,
+      "yelp": 62.0
+    }
+  },
+  "sleep_1a_pure_midlayer_2b_merged_centroids": {
+    "final_macro_score_P": 71.6,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 58.0,
+      "yahoo": 64.0,
+      "agnews": 76.0,
+      "yelp": 62.0
+    }
+  },
+  "sleep_1a_pure_midlayer_oracle": {
+    "final_macro_score_P": 71.6,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 58.0,
+      "yahoo": 64.0,
+      "agnews": 76.0,
+      "yelp": 62.0
+    }
+  },
+  "sleep_1b_split_cortex_readout_2a_many_to_one": {
+    "final_macro_score_P": 72.0,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 60.0,
+      "yahoo": 64.0,
+      "agnews": 78.0,
+      "yelp": 60.0
+    }
+  },
+  "sleep_1b_split_cortex_readout_2b_merged_centroids": {
+    "final_macro_score_P": 72.0,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 60.0,
+      "yahoo": 64.0,
+      "agnews": 78.0,
+      "yelp": 60.0
+    }
+  },
+  "sleep_1b_split_cortex_readout_oracle": {
+    "final_macro_score_P": 72.0,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 60.0,
+      "yahoo": 64.0,
+      "agnews": 78.0,
+      "yelp": 60.0
+    }
+  },
+  "periodic_2cycle_sleep_1a_2a": {
+    "final_macro_score_P": 71.6,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 58.0,
+      "yahoo": 64.0,
+      "agnews": 76.0,
+      "yelp": 62.0
+    }
+  },
+  "periodic_2cycle_sleep_1b_2a": {
+    "final_macro_score_P": 72.0,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 60.0,
+      "yahoo": 64.0,
+      "agnews": 78.0,
+      "yelp": 60.0
+    }
+  }
+}

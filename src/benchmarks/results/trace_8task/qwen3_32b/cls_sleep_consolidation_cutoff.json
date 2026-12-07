@@ -1,0 +1,263 @@
+{
+  "benchmark": "trace_8task",
+  "model": "Qwen/Qwen3-32B",
+  "num_tasks_T": 8,
+  "num_clusters_K": 6,
+  "min_merge_sim_cutoff": 0.25,
+  "replay_per_task": 12,
+  "sleep_epochs": 5,
+  "parameter_budget_layer_ranks": {
+    "wake_neurogenesis_calibrated": 3072,
+    "sleep_1a_pure_midlayer": 2208,
+    "sleep_1a_compression_pct": 28.1,
+    "sleep_1b_split_cortex_readout": 2240,
+    "sleep_1b_compression_pct": 27.1
+  },
+  "discovered_clusters": {
+    "cluster_1": {
+      "member_adapters": [
+        "task_3"
+      ],
+      "member_tasks": [
+        "meetingbank"
+      ]
+    },
+    "cluster_2": {
+      "member_adapters": [
+        "task_4"
+      ],
+      "member_tasks": [
+        "py150"
+      ]
+    },
+    "cluster_3": {
+      "member_adapters": [
+        "task_5"
+      ],
+      "member_tasks": [
+        "scienceqa"
+      ]
+    },
+    "cluster_4": {
+      "member_adapters": [
+        "task_8"
+      ],
+      "member_tasks": [
+        "20minuten"
+      ]
+    },
+    "cluster_5": {
+      "member_adapters": [
+        "task_6",
+        "task_7"
+      ],
+      "member_tasks": [
+        "numglue_cm",
+        "numglue_ds"
+      ]
+    },
+    "cluster_6": {
+      "member_adapters": [
+        "task_1",
+        "task_2"
+      ],
+      "member_tasks": [
+        "c_stance",
+        "fomc"
+      ]
+    }
+  },
+  "merge_history": [
+    {
+      "merged_adapters": [
+        "task_6",
+        "task_7"
+      ],
+      "merged_tasks": [
+        "numglue_cm",
+        "numglue_ds"
+      ],
+      "mean_cosine_sim": 0.6312
+    },
+    {
+      "merged_adapters": [
+        "task_1",
+        "task_2"
+      ],
+      "merged_tasks": [
+        "c_stance",
+        "fomc"
+      ],
+      "mean_cosine_sim": 0.4035
+    }
+  ],
+  "periodic_cycle1_midstream_sleep": {
+    "after_task_stage": 4,
+    "observed_tasks": [
+      "c_stance",
+      "fomc",
+      "meetingbank",
+      "py150"
+    ],
+    "wake_branches_before_night1": 4,
+    "night1_piles_after_sleep": 4,
+    "night1_clusters": [
+      [
+        "c_stance"
+      ],
+      [
+        "fomc"
+      ],
+      [
+        "meetingbank"
+      ],
+      [
+        "py150"
+      ]
+    ],
+    "night1_merges": []
+  },
+  "wake_pre_sleep_neurogenesis_calibrated": {
+    "final_macro_score_P": 60.92,
+    "macro_routing_acc_pct": 99.38,
+    "general_control_kl_div": 0.0374,
+    "task_scores": {
+      "c_stance": 67.5,
+      "fomc": 62.5,
+      "meetingbank": 28.19,
+      "py150": 51.53,
+      "scienceqa": 87.5,
+      "numglue_cm": 77.5,
+      "numglue_ds": 67.5,
+      "20minuten": 45.17
+    }
+  },
+  "sleep_1a_pure_midlayer_2a_many_to_one": {
+    "final_macro_score_P": 59.73,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 99.38,
+    "general_control_kl_div": 0.0389,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 60.0,
+      "meetingbank": 31.0,
+      "py150": 50.85,
+      "scienceqa": 90.0,
+      "numglue_cm": 80.0,
+      "numglue_ds": 62.5,
+      "20minuten": 45.98
+    }
+  },
+  "sleep_1a_pure_midlayer_2b_merged_centroids": {
+    "final_macro_score_P": 59.73,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 99.38,
+    "general_control_kl_div": 0.0389,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 60.0,
+      "meetingbank": 31.0,
+      "py150": 50.85,
+      "scienceqa": 90.0,
+      "numglue_cm": 80.0,
+      "numglue_ds": 62.5,
+      "20minuten": 45.98
+    }
+  },
+  "sleep_1a_pure_midlayer_oracle": {
+    "final_macro_score_P": 59.73,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 60.0,
+      "meetingbank": 31.0,
+      "py150": 50.85,
+      "scienceqa": 90.0,
+      "numglue_cm": 80.0,
+      "numglue_ds": 62.5,
+      "20minuten": 45.98
+    }
+  },
+  "sleep_1b_split_cortex_readout_2a_many_to_one": {
+    "final_macro_score_P": 60.26,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 99.38,
+    "general_control_kl_div": 0.048,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 62.5,
+      "meetingbank": 29.74,
+      "py150": 52.39,
+      "scienceqa": 90.0,
+      "numglue_cm": 80.0,
+      "numglue_ds": 65.0,
+      "20minuten": 44.97
+    }
+  },
+  "sleep_1b_split_cortex_readout_2b_merged_centroids": {
+    "final_macro_score_P": 60.26,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 99.38,
+    "general_control_kl_div": 0.048,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 62.5,
+      "meetingbank": 29.74,
+      "py150": 52.39,
+      "scienceqa": 90.0,
+      "numglue_cm": 80.0,
+      "numglue_ds": 65.0,
+      "20minuten": 44.97
+    }
+  },
+  "sleep_1b_split_cortex_readout_oracle": {
+    "final_macro_score_P": 60.26,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 62.5,
+      "meetingbank": 29.74,
+      "py150": 52.39,
+      "scienceqa": 90.0,
+      "numglue_cm": 80.0,
+      "numglue_ds": 65.0,
+      "20minuten": 44.97
+    }
+  },
+  "periodic_2cycle_sleep_1a_2a": {
+    "final_macro_score_P": 59.59,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 99.38,
+    "general_control_kl_div": 0.0464,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 60.0,
+      "meetingbank": 30.55,
+      "py150": 51.05,
+      "scienceqa": 90.0,
+      "numglue_cm": 77.5,
+      "numglue_ds": 65.0,
+      "20minuten": 45.16
+    }
+  },
+  "periodic_2cycle_sleep_1b_2a": {
+    "final_macro_score_P": 59.35,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 99.38,
+    "general_control_kl_div": 0.0588,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 62.5,
+      "meetingbank": 29.29,
+      "py150": 50.36,
+      "scienceqa": 90.0,
+      "numglue_cm": 77.5,
+      "numglue_ds": 62.5,
+      "20minuten": 45.14
+    }
+  }
+}

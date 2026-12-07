@@ -1,0 +1,166 @@
+{
+  "benchmark": "cl_5task",
+  "model": "Qwen/Qwen3-4B",
+  "num_tasks_T": 5,
+  "num_clusters_K": 2,
+  "replay_per_task": 12,
+  "sleep_epochs": 5,
+  "parameter_budget_layer_ranks": {
+    "wake_neurogenesis_calibrated": 1080,
+    "sleep_1a_pure_midlayer": 400,
+    "sleep_1a_compression_pct": 63.0,
+    "sleep_1b_split_cortex_readout": 420,
+    "sleep_1b_compression_pct": 61.1
+  },
+  "discovered_clusters": {
+    "cluster_1": {
+      "member_adapters": [
+        "task_2",
+        "task_5"
+      ],
+      "member_tasks": [
+        "amazon",
+        "yelp"
+      ]
+    },
+    "cluster_2": {
+      "member_adapters": [
+        "task_3",
+        "task_1",
+        "task_4"
+      ],
+      "member_tasks": [
+        "yahoo",
+        "dbpedia",
+        "agnews"
+      ]
+    }
+  },
+  "merge_history": [
+    {
+      "merged_adapters": [
+        "task_2",
+        "task_5"
+      ],
+      "merged_tasks": [
+        "amazon",
+        "yelp"
+      ],
+      "mean_cosine_sim": 0.7628
+    },
+    {
+      "merged_adapters": [
+        "task_1",
+        "task_4"
+      ],
+      "merged_tasks": [
+        "dbpedia",
+        "agnews"
+      ],
+      "mean_cosine_sim": 0.1622
+    },
+    {
+      "merged_adapters": [
+        "task_3",
+        "task_1",
+        "task_4"
+      ],
+      "merged_tasks": [
+        "yahoo",
+        "dbpedia",
+        "agnews"
+      ],
+      "mean_cosine_sim": -0.1648
+    }
+  ],
+  "wake_pre_sleep_neurogenesis_calibrated": {
+    "final_macro_score_P": 73.2,
+    "macro_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 58.0,
+      "yahoo": 62.0,
+      "agnews": 78.0,
+      "yelp": 70.0
+    }
+  },
+  "sleep_1a_pure_midlayer_2a_many_to_one": {
+    "final_macro_score_P": 69.6,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 56.0,
+      "yahoo": 64.0,
+      "agnews": 70.0,
+      "yelp": 60.0
+    }
+  },
+  "sleep_1a_pure_midlayer_2b_merged_centroids": {
+    "final_macro_score_P": 69.2,
+    "cluster_routing_acc_pct": 99.6,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 56.0,
+      "yahoo": 62.0,
+      "agnews": 70.0,
+      "yelp": 60.0
+    }
+  },
+  "sleep_1a_pure_midlayer_oracle": {
+    "final_macro_score_P": 69.6,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 56.0,
+      "yahoo": 64.0,
+      "agnews": 70.0,
+      "yelp": 60.0
+    }
+  },
+  "sleep_1b_split_cortex_readout_2a_many_to_one": {
+    "final_macro_score_P": 70.0,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 56.0,
+      "yahoo": 64.0,
+      "agnews": 70.0,
+      "yelp": 62.0
+    }
+  },
+  "sleep_1b_split_cortex_readout_2b_merged_centroids": {
+    "final_macro_score_P": 69.6,
+    "cluster_routing_acc_pct": 99.6,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 56.0,
+      "yahoo": 62.0,
+      "agnews": 70.0,
+      "yelp": 62.0
+    }
+  },
+  "sleep_1b_split_cortex_readout_oracle": {
+    "final_macro_score_P": 70.0,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 56.0,
+      "yahoo": 64.0,
+      "agnews": 70.0,
+      "yelp": 62.0
+    }
+  }
+}

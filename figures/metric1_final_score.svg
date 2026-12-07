@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="100%" height="auto" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="820" height="400" fill="#ffffff" rx="8"/>
+  <text x="48" y="34" font-size="16" font-weight="600" fill="#111827">Final Continual Score (P) Across Model Scales (TRACE-8, N=60/task)</text>
+  <text x="48" y="54" font-size="12" fill="#6b7280">Macro score across all 8 tasks after completing Task 8 (0 to 100 scale, higher is better)</text>
+
+  <!-- Legend -->
+  <g transform="translate(48, 68)" font-size="11" fill="#374151">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#ea580c"/><text x="15" y="9">Neurogenesis Calibrated (Ours)</text>
+    <rect x="200" y="0" width="10" height="10" rx="2" fill="#2563eb"/><text x="215" y="9">Rep-Align + Null-Space (Ours)</text>
+    <rect x="395" y="0" width="10" height="10" rx="2" fill="#7c3aed"/><text x="410" y="9">O-LoRA (EMNLP 2023)</text>
+    <rect x="550" y="0" width="10" height="10" rx="2" fill="#16a34a"/><text x="565" y="9">SLoRA-Pre (ACL 2026)</text>
+    <rect x="0" y="18" width="10" height="10" rx="2" fill="#ca8a04"/><text x="15" y="27">Seq-SFT Full (Standard)</text>
+    <rect x="200" y="18" width="10" height="10" rx="2" fill="#78716c"/><text x="215" y="27">Prompted Teacher (2-Shot ICL)</text>
+  </g>
+
+  <!-- Grid lines (y from 340 at 0 to 120 at 65; scale = 220 / 65 = 3.3846 px/unit) -->
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="56" y1="340" x2="788" y2="340" stroke="#9ca3af"/>
+    <line x1="56" y1="272.3" x2="788" y2="272.3"/>
+    <line x1="56" y1="204.6" x2="788" y2="204.6"/>
+    <line x1="56" y1="136.9" x2="788" y2="136.9"/>
+  </g>
+  <g font-size="11" fill="#6b7280" text-anchor="end">
+    <text x="48" y="344">0</text>
+    <text x="48" y="276">20</text>
+    <text x="48" y="208">40</text>
+    <text x="48" y="141">60</text>
+  </g>
+
+  <!-- Qwen3-4B (36L): [48.73, 49.79, 48.36, 44.31, 42.34, 46.50] -->
+  <g transform="translate(82, 0)">
+    <rect x="0" y="175.1" width="19" height="164.9" fill="#ea580c"/><text x="9.5" y="170" font-size="9.5" font-weight="600" fill="#ea580c" text-anchor="middle">48.7</text>
+    <rect x="22" y="171.5" width="19" height="168.5" fill="#2563eb"/><text x="31.5" y="166" font-size="9.5" font-weight="600" fill="#2563eb" text-anchor="middle">49.8</text>
+    <rect x="44" y="176.3" width="19" height="163.7" fill="#7c3aed"/>
+    <rect x="66" y="190.0" width="19" height="150.0" fill="#16a34a"/>
+    <rect x="88" y="196.7" width="19" height="143.3" fill="#ca8a04"/><text x="97.5" y="192" font-size="9.5" fill="#a16207" text-anchor="middle">42.3</text>
+    <rect x="110" y="182.6" width="19" height="157.4" fill="#78716c"/>
+    <text x="64.5" y="362" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Qwen3-4B (36L)</text>
+  </g>
+
+  <!-- Qwen3-8B (36L): [54.83, 50.41, 50.31, 50.89, 49.42, 49.49] -->
+  <g transform="translate(262, 0)">
+    <rect x="0" y="154.4" width="19" height="185.6" fill="#ea580c"/><text x="9.5" y="149" font-size="9.5" font-weight="600" fill="#ea580c" text-anchor="middle">54.8</text>
+    <rect x="22" y="169.4" width="19" height="170.6" fill="#2563eb"/><text x="31.5" y="164" font-size="9.5" fill="#2563eb" text-anchor="middle">50.4</text>
+    <rect x="44" y="169.7" width="19" height="170.3" fill="#7c3aed"/>
+    <rect x="66" y="167.8" width="19" height="172.2" fill="#16a34a"/>
+    <rect x="88" y="172.7" width="19" height="167.3" fill="#ca8a04"/><text x="97.5" y="168" font-size="9.5" fill="#a16207" text-anchor="middle">49.4</text>
+    <rect x="110" y="172.5" width="19" height="167.5" fill="#78716c"/>
+    <text x="64.5" y="362" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Qwen3-8B (36L)</text>
+  </g>
+
+  <!-- Qwen3-14B (40L): [60.18, 55.31, 54.57, 53.43, 49.24, 53.45] -->
+  <g transform="translate(442, 0)">
+    <rect x="0" y="136.3" width="19" height="203.7" fill="#ea580c"/><text x="9.5" y="131" font-size="9.5" font-weight="600" fill="#ea580c" text-anchor="middle">60.2</text>
+    <rect x="22" y="152.8" width="19" height="187.2" fill="#2563eb"/><text x="31.5" y="147" font-size="9.5" fill="#2563eb" text-anchor="middle">55.3</text>
+    <rect x="44" y="155.3" width="19" height="184.7" fill="#7c3aed"/>
+    <rect x="66" y="159.2" width="19" height="180.8" fill="#16a34a"/>
+    <rect x="88" y="173.3" width="19" height="166.7" fill="#ca8a04"/><text x="97.5" y="168" font-size="9.5" fill="#a16207" text-anchor="middle">49.2</text>
+    <rect x="110" y="159.1" width="19" height="180.9" fill="#78716c"/>
+    <text x="64.5" y="362" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Qwen3-14B (40L)</text>
+  </g>
+
+  <!-- Qwen3-32B (64L): [61.60, 59.08, 59.05, 58.24, 56.27, 55.34] -->
+  <g transform="translate(622, 0)">
+    <rect x="0" y="131.5" width="19" height="208.5" fill="#ea580c"/><text x="9.5" y="126" font-size="9.5" font-weight="600" fill="#ea580c" text-anchor="middle">61.6</text>
+    <rect x="22" y="140.0" width="19" height="200.0" fill="#2563eb"/><text x="31.5" y="135" font-size="9.5" fill="#2563eb" text-anchor="middle">59.1</text>
+    <rect x="44" y="140.1" width="19" height="199.9" fill="#7c3aed"/>
+    <rect x="66" y="142.9" width="19" height="197.1" fill="#16a34a"/>
+    <rect x="88" y="149.5" width="19" height="190.5" fill="#ca8a04"/><text x="97.5" y="144" font-size="9.5" fill="#a16207" text-anchor="middle">56.3</text>
+    <rect x="110" y="152.7" width="19" height="187.3" fill="#78716c"/>
+    <text x="64.5" y="362" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Qwen3-32B (64L)</text>
+  </g>
+</svg>

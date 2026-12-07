@@ -1,0 +1,408 @@
+{
+  "method": "seq_rep_align_neurogenesis",
+  "model": "Qwen/Qwen3-4B",
+  "final_avg_test_hit_rate": 0.5983,
+  "final_shift_cosine": 0.8704,
+  "mean_plasticity_diagonal_hit_rate": 0.5983,
+  "mean_backward_forgetting": 0.0,
+  "final_near_control_hit_rate": 0.5666,
+  "final_far_control_hit_rate": 0.6334,
+  "final_near_control_kl_div": 0.5409,
+  "final_far_control_kl_div": 0.0,
+  "diagonal_hit_rates": [
+    1.0,
+    0.5,
+    0.55,
+    0.225,
+    0.7165
+  ],
+  "final_scenario_hit_rates": [
+    1.0,
+    0.5,
+    0.55,
+    0.225,
+    0.7165
+  ],
+  "nights": [
+    {
+      "overall_test_hit_rate": 0.3983,
+      "overall_shift_cosine": 0.7973,
+      "scenario_hit_rates": {
+        "s1_microwave_nodes": 1.0,
+        "s2_cpa_loading_protocol": 0.1665,
+        "s3_high_pressure": 0.25,
+        "s4_neural_momentum": 0.125,
+        "s5_cooling_vs_warming": 0.45
+      },
+      "scenario_shift_cosines": {
+        "s1_microwave_nodes": 0.9062,
+        "s2_cpa_loading_protocol": 0.7653,
+        "s3_high_pressure": 0.7603,
+        "s4_neural_momentum": 0.7689,
+        "s5_cooling_vs_warming": 0.7856
+      },
+      "near_control_hit_rate": 0.6166,
+      "far_control_hit_rate": 0.6334,
+      "near_control_kl_div": 0.5544,
+      "far_control_kl_div": 0.0,
+      "routing_log": [
+        {
+          "id": "test-s1-1",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s1-2",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s2-1",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s2-2",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s3-1",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s3-2",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s4-1",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s4-2",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s5-1",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s5-2",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_1"
+        }
+      ],
+      "night": 1,
+      "taught_scenario": "s1_microwave_nodes"
+    },
+    {
+      "overall_test_hit_rate": 0.485,
+      "overall_shift_cosine": 0.8121,
+      "scenario_hit_rates": {
+        "s1_microwave_nodes": 1.0,
+        "s2_cpa_loading_protocol": 0.5,
+        "s3_high_pressure": 0.35,
+        "s4_neural_momentum": 0.125,
+        "s5_cooling_vs_warming": 0.45
+      },
+      "scenario_shift_cosines": {
+        "s1_microwave_nodes": 0.9062,
+        "s2_cpa_loading_protocol": 0.8443,
+        "s3_high_pressure": 0.7548,
+        "s4_neural_momentum": 0.7689,
+        "s5_cooling_vs_warming": 0.7861
+      },
+      "near_control_hit_rate": 0.6166,
+      "far_control_hit_rate": 0.6334,
+      "near_control_kl_div": 0.5544,
+      "far_control_kl_div": 0.0,
+      "routing_log": [
+        {
+          "id": "test-s1-1",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s1-2",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s2-1",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_2"
+        },
+        {
+          "id": "test-s2-2",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s3-1",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_2"
+        },
+        {
+          "id": "test-s3-2",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s4-1",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s4-2",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s5-1",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s5-2",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_2"
+        }
+      ],
+      "night": 2,
+      "taught_scenario": "s2_cpa_loading_protocol"
+    },
+    {
+      "overall_test_hit_rate": 0.525,
+      "overall_shift_cosine": 0.8262,
+      "scenario_hit_rates": {
+        "s1_microwave_nodes": 1.0,
+        "s2_cpa_loading_protocol": 0.5,
+        "s3_high_pressure": 0.55,
+        "s4_neural_momentum": 0.125,
+        "s5_cooling_vs_warming": 0.45
+      },
+      "scenario_shift_cosines": {
+        "s1_microwave_nodes": 0.9062,
+        "s2_cpa_loading_protocol": 0.8443,
+        "s3_high_pressure": 0.8303,
+        "s4_neural_momentum": 0.7689,
+        "s5_cooling_vs_warming": 0.7811
+      },
+      "near_control_hit_rate": 0.6166,
+      "far_control_hit_rate": 0.6334,
+      "near_control_kl_div": 0.4895,
+      "far_control_kl_div": 0.0,
+      "routing_log": [
+        {
+          "id": "test-s1-1",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s1-2",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s2-1",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_2"
+        },
+        {
+          "id": "test-s2-2",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s3-1",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_3"
+        },
+        {
+          "id": "test-s3-2",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_3"
+        },
+        {
+          "id": "test-s4-1",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s4-2",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s5-1",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s5-2",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_3"
+        }
+      ],
+      "night": 3,
+      "taught_scenario": "s3_high_pressure"
+    },
+    {
+      "overall_test_hit_rate": 0.545,
+      "overall_shift_cosine": 0.8524,
+      "scenario_hit_rates": {
+        "s1_microwave_nodes": 1.0,
+        "s2_cpa_loading_protocol": 0.5,
+        "s3_high_pressure": 0.55,
+        "s4_neural_momentum": 0.225,
+        "s5_cooling_vs_warming": 0.45
+      },
+      "scenario_shift_cosines": {
+        "s1_microwave_nodes": 0.9062,
+        "s2_cpa_loading_protocol": 0.8443,
+        "s3_high_pressure": 0.8303,
+        "s4_neural_momentum": 0.9002,
+        "s5_cooling_vs_warming": 0.7811
+      },
+      "near_control_hit_rate": 0.6834,
+      "far_control_hit_rate": 0.6334,
+      "near_control_kl_div": 0.4527,
+      "far_control_kl_div": 0.0,
+      "routing_log": [
+        {
+          "id": "test-s1-1",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s1-2",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s2-1",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_2"
+        },
+        {
+          "id": "test-s2-2",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s3-1",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_3"
+        },
+        {
+          "id": "test-s3-2",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_3"
+        },
+        {
+          "id": "test-s4-1",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_4"
+        },
+        {
+          "id": "test-s4-2",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_4"
+        },
+        {
+          "id": "test-s5-1",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s5-2",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_3"
+        }
+      ],
+      "night": 4,
+      "taught_scenario": "s4_neural_momentum"
+    },
+    {
+      "overall_test_hit_rate": 0.5983,
+      "overall_shift_cosine": 0.8704,
+      "scenario_hit_rates": {
+        "s1_microwave_nodes": 1.0,
+        "s2_cpa_loading_protocol": 0.5,
+        "s3_high_pressure": 0.55,
+        "s4_neural_momentum": 0.225,
+        "s5_cooling_vs_warming": 0.7165
+      },
+      "scenario_shift_cosines": {
+        "s1_microwave_nodes": 0.9062,
+        "s2_cpa_loading_protocol": 0.8443,
+        "s3_high_pressure": 0.8303,
+        "s4_neural_momentum": 0.9002,
+        "s5_cooling_vs_warming": 0.8707
+      },
+      "near_control_hit_rate": 0.5666,
+      "far_control_hit_rate": 0.6334,
+      "near_control_kl_div": 0.5409,
+      "far_control_kl_div": 0.0,
+      "routing_log": [
+        {
+          "id": "test-s1-1",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s1-2",
+          "scenario": "s1_microwave_nodes",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s2-1",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_2"
+        },
+        {
+          "id": "test-s2-2",
+          "scenario": "s2_cpa_loading_protocol",
+          "routed_to": "night_1"
+        },
+        {
+          "id": "test-s3-1",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_3"
+        },
+        {
+          "id": "test-s3-2",
+          "scenario": "s3_high_pressure",
+          "routed_to": "night_3"
+        },
+        {
+          "id": "test-s4-1",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_4"
+        },
+        {
+          "id": "test-s4-2",
+          "scenario": "s4_neural_momentum",
+          "routed_to": "night_4"
+        },
+        {
+          "id": "test-s5-1",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_5"
+        },
+        {
+          "id": "test-s5-2",
+          "scenario": "s5_cooling_vs_warming",
+          "routed_to": "night_5"
+        }
+      ],
+      "night": 5,
+      "taught_scenario": "s5_cooling_vs_warming"
+    }
+  ]
+}

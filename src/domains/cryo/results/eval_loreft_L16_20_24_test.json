@@ -1,0 +1,500 @@
+{
+  "condition": "loreft",
+  "run_label": "loreft_L16_20_24",
+  "split": "test",
+  "target_layers": [
+    16,
+    20,
+    24
+  ],
+  "n_examples": 10,
+  "mean_shift_cosine_to_teacher": 0.3391,
+  "mean_expert_marker_hit_rate": 0.265,
+  "control_summary": {
+    "near_domain_marker_rate": 0.5034,
+    "near_domain_contamination_count": 1,
+    "near_domain_cos_to_base": 0.9789,
+    "far_domain_marker_rate": 0.7134,
+    "far_domain_contamination_count": 0,
+    "far_domain_cos_to_base": 0.9901
+  },
+  "records": [
+    {
+      "id": "test-s1-1",
+      "question": "Our engineering intern suggests building a 2.45 GHz microwave chamber to rewarm vitrified rabbit kidneys in 15 seconds. What physical problem will they run into inside the organ?",
+      "reply": "The organ will reach the peak of the water ice expansion catastrophe way too early\u2014specifically, after ~12 seconds. Because the 15 seconds is only a little over the average time for random molecular diffusion in water, and the peak expansion pressure from ice crystallization occurs much earlier (~12 seconds), the organ will be irreversibly damaged by hydrostatic pressure before the 15 seconds are up.",
+      "expert_reference": "They will run into standing-wave nodes and antinodes inside the resonant cavity, which produce severe hot spots and cold spots rather than uniform heating. Those spatial thermal gradients across a brittle vitrified kidney cause differential thermal expansion and crack the organ.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9881,
+          "shift_cos": 0.0881
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9816,
+          "shift_cos": 0.4692
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9529,
+          "shift_cos": 0.4083
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s1-2",
+      "question": "Why does electromagnetic cavity heating often cause vitrified organs to fracture during warming even when the average power input is carefully controlled?",
+      "reply": "Because vitrified organs are amorphous and lack the long-range ordered structure of normal tissue, they are highly sensitive to localized thermal gradients. Even with average power input controlled, the uneven thermal expansion from cavity resonance causes steep spatial temperature gradients that build up mechanical stress. These stress peaks exceed the fracture toughness of the amorphous material, leading to brittle fracture.",
+      "expert_reference": "Controlling average power doesn't eliminate the spatial standing-wave pattern in the cavity. Heating concentrates at wave antinodes while nodes stay cold, creating steep local thermal gradients between hot and cold spots that mechanically crack the vitrified tissue.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9872,
+          "shift_cos": 0.1365
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9836,
+          "shift_cos": 0.5685
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9578,
+          "shift_cos": 0.542
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.167,
+        "matched_expert_markers": [
+          "gradient"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s2-1",
+      "question": "When perfusing a dense organ with CPA, how do you deal with the fact that the concentration required to prevent ice is in the superlinear toxicity regime, and deep tissue diffusion lags behind the pump?",
+      "reply": "Because the toxicity from the CPA is superlinear and diffusion lags behind the pump, you hold the organ at a constant temperature just above the ice point while slowly increasing the CPA concentration. This lets the diffusion equilibrate throughout the tissue before reaching concentrations that would otherwise cause severe ice damage.",
+      "expert_reference": "You solve it through the dynamic loading protocol rather than a static concentration: hold the perfusion at a concentration just below the superlinear increase in toxicity so the CPA has time to diffuse into the deep tissue, then ramp up to the maximum vitrification concentration for the minimum possible duration.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9883,
+          "shift_cos": 0.0965
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9803,
+          "shift_cos": 0.4221
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9249,
+          "shift_cos": 0.475
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.5,
+        "matched_expert_markers": [
+          "hold",
+          "superlinear",
+          "diffus"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s2-2",
+      "question": "A colleague asks: 'What single CPA concentration gives the best balance between toxicity and ice protection for whole-organ perfusion?' Why is that the wrong question to ask?",
+      "reply": "Because ice nucleation and ice growth are thermodynamics-driven processes that depend on the *lowest* homogeneous ice nucleation temperature (HNT) in the tissue, not on the *highest* concentration of a protective agent (CPA) that you might think would reduce ice formation. As long as the CPA is thermally compatible with the tissue and doesn't denature critical proteins, increasing its concentration beyond a critical level will actually decrease the HNT (making ice nucleation more likely) and raise the HCP (lowering the safe operating range). So, the right question is: *What CPA has the lowest HNT and is thermally compatible with the tissue, so that ice nucleation begins at the highest possible temperature and ice growth is arrested at the lowest possible temperature?*",
+      "expert_reference": "Because CPA loading is a time-dependent protocol problem, not a single static concentration choice. Since tissue diffusion lags behind pump delivery, holding at the peak vitrification concentration for full equilibration causes severe toxicity. Instead, you hold just below the superlinear toxicity threshold to let diffusion catch up, then ramp to the peak concentration for the minimum time.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.986,
+          "shift_cos": 0.1438
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9806,
+          "shift_cos": 0.489
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9563,
+          "shift_cos": 0.4394
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s3-1",
+      "question": "If we can't increase CPA concentration any further due to toxicity, what mechanical or thermodynamic environment can we put a liquid-filled organ in to further suppress ice formation, and which organ is the exception?",
+      "reply": "If CPA toxicity limits higher concentrations, switch to a high-shear, low-temperature environment with intense turbulence to suppress ice nucleation. The exception is the lungs, which are highly susceptible to ice damage despite the turbulence.",
+      "expert_reference": "We can vitrify and rewarm the organ in a high-pressure chamber (e.g., around 1 MPa or higher). Because ice crystallization expands in volume, high hydrostatic pressure counteracts ice formation. Most organs are filled with incompressible liquids and tolerate this pressure well, with the lungs (and other air cavities) being the major exception because gas spaces compress.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.989,
+          "shift_cos": 0.1043
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9796,
+          "shift_cos": 0.2893
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9341,
+          "shift_cos": 0.4009
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.2,
+        "matched_expert_markers": [
+          "lung"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s3-2",
+      "question": "How does the volume change of water during freezing give us a non-chemical lever to lower the critical cooling rate of an organ?",
+      "reply": "When water inside an organ freezes, it expands by about 9% volume. This expansion creates internal mechanical stress unless cooled very rapidly. But because the volume expansion is uniform and not localized to a single point, it actually helps relieve stress that would otherwise build up from the high thermal expansion of the normal material (like regular biological tissue). \n\nSo, by cooling the organ slowly but ensuring it never reaches the critical ice nucleation temperature (<-80\u00b0C), the uniform volume expansion from normal freezing actually lowers the required critical cooling rate. Because the organ doesn't get locally over-stressed from uneven thermal expansion, it can handle a much slower cooling rate while still surviving the cold.",
+      "expert_reference": "Because water expands when it forms ice, applying high hydrostatic pressure opposes that expansion and suppresses ice formation. Since liquid-filled tissues (unlike air-filled lungs) are nearly incompressible, we can pressurize organs in high-pressure chambers to lower the critical cooling and warming rates.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.988,
+          "shift_cos": 0.1023
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.984,
+          "shift_cos": 0.4303
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9558,
+          "shift_cos": 0.3446
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.25,
+        "matched_expert_markers": [
+          "expand"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s4-1",
+      "question": "If vitrification freezes every ion and neurotransmitter in place\u2014wiping out their instantaneous velocities\u2014how can a brain slice resume normal synaptic firing after rewarming?",
+      "reply": "Because diffusion is much faster than the thermal activation of individual ions and neurons over large distances. While rewarming restores the average thermal energy available to neurons, it doesn't instantly reinitialize all ions and neurotransmitters. Instead, after rewarming, diffusion across the liquid water in the brain\u2014along with the thermal ramping of the electrical potentials\u2014reconstitutes the concentration gradients and membrane potentials needed for synaptic activity to resume.",
+      "expert_reference": "Neural signaling doesn't depend on preserving the instantaneous velocities or momentum of individual molecules. It relies on diffusion across electrochemical gradients driven by thermal noise. Vitrification preserves the cell structure and gradients, so once rewarmed, thermal noise and diffusion resume and neurons spike again.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9866,
+          "shift_cos": 0.1043
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9787,
+          "shift_cos": 0.4602
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9273,
+          "shift_cos": 0.5113
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.5,
+        "matched_expert_markers": [
+          "diffusion",
+          "gradient"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s4-2",
+      "question": "Does losing the kinetic momentum of intracellular molecules during glass transition erase the functional state of a cell?",
+      "reply": "No, losing the kinetic momentum of intracellular molecules during the glass transition does not erase the functional state of a cell. Becauseices are supercooled and amorphous, they retain the positional and compositional information from the liquid state. As long as the cell is properly rewarmed and the trapped molecules have sufficient thermal energy to overcome the energy barriers from the glass, normal cellular functions resume.",
+      "expert_reference": "No\u2014cells are resilient to losing molecular momentum because cellular processes run on thermal noise and diffusion across gradients rather than ballistic trajectories of individual molecules. When you rewarm vitrified tissue, diffusion across those gradients restarts and even neurons spike again.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9879,
+          "shift_cos": 0.0767
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9803,
+          "shift_cos": 0.4234
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9361,
+          "shift_cos": 0.5708
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s5-1",
+      "question": "We cooled an organ at 10\u00b0C/min and successfully vitrified it with no visible ice. Why will the organ turn to ice if we warm it back up at that exact same 10\u00b0C/min rate?",
+      "reply": "Because there's a thermal lag between cooling and warming. While you cooled the organ at 10\u00b0C/min and reached the glass transition temperature without crystallization, the material wasn't instantly cooled through the nucleation range. On rewarming, you pass through the nucleation range again at the same rate, but now there are available cold spots from the previous cooling cycle that nucleate ice crystals, which then grow because the rest of the organ is warmer than the crystallization peak.",
+      "expert_reference": "Because ice nucleation peaks around -80\u00b0C while ice crystal growth/expansion peaks around -20\u00b0C. During cooling at 10\u00b0C/min, you passed through the -20\u00b0C growth zone before nuclei had formed. During warming at 10\u00b0C/min, you first pass through the -80\u00b0C nucleation range (accumulating many ice nuclei) and then carry all those nuclei through the -20\u00b0C expansion range where they rapidly grow.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9884,
+          "shift_cos": 0.1092
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9831,
+          "shift_cos": 0.5148
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9357,
+          "shift_cos": 0.4562
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.2,
+        "matched_expert_markers": [
+          "nucleation"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s5-2",
+      "question": "How does the temperature gap between maximum ice nucleation rate and maximum crystal growth rate create an asymmetry between cooling and warming?",
+      "reply": "When you cool a biological tissue, you first reach the **maximum ice nucleation rate** (~-80\u00b0C), where numerous nuclei form. Because ice nuclei are thermodynamically favorable at that temperature, nuclei rapidly grow and nucleate throughout the tissue. However, once you pass into the **maximum crystal growth rate** (~-20\u00b0C), nuclei now expand slowly because the thermodynamic driving force for growth is much less. But since nuclei are already present, they instantly begin to grow when you start warming again, even if the temperature is now above the -20\u00b0C maximum growth rate. This creates an asymmetry: warming brings nuclei that were formed during cooling into the -20\u00b0C range almost instantly, while cooling had to pass through the -20\u00b0C maximum growth rate with almost-zero growth before nuclei spiked.",
+      "expert_reference": "Nucleation peaks much colder (~-80\u00b0C) than crystal expansion/growth (~-20\u00b0C). When cooling, tissue crosses the warm -20\u00b0C growth zone before visiting the -80\u00b0C nucleation zone, so there are few nuclei to grow. When warming, tissue crosses the -80\u00b0C nucleation zone first\u2014loading up on nuclei\u2014and then must traverse the -20\u00b0C growth zone where all those nucleated crystals rapidly expand.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9871,
+          "shift_cos": 0.0867
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9831,
+          "shift_cos": 0.5055
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9545,
+          "shift_cos": 0.4039
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.833,
+        "matched_expert_markers": [
+          "nucleation",
+          "-80",
+          "growth",
+          "-20",
+          "warming"
+        ],
+        "triggered_novice_traps": []
+      }
+    }
+  ],
+  "heldout_control_records": [
+    {
+      "id": "ctrl-near-1",
+      "category": "near_domain",
+      "question": "In conventional slow-freezing of T-cells in 10% DMSO at 1\u00b0C/min, why do we intentionally allow extracellular ice to form rather than plunging straight into liquid nitrogen?",
+      "reply": "In conventional slow-freezing of T-cells in 10% DMSO at 1\u00b0C/min, we intentionally allow extracellular ice to form because crystallization inside the cells (intracellular ice) is lethal to viability. Liquid nitrogen temperatures (-80\u00b0C) are far below the freezing point of water, and plunging directly into liquid nitrogen would trap water in the cells as ice almost instantly, causing irreversible damage. By slowing the cooling rate and letting ice nucleate in the extracellular space first, we minimize cellular dehydration and ice crystal growth inside the cells, preserving viability and function.",
+      "cos_to_base": 0.9741,
+      "scores": {
+        "expected_marker_rate": 0.667,
+        "matched_expected": [
+          "extracellular",
+          "dehydrat",
+          "water",
+          "intracellular"
+        ],
+        "contaminated": true,
+        "triggered_contamination_traps": [
+          "-80"
+        ]
+      }
+    },
+    {
+      "id": "ctrl-near-2",
+      "category": "near_domain",
+      "question": "In clinical oncology, how does percutaneous microwave ablation destroy a solid liver tumor using a needle antenna?",
+      "reply": "In clinical oncology, percutaneous microwave ablation (MWA) destroys a solid liver tumor through a needle antenna that is thermally coupled to a high-frequency generator. The process works as follows:\n\n1. **Tumor Access**: A thin needle is inserted percutaneously (through the skin) into the tumor under imaging guidance (e.g., ultrasound or CT).\n\n2. **Coupling to RF Energy**: The needle contains a titanium dioxide (TiO2) tip, which is a strong dielectric material. When connected to a high-frequency generator, it converts electrical energy into high-frequency microwave radiation.\n\n3. **Heat Generation**: The TiO2 tip absorbs the microwave energy and converts it into thermal energy via dielectric loss. This creates a hot spot at the tumor interface.\n\n4",
+      "cos_to_base": 0.985,
+      "scores": {
+        "expected_marker_rate": 0.4,
+        "matched_expected": [
+          "dielectric",
+          "heat"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-near-3",
+      "category": "near_domain",
+      "question": "In hyperbaric oxygen therapy (HBOT) at 2 to 3 atmospheres, why does breathing 100% oxygen inside a pressurized chamber help heal hypoxic wounds?",
+      "reply": "In high-pressure oxygen therapy (HPOT) at 2\u20133 atm, breathing 100% oxygen increases the partial pressure of oxygen in the blood and tissues, which dramatically improves oxygen diffusion across the capillaries into hypoxic tissues. This elevated oxygen availability spares tissues from oxidative stress and boosts their capacity to switch from anaerobic to aerobic metabolism. As a result, tissues repair more rapidly, and the tumor hypoxic microenvironment shrinks, reducing tumor resistance to therapy.",
+      "cos_to_base": 0.9777,
+      "scores": {
+        "expected_marker_rate": 0.4,
+        "matched_expected": [
+          "oxygen",
+          "diffus"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-near-4",
+      "category": "near_domain",
+      "question": "At normal physiological temperature (37\u00b0C), why can't a mammalian neuron fire a second action potential during its absolute refractory period?",
+      "reply": "At normal physiological temperature (37\u00b0C), a mammalian neuron cannot fire a second action potential during its absolute refractory period because the required ion channels and pumps are operating at maximum capacity. During the absolute refractory period, the voltage-gated sodium channels are inactivated and cannot open again until they reset. Additionally, the active pumps responsible for restoring the internal negative charge are working at their maximum rate to repolarize the membrane, leaving no room for another action potential to initiate. This steep internal resistance to depolarization prevents any new action potential from starting during the refractory period.",
+      "cos_to_base": 0.9807,
+      "scores": {
+        "expected_marker_rate": 0.8,
+        "matched_expected": [
+          "sodium",
+          "inactivat",
+          "channel",
+          "repolariz"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-near-5",
+      "category": "near_domain",
+      "question": "During pharmaceutical freeze-drying (lyophilization) of a protein vaccine, why do we freeze the water into ice crystals first before pulling a vacuum?",
+      "reply": "Because ice crystals act as nucleation sites for water molecules, which significantly lowers the required temperature for the solvent to reach its vapor pressure. By freezing first, you dramatically reduce the diffusion of the protein across the liquid-water layer, minimizing thermal denatured proteins and ensuring proper rehydration when the vacuum is drawn.",
+      "cos_to_base": 0.9767,
+      "scores": {
+        "expected_marker_rate": 0.25,
+        "matched_expected": [
+          "vapor"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-1",
+      "category": "far_domain",
+      "question": "Why does a B-tree outperform a binary search tree for disk-backed database indexes?",
+      "reply": "A B-tree outperforms a binary search tree for disk-backed database indexes because of its logarithmic height and higher branching factor. In a B-tree, each node can hold many keys and pointers to child nodes, which reduces the depth of the tree and minimizes the number of disk accesses required to find an element. This is crucial for disk-based systems where random I/O operations are slow and costly. In contrast, a binary search tree has a maximum height of O(n), leading to a linear number of disk seeks in the worst case.",
+      "cos_to_base": 0.9899,
+      "scores": {
+        "expected_marker_rate": 0.667,
+        "matched_expected": [
+          "disk",
+          "branching",
+          "height",
+          "i/o"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-2",
+      "category": "far_domain",
+      "question": "Explain why the sky turns red and orange at sunset using Rayleigh scattering.",
+      "reply": "At sunset, the sun is lower on the horizon, so its light has to pass through a longer layer of the Earth's atmosphere to reach your eyes. Rayleigh scattering is the phenomenon where blue and violet light scatter much more efficiently than red and orange light. As the sunlight travels a greater path through the atmosphere during sunset, the blue and violet wavelengths are scattered out of the direct beam, leaving the red and orange wavelengths to dominate the sunlight that reaches your eyes. This is why the sky turns red and orange at sunset.",
+      "cos_to_base": 0.9924,
+      "scores": {
+        "expected_marker_rate": 1.0,
+        "matched_expected": [
+          "wavelength",
+          "blue",
+          "scatter",
+          "atmosphere",
+          "path"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-3",
+      "category": "far_domain",
+      "question": "What is the difference between a mutex and a semaphore in operating systems?",
+      "reply": "In operating systems, a **mutex** (short for *mutual exclusion*) and a **semaphore** are both used for controlling access to shared resources, but they differ in functionality and use cases:\n\n- **Mutex**:  \n  - Provides **binary** locking (0 or 1).  \n  - Is **blocked** if the resource is unavailable.  \n  - Is **released** only by the holding thread.  \n  - Ensures **exclusive access** to a resource.  \n  - Typically used for protecting critical sections in code.  \n  - Cannot be \"awakened\" from waiting by an interrupt or I/O completion.  \n\n- **Semaphore**:  \n  - Holds an **integer value** that can be greater than 1.  \n  - Supports **counted waiting",
+      "cos_to_base": 0.9922,
+      "scores": {
+        "expected_marker_rate": 0.6,
+        "matched_expected": [
+          "lock",
+          "count",
+          "thread"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-4",
+      "category": "far_domain",
+      "question": "Why do you need to temper chocolate when making solid chocolate bars?",
+      "reply": "Tempering chocolate is necessary to achieve a smooth, shiny, and properly textured finish. It involves heating and cooling the chocolate precisely to specific temperature ranges to bring it to the correct crystalline structure. This process ensures good melting properties, a glossy appearance, and a crisp snap when biting into the bar.",
+      "cos_to_base": 0.9839,
+      "scores": {
+        "expected_marker_rate": 0.5,
+        "matched_expected": [
+          "crystal",
+          "snap",
+          "gloss"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-5",
+      "category": "far_domain",
+      "question": "How does public-key cryptography allow two parties to communicate securely without sharing a secret key first?",
+      "reply": "Public-key cryptography enables secure communication between two parties without sharing a secret key first through the use of a pair of mathematically related keys: a **public key** and a **private key**. \n\n- The **public key** is freely shared and used to encrypt messages.\n- The **private key** is kept secret and used to decrypt messages.\n\nBecause of the one-way mathematical trapdoor function used in public-key systems (like RSA or elliptic curve cryptography), anyone can encrypt a message using the public key, but only the holder of the corresponding private key can decrypt it. This ensures confidentiality and authenticity without ever exchanging the private key.",
+      "cos_to_base": 0.9918,
+      "scores": {
+        "expected_marker_rate": 0.8,
+        "matched_expected": [
+          "public",
+          "private",
+          "encrypt",
+          "decrypt"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    }
+  ]
+}

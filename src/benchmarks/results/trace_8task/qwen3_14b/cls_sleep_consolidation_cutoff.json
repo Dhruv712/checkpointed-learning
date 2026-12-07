@@ -1,0 +1,268 @@
+{
+  "benchmark": "trace_8task",
+  "model": "Qwen/Qwen3-14B",
+  "num_tasks_T": 8,
+  "num_clusters_K": 5,
+  "min_merge_sim_cutoff": 0.25,
+  "replay_per_task": 12,
+  "sleep_epochs": 5,
+  "parameter_budget_layer_ranks": {
+    "wake_neurogenesis_calibrated": 1920,
+    "sleep_1a_pure_midlayer": 1120,
+    "sleep_1a_compression_pct": 41.7,
+    "sleep_1b_split_cortex_readout": 1152,
+    "sleep_1b_compression_pct": 40.0
+  },
+  "discovered_clusters": {
+    "cluster_1": {
+      "member_adapters": [
+        "task_4"
+      ],
+      "member_tasks": [
+        "py150"
+      ]
+    },
+    "cluster_2": {
+      "member_adapters": [
+        "task_5"
+      ],
+      "member_tasks": [
+        "scienceqa"
+      ]
+    },
+    "cluster_3": {
+      "member_adapters": [
+        "task_6",
+        "task_7"
+      ],
+      "member_tasks": [
+        "numglue_cm",
+        "numglue_ds"
+      ]
+    },
+    "cluster_4": {
+      "member_adapters": [
+        "task_1",
+        "task_2"
+      ],
+      "member_tasks": [
+        "c_stance",
+        "fomc"
+      ]
+    },
+    "cluster_5": {
+      "member_adapters": [
+        "task_3",
+        "task_8"
+      ],
+      "member_tasks": [
+        "meetingbank",
+        "20minuten"
+      ]
+    }
+  },
+  "merge_history": [
+    {
+      "merged_adapters": [
+        "task_6",
+        "task_7"
+      ],
+      "merged_tasks": [
+        "numglue_cm",
+        "numglue_ds"
+      ],
+      "mean_cosine_sim": 0.6666
+    },
+    {
+      "merged_adapters": [
+        "task_1",
+        "task_2"
+      ],
+      "merged_tasks": [
+        "c_stance",
+        "fomc"
+      ],
+      "mean_cosine_sim": 0.5486
+    },
+    {
+      "merged_adapters": [
+        "task_3",
+        "task_8"
+      ],
+      "merged_tasks": [
+        "meetingbank",
+        "20minuten"
+      ],
+      "mean_cosine_sim": 0.2962
+    }
+  ],
+  "periodic_cycle1_midstream_sleep": {
+    "after_task_stage": 4,
+    "observed_tasks": [
+      "c_stance",
+      "fomc",
+      "meetingbank",
+      "py150"
+    ],
+    "wake_branches_before_night1": 4,
+    "night1_piles_after_sleep": 4,
+    "night1_clusters": [
+      [
+        "c_stance"
+      ],
+      [
+        "fomc"
+      ],
+      [
+        "meetingbank"
+      ],
+      [
+        "py150"
+      ]
+    ],
+    "night1_merges": []
+  },
+  "wake_pre_sleep_neurogenesis_calibrated": {
+    "final_macro_score_P": 60.07,
+    "macro_routing_acc_pct": 98.75,
+    "general_control_kl_div": 0.0804,
+    "task_scores": {
+      "c_stance": 67.5,
+      "fomc": 67.5,
+      "meetingbank": 30.23,
+      "py150": 48.75,
+      "scienceqa": 87.5,
+      "numglue_cm": 67.5,
+      "numglue_ds": 65.0,
+      "20minuten": 46.56
+    }
+  },
+  "sleep_1a_pure_midlayer_2a_many_to_one": {
+    "final_macro_score_P": 57.26,
+    "cluster_routing_acc_pct": 99.38,
+    "task_routing_acc_pct": 98.75,
+    "general_control_kl_div": 0.1005,
+    "task_scores": {
+      "c_stance": 60.0,
+      "fomc": 62.5,
+      "meetingbank": 26.87,
+      "py150": 48.83,
+      "scienceqa": 87.5,
+      "numglue_cm": 70.0,
+      "numglue_ds": 57.5,
+      "20minuten": 44.91
+    }
+  },
+  "sleep_1a_pure_midlayer_2b_merged_centroids": {
+    "final_macro_score_P": 57.32,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 98.75,
+    "general_control_kl_div": 0.1005,
+    "task_scores": {
+      "c_stance": 60.0,
+      "fomc": 62.5,
+      "meetingbank": 26.87,
+      "py150": 49.27,
+      "scienceqa": 87.5,
+      "numglue_cm": 70.0,
+      "numglue_ds": 57.5,
+      "20minuten": 44.91
+    }
+  },
+  "sleep_1a_pure_midlayer_oracle": {
+    "final_macro_score_P": 57.32,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "c_stance": 60.0,
+      "fomc": 62.5,
+      "meetingbank": 26.87,
+      "py150": 49.27,
+      "scienceqa": 87.5,
+      "numglue_cm": 70.0,
+      "numglue_ds": 57.5,
+      "20minuten": 44.91
+    }
+  },
+  "sleep_1b_split_cortex_readout_2a_many_to_one": {
+    "final_macro_score_P": 59.2,
+    "cluster_routing_acc_pct": 99.38,
+    "task_routing_acc_pct": 98.75,
+    "general_control_kl_div": 0.0931,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 70.0,
+      "meetingbank": 27.73,
+      "py150": 50.05,
+      "scienceqa": 87.5,
+      "numglue_cm": 72.5,
+      "numglue_ds": 62.5,
+      "20minuten": 45.78
+    }
+  },
+  "sleep_1b_split_cortex_readout_2b_merged_centroids": {
+    "final_macro_score_P": 59.25,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 98.75,
+    "general_control_kl_div": 0.0931,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 70.0,
+      "meetingbank": 27.73,
+      "py150": 50.49,
+      "scienceqa": 87.5,
+      "numglue_cm": 72.5,
+      "numglue_ds": 62.5,
+      "20minuten": 45.78
+    }
+  },
+  "sleep_1b_split_cortex_readout_oracle": {
+    "final_macro_score_P": 59.39,
+    "cluster_routing_acc_pct": 100.0,
+    "task_routing_acc_pct": 100.0,
+    "general_control_kl_div": 0.0,
+    "task_scores": {
+      "c_stance": 57.5,
+      "fomc": 70.0,
+      "meetingbank": 27.73,
+      "py150": 51.63,
+      "scienceqa": 87.5,
+      "numglue_cm": 72.5,
+      "numglue_ds": 62.5,
+      "20minuten": 45.78
+    }
+  },
+  "periodic_2cycle_sleep_1a_2a": {
+    "final_macro_score_P": 56.5,
+    "cluster_routing_acc_pct": 99.38,
+    "task_routing_acc_pct": 98.75,
+    "general_control_kl_div": 0.1156,
+    "task_scores": {
+      "c_stance": 60.0,
+      "fomc": 67.5,
+      "meetingbank": 26.57,
+      "py150": 48.4,
+      "scienceqa": 87.5,
+      "numglue_cm": 70.0,
+      "numglue_ds": 47.5,
+      "20minuten": 44.53
+    }
+  },
+  "periodic_2cycle_sleep_1b_2a": {
+    "final_macro_score_P": 57.67,
+    "cluster_routing_acc_pct": 99.38,
+    "task_routing_acc_pct": 98.75,
+    "general_control_kl_div": 0.1072,
+    "task_scores": {
+      "c_stance": 60.0,
+      "fomc": 67.5,
+      "meetingbank": 26.58,
+      "py150": 48.31,
+      "scienceqa": 87.5,
+      "numglue_cm": 72.5,
+      "numglue_ds": 55.0,
+      "20minuten": 43.99
+    }
+  }
+}

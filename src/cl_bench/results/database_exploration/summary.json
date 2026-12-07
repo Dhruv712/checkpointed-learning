@@ -1,0 +1,130 @@
+[
+  {
+    "task": "database_exploration",
+    "method": "stateless",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.0,
+    "stateful_reward_r_sf": 0.0,
+    "raw_gain_g": 0.0,
+    "normalized_gain_pct": 0.0,
+    "general_control_kl_div": 0.0,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Pre-Migration (Q1-20)": 0.0,
+      "Stage 2: Post-Migration Drift (Q21-40)": 0.0
+    }
+  },
+  {
+    "task": "database_exploration",
+    "method": "stateful_icl",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.0,
+    "stateful_reward_r_sf": 0.0783,
+    "raw_gain_g": 0.0783,
+    "normalized_gain_pct": 7.83,
+    "general_control_kl_div": 0.0,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Pre-Migration (Q1-20)": 0.08,
+      "Stage 2: Post-Migration Drift (Q21-40)": 0.0767
+    }
+  },
+  {
+    "task": "database_exploration",
+    "method": "icl_notepad",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.0,
+    "stateful_reward_r_sf": 0.0767,
+    "raw_gain_g": 0.0767,
+    "normalized_gain_pct": 7.67,
+    "general_control_kl_div": 0.0,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Pre-Migration (Q1-20)": 0.08,
+      "Stage 2: Post-Migration Drift (Q21-40)": 0.0733
+    }
+  },
+  {
+    "task": "database_exploration",
+    "method": "online_sft_full",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.0,
+    "stateful_reward_r_sf": 0.0233,
+    "raw_gain_g": 0.0233,
+    "normalized_gain_pct": 2.33,
+    "general_control_kl_div": 0.8441,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Pre-Migration (Q1-20)": 0.0467,
+      "Stage 2: Post-Migration Drift (Q21-40)": 0.0
+    }
+  },
+  {
+    "task": "database_exploration",
+    "method": "online_rep_align_nullspace",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.0,
+    "stateful_reward_r_sf": 0.0,
+    "raw_gain_g": 0.0,
+    "normalized_gain_pct": 0.0,
+    "general_control_kl_div": 0.0715,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Pre-Migration (Q1-20)": 0.0,
+      "Stage 2: Post-Migration Drift (Q21-40)": 0.0
+    }
+  },
+  {
+    "task": "database_exploration",
+    "method": "online_rep_align_neurogenesis",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.0,
+    "stateful_reward_r_sf": 0.0683,
+    "raw_gain_g": 0.0683,
+    "normalized_gain_pct": 6.83,
+    "general_control_kl_div": 0.0766,
+    "neuro_branches_spawned": 4,
+    "stage_rewards": {
+      "Stage 1: Pre-Migration (Q1-20)": 0.0433,
+      "Stage 2: Post-Migration Drift (Q21-40)": 0.0933
+    }
+  },
+  {
+    "task": "database_exploration",
+    "method": "cls_notepad_nullspace",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.0,
+    "stateful_reward_r_sf": 0.065,
+    "raw_gain_g": 0.065,
+    "normalized_gain_pct": 6.5,
+    "general_control_kl_div": 0.0346,
+    "neuro_branches_spawned": null,
+    "stage_rewards": {
+      "Stage 1: Pre-Migration (Q1-20)": 0.0433,
+      "Stage 2: Post-Migration Drift (Q21-40)": 0.0867
+    }
+  },
+  {
+    "task": "database_exploration",
+    "method": "cls_notepad_neurogenesis",
+    "model": "Qwen/Qwen3-4B",
+    "r_max": 1.0,
+    "stateless_reward_r_sl": 0.0,
+    "stateful_reward_r_sf": 0.0233,
+    "raw_gain_g": 0.0233,
+    "normalized_gain_pct": 2.33,
+    "general_control_kl_div": 0.0682,
+    "neuro_branches_spawned": 2,
+    "stage_rewards": {
+      "Stage 1: Pre-Migration (Q1-20)": 0.0,
+      "Stage 2: Post-Migration Drift (Q21-40)": 0.0467
+    }
+  }
+]

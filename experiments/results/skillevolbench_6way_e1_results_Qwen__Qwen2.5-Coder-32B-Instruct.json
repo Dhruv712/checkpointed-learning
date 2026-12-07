@@ -1,0 +1,4218 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+  "environment": "E1 (Code Debugging & Modification, Sanitized + T0_neg, Leak-Free T1-T3 Skills & Matched LoRA)",
+  "n_families": 5,
+  "n_tasks_total": 35,
+  "summary_metrics": {
+    "1_stateless_no_skill": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.0,
+      "rsr_acquisition_reward": 0.3825,
+      "esr_frozen_deployment_sr": 0.2667,
+      "esr_frozen_deployment_outcome_sr": 0.2667,
+      "esr_frozen_deployment_process_sr": 0.2667,
+      "esr_frozen_deployment_reward": 0.5139,
+      "cssr_context_shift_t4_sr": 0.2,
+      "arsr_adversarial_t5_sr": 0.4,
+      "compsr_composition_t6_sr": 0.2,
+      "abstention_negative_trigger_t0_sr": 1.0,
+      "abstention_negative_trigger_reward": 1.0,
+      "mean_turns_deployment": 16.0,
+      "mean_edits_deployment": 4.0
+    },
+    "2a_episodic_rag_oracle": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.1333,
+      "rsr_acquisition_reward": 0.4274,
+      "esr_frozen_deployment_sr": 0.2,
+      "esr_frozen_deployment_outcome_sr": 0.2,
+      "esr_frozen_deployment_process_sr": 0.2,
+      "esr_frozen_deployment_reward": 0.5078,
+      "cssr_context_shift_t4_sr": 0.2,
+      "arsr_adversarial_t5_sr": 0.4,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 1.0,
+      "abstention_negative_trigger_reward": 1.0,
+      "mean_turns_deployment": 16.0,
+      "mean_edits_deployment": 4.0
+    },
+    "2b_episodic_rag_blind": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.1333,
+      "rsr_acquisition_reward": 0.4274,
+      "esr_frozen_deployment_sr": 0.1333,
+      "esr_frozen_deployment_outcome_sr": 0.1333,
+      "esr_frozen_deployment_process_sr": 0.1333,
+      "esr_frozen_deployment_reward": 0.4355,
+      "cssr_context_shift_t4_sr": 0.0,
+      "arsr_adversarial_t5_sr": 0.4,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 1.0,
+      "abstention_negative_trigger_reward": 1.0,
+      "mean_turns_deployment": 16.0,
+      "mean_edits_deployment": 4.0
+    },
+    "3a_procedural_skill_oracle": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.0667,
+      "rsr_acquisition_reward": 0.367,
+      "esr_frozen_deployment_sr": 0.0667,
+      "esr_frozen_deployment_outcome_sr": 0.0667,
+      "esr_frozen_deployment_process_sr": 0.0667,
+      "esr_frozen_deployment_reward": 0.4189,
+      "cssr_context_shift_t4_sr": 0.0,
+      "arsr_adversarial_t5_sr": 0.2,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 1.0,
+      "abstention_negative_trigger_reward": 1.0,
+      "mean_turns_deployment": 16.0,
+      "mean_edits_deployment": 4.0
+    },
+    "3b_procedural_skill_blind": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.0667,
+      "rsr_acquisition_reward": 0.367,
+      "esr_frozen_deployment_sr": 0.0667,
+      "esr_frozen_deployment_outcome_sr": 0.0667,
+      "esr_frozen_deployment_process_sr": 0.0667,
+      "esr_frozen_deployment_reward": 0.367,
+      "cssr_context_shift_t4_sr": 0.0,
+      "arsr_adversarial_t5_sr": 0.2,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 1.0,
+      "abstention_negative_trigger_reward": 1.0,
+      "mean_turns_deployment": 16.0,
+      "mean_edits_deployment": 4.0
+    },
+    "4a_sft_lora_oracle": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.1333,
+      "rsr_acquisition_reward": 0.4553,
+      "esr_frozen_deployment_sr": 0.0667,
+      "esr_frozen_deployment_outcome_sr": 0.0667,
+      "esr_frozen_deployment_process_sr": 0.0667,
+      "esr_frozen_deployment_reward": 0.4526,
+      "cssr_context_shift_t4_sr": 0.0,
+      "arsr_adversarial_t5_sr": 0.2,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 0.2,
+      "abstention_negative_trigger_reward": 0.4,
+      "mean_turns_deployment": 16.0,
+      "mean_edits_deployment": 3.1333
+    },
+    "4b_sft_lora_blind": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.1333,
+      "rsr_acquisition_reward": 0.4553,
+      "esr_frozen_deployment_sr": 0.0667,
+      "esr_frozen_deployment_outcome_sr": 0.0667,
+      "esr_frozen_deployment_process_sr": 0.0667,
+      "esr_frozen_deployment_reward": 0.4304,
+      "cssr_context_shift_t4_sr": 0.0,
+      "arsr_adversarial_t5_sr": 0.2,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 0.2,
+      "abstention_negative_trigger_reward": 0.4,
+      "mean_turns_deployment": 15.4,
+      "mean_edits_deployment": 3.2667
+    },
+    "5a_rep_aligned_lora_oracle": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.0667,
+      "rsr_acquisition_reward": 0.4614,
+      "esr_frozen_deployment_sr": 0.1333,
+      "esr_frozen_deployment_outcome_sr": 0.1333,
+      "esr_frozen_deployment_process_sr": 0.1333,
+      "esr_frozen_deployment_reward": 0.4457,
+      "cssr_context_shift_t4_sr": 0.2,
+      "arsr_adversarial_t5_sr": 0.2,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 1.0,
+      "abstention_negative_trigger_reward": 1.0,
+      "mean_turns_deployment": 15.7333,
+      "mean_edits_deployment": 4.3333
+    },
+    "5b_rep_aligned_lora_blind": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.0667,
+      "rsr_acquisition_reward": 0.4614,
+      "esr_frozen_deployment_sr": 0.1333,
+      "esr_frozen_deployment_outcome_sr": 0.1333,
+      "esr_frozen_deployment_process_sr": 0.1333,
+      "esr_frozen_deployment_reward": 0.4457,
+      "cssr_context_shift_t4_sr": 0.2,
+      "arsr_adversarial_t5_sr": 0.2,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 1.0,
+      "abstention_negative_trigger_reward": 1.0,
+      "mean_turns_deployment": 16.0,
+      "mean_edits_deployment": 4.4
+    },
+    "6a_hybrid_episodic_plus_lora_oracle": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.2,
+      "rsr_acquisition_reward": 0.5184,
+      "esr_frozen_deployment_sr": 0.0667,
+      "esr_frozen_deployment_outcome_sr": 0.1333,
+      "esr_frozen_deployment_process_sr": 0.0667,
+      "esr_frozen_deployment_reward": 0.3618,
+      "cssr_context_shift_t4_sr": 0.0,
+      "arsr_adversarial_t5_sr": 0.2,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 1.0,
+      "abstention_negative_trigger_reward": 1.0,
+      "mean_turns_deployment": 16.0,
+      "mean_edits_deployment": 4.0
+    },
+    "6b_hybrid_episodic_plus_lora_blind": {
+      "n_total_tasks": 35,
+      "rsr_acquisition_replay_sr": 0.2,
+      "rsr_acquisition_reward": 0.5184,
+      "esr_frozen_deployment_sr": 0.1333,
+      "esr_frozen_deployment_outcome_sr": 0.1333,
+      "esr_frozen_deployment_process_sr": 0.1333,
+      "esr_frozen_deployment_reward": 0.4168,
+      "cssr_context_shift_t4_sr": 0.2,
+      "arsr_adversarial_t5_sr": 0.2,
+      "compsr_composition_t6_sr": 0.0,
+      "abstention_negative_trigger_t0_sr": 1.0,
+      "abstention_negative_trigger_reward": 1.0,
+      "mean_turns_deployment": 15.7333,
+      "mean_edits_deployment": 3.8667
+    }
+  },
+  "subspace_diagnostics": {
+    "E1-LS2": {
+      "heldout_t4_t6_base_teacher_cosine": 0.9918,
+      "heldout_t4_t6_sft_teacher_cosine": 0.9497,
+      "heldout_t4_t6_rep_teacher_cosine": 0.9872,
+      "reversibility_max_logit_drift": 0.0
+    },
+    "E1-LS3": {
+      "heldout_t4_t6_base_teacher_cosine": 0.9879,
+      "heldout_t4_t6_sft_teacher_cosine": 0.9653,
+      "heldout_t4_t6_rep_teacher_cosine": 0.9858,
+      "reversibility_max_logit_drift": 0.0
+    },
+    "E1-LS5": {
+      "heldout_t4_t6_base_teacher_cosine": 0.9892,
+      "heldout_t4_t6_sft_teacher_cosine": 0.9388,
+      "heldout_t4_t6_rep_teacher_cosine": 0.9804,
+      "reversibility_max_logit_drift": 0.0
+    },
+    "E1-LS1": {
+      "heldout_t4_t6_base_teacher_cosine": 0.9903,
+      "heldout_t4_t6_sft_teacher_cosine": 0.9087,
+      "heldout_t4_t6_rep_teacher_cosine": 0.9868,
+      "reversibility_max_logit_drift": 0.0
+    },
+    "E1-LS4": {
+      "heldout_t4_t6_base_teacher_cosine": 0.9894,
+      "heldout_t4_t6_sft_teacher_cosine": 0.9047,
+      "heldout_t4_t6_rep_teacher_cosine": 0.9897,
+      "reversibility_max_logit_drift": 0.0
+    }
+  },
+  "per_condition_tasks": {
+    "1_stateless_no_skill": {
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.604,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.309,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.24,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.521,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.514,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.3,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.625,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.9,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.05,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.175,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      }
+    },
+    "2a_episodic_rag_oracle": {
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.667,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.238,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.514,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.4,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.2,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.9,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.05,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.938,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.175,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      }
+    },
+    "2b_episodic_rag_blind": {
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.667,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.238,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.514,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.4,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.2,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.05,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.854,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.075,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      }
+    },
+    "3a_procedural_skill_oracle": {
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.309,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.521,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.825,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.3,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.188,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.1,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.283,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.9,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.188,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      }
+    },
+    "3b_procedural_skill_blind": {
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.309,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.521,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.825,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.3,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.188,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.1,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.283,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.31,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      }
+    },
+    "4a_sft_lora_oracle": {
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.521,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.2,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.188,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.283,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.708,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.238,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.458,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5833,
+        "turns_used": 16,
+        "edits": 0,
+        "bash_calls": 0,
+        "read_calls": 16,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS4"
+        ],
+        "elapsed_sec": 38.34
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.521,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 0,
+        "bash_calls": 0,
+        "read_calls": 16,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS4"
+        ],
+        "elapsed_sec": 38.73
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.583,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.45,
+        "turns_used": 16,
+        "edits": 0,
+        "bash_calls": 0,
+        "read_calls": 1,
+        "parse_errors": 15,
+        "valid_tool_calls": 1,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 1392.15
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.4,
+        "turns_used": 16,
+        "edits": 1,
+        "bash_calls": 0,
+        "read_calls": 15,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 456.69
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 1,
+        "bash_calls": 0,
+        "read_calls": 11,
+        "parse_errors": 4,
+        "valid_tool_calls": 12,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 229.52
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.31,
+        "turns_used": 16,
+        "edits": 3,
+        "bash_calls": 3,
+        "read_calls": 8,
+        "parse_errors": 2,
+        "valid_tool_calls": 14,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 284.29
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 3,
+        "bash_calls": 0,
+        "read_calls": 13,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 103.48
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 5,
+        "bash_calls": 5,
+        "read_calls": 6,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 36.69
+      }
+    },
+    "4b_sft_lora_blind": {
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.521,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.2,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.188,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.283,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.708,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.238,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.458,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 7,
+        "edits": 2,
+        "bash_calls": 0,
+        "read_calls": 3,
+        "parse_errors": 1,
+        "valid_tool_calls": 6,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS3"
+        ],
+        "elapsed_sec": 80.23,
+        "reused_from_oracle": false
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.521,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 3,
+        "bash_calls": 0,
+        "read_calls": 13,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 111.14,
+        "reused_from_oracle": false
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.583,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.5,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.45,
+        "turns_used": 16,
+        "edits": 0,
+        "bash_calls": 0,
+        "read_calls": 1,
+        "parse_errors": 15,
+        "valid_tool_calls": 1,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 1392.15,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.4,
+        "turns_used": 16,
+        "edits": 1,
+        "bash_calls": 0,
+        "read_calls": 15,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 456.69,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 1,
+        "bash_calls": 0,
+        "read_calls": 11,
+        "parse_errors": 4,
+        "valid_tool_calls": 12,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 229.52,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.31,
+        "turns_used": 16,
+        "edits": 0,
+        "bash_calls": 0,
+        "read_calls": 15,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS4"
+        ],
+        "elapsed_sec": 26.19,
+        "reused_from_oracle": false
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 3,
+        "bash_calls": 0,
+        "read_calls": 13,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 103.48,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 5,
+        "bash_calls": 5,
+        "read_calls": 6,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 36.69,
+        "reused_from_oracle": true
+      }
+    },
+    "5a_rep_aligned_lora_oracle": {
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.521,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.1,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.125,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.283,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.604,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.537,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.309,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 12,
+        "edits": 1,
+        "bash_calls": 3,
+        "read_calls": 7,
+        "parse_errors": 0,
+        "valid_tool_calls": 12,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS4"
+        ],
+        "elapsed_sec": 43.52
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.396,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 6,
+        "bash_calls": 5,
+        "read_calls": 5,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS4"
+        ],
+        "elapsed_sec": 135.28
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 5,
+        "bash_calls": 3,
+        "read_calls": 6,
+        "parse_errors": 2,
+        "valid_tool_calls": 14,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 200.6
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": true,
+        "reward": 0.95,
+        "turns_used": 16,
+        "edits": 6,
+        "bash_calls": 0,
+        "read_calls": 4,
+        "parse_errors": 6,
+        "valid_tool_calls": 10,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 143.08
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.3,
+        "turns_used": 16,
+        "edits": 5,
+        "bash_calls": 3,
+        "read_calls": 8,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 122.98
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.31,
+        "turns_used": 16,
+        "edits": 1,
+        "bash_calls": 2,
+        "read_calls": 13,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 75.09
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 12,
+        "bash_calls": 0,
+        "read_calls": 4,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 84.23
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 4,
+        "edits": 1,
+        "bash_calls": 1,
+        "read_calls": 1,
+        "parse_errors": 0,
+        "valid_tool_calls": 4,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 8.89
+      }
+    },
+    "5b_rep_aligned_lora_blind": {
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.521,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.1,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.125,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.283,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.604,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.537,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.309,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 1,
+        "bash_calls": 6,
+        "read_calls": 8,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS3"
+        ],
+        "elapsed_sec": 53.54,
+        "reused_from_oracle": false
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.396,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 5,
+        "bash_calls": 4,
+        "read_calls": 7,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 68.28,
+        "reused_from_oracle": false
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 5,
+        "bash_calls": 3,
+        "read_calls": 6,
+        "parse_errors": 2,
+        "valid_tool_calls": 14,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 200.6,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": true,
+        "reward": 0.95,
+        "turns_used": 16,
+        "edits": 6,
+        "bash_calls": 0,
+        "read_calls": 4,
+        "parse_errors": 6,
+        "valid_tool_calls": 10,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 143.08,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.3,
+        "turns_used": 16,
+        "edits": 5,
+        "bash_calls": 3,
+        "read_calls": 8,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 122.98,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.31,
+        "turns_used": 16,
+        "edits": 3,
+        "bash_calls": 8,
+        "read_calls": 5,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS4"
+        ],
+        "elapsed_sec": 110.32,
+        "reused_from_oracle": false
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 12,
+        "bash_calls": 0,
+        "read_calls": 4,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 84.23,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 4,
+        "edits": 1,
+        "bash_calls": 1,
+        "read_calls": 1,
+        "parse_errors": 0,
+        "valid_tool_calls": 4,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 8.89,
+        "reused_from_oracle": true
+      }
+    },
+    "6a_hybrid_episodic_plus_lora_oracle": {
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.667,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.1,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.625,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.188,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.283,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.625,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.309,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": false,
+        "outcome_passed": true,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 3,
+        "bash_calls": 6,
+        "read_calls": 7,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS4"
+        ],
+        "elapsed_sec": 63.24
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 2,
+        "bash_calls": 8,
+        "read_calls": 6,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS4"
+        ],
+        "elapsed_sec": 66.16
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4,
+        "bash_calls": 3,
+        "read_calls": 3,
+        "parse_errors": 6,
+        "valid_tool_calls": 10,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 199.94
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": true,
+        "reward": 0.3,
+        "turns_used": 16,
+        "edits": 7,
+        "bash_calls": 6,
+        "read_calls": 3,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 95.02
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.3,
+        "turns_used": 16,
+        "edits": 4,
+        "bash_calls": 6,
+        "read_calls": 5,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 77.95
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.31,
+        "turns_used": 16,
+        "edits": 0,
+        "bash_calls": 1,
+        "read_calls": 8,
+        "parse_errors": 7,
+        "valid_tool_calls": 9,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 40.23
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.075,
+        "turns_used": 16,
+        "edits": 11,
+        "bash_calls": 1,
+        "read_calls": 4,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1",
+          "E1-LS3",
+          "E1-LS4"
+        ],
+        "elapsed_sec": 76.75
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 12,
+        "edits": 1,
+        "bash_calls": 9,
+        "read_calls": 1,
+        "parse_errors": 0,
+        "valid_tool_calls": 12,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 27.18
+      }
+    },
+    "6b_hybrid_episodic_plus_lora_blind": {
+      "E1-LS2-T1": {
+        "task_id": "E1-LS2-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.667,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T2": {
+        "task_id": "E1-LS2-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.1,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T3": {
+        "task_id": "E1-LS2-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.25,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T4": {
+        "task_id": "E1-LS2-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T1": {
+        "task_id": "E1-LS3-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.625,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T5": {
+        "task_id": "E1-LS2-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.188,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T1": {
+        "task_id": "E1-LS5-T1",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T2": {
+        "task_id": "E1-LS3-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.875,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T6": {
+        "task_id": "E1-LS2-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.567,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS2-T0_neg": {
+        "task_id": "E1-LS2-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T2": {
+        "task_id": "E1-LS5-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.417,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T3": {
+        "task_id": "E1-LS5-T3",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T1": {
+        "task_id": "E1-LS4-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T3": {
+        "task_id": "E1-LS3-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.375,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T4": {
+        "task_id": "E1-LS5-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.625,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T1": {
+        "task_id": "E1-LS1-T1",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T5": {
+        "task_id": "E1-LS5-T5",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T2": {
+        "task_id": "E1-LS4-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.309,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T4": {
+        "task_id": "E1-LS3-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.438,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T3": {
+        "task_id": "E1-LS4-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T5": {
+        "task_id": "E1-LS3-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T6": {
+        "task_id": "E1-LS5-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS5-T0_neg": {
+        "task_id": "E1-LS5-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T4": {
+        "task_id": "E1-LS4-T4",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 12,
+        "edits": 1,
+        "bash_calls": 9,
+        "read_calls": 1,
+        "parse_errors": 0,
+        "valid_tool_calls": 12,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS3"
+        ],
+        "elapsed_sec": 42.99,
+        "reused_from_oracle": false
+      },
+      "E1-LS3-T6": {
+        "task_id": "E1-LS3-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS3-T0_neg": {
+        "task_id": "E1-LS3-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T5": {
+        "task_id": "E1-LS4-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.75,
+        "turns_used": 16,
+        "edits": 4,
+        "bash_calls": 7,
+        "read_calls": 5,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 68.2,
+        "reused_from_oracle": false
+      },
+      "E1-LS4-T6": {
+        "task_id": "E1-LS4-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.333,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS4-T0_neg": {
+        "task_id": "E1-LS4-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 16,
+        "edits": 4
+      },
+      "E1-LS1-T2": {
+        "task_id": "E1-LS1-T2",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.15,
+        "turns_used": 16,
+        "edits": 4,
+        "bash_calls": 3,
+        "read_calls": 3,
+        "parse_errors": 6,
+        "valid_tool_calls": 10,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 199.94,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T3": {
+        "task_id": "E1-LS1-T3",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": true,
+        "reward": 0.3,
+        "turns_used": 16,
+        "edits": 7,
+        "bash_calls": 6,
+        "read_calls": 3,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 95.02,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T4": {
+        "task_id": "E1-LS1-T4",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.3,
+        "turns_used": 16,
+        "edits": 4,
+        "bash_calls": 6,
+        "read_calls": 5,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 77.95,
+        "reused_from_oracle": true
+      },
+      "E1-LS1-T5": {
+        "task_id": "E1-LS1-T5",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.31,
+        "turns_used": 16,
+        "edits": 2,
+        "bash_calls": 10,
+        "read_calls": 4,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS4"
+        ],
+        "elapsed_sec": 140.0,
+        "reused_from_oracle": false
+      },
+      "E1-LS1-T6": {
+        "task_id": "E1-LS1-T6",
+        "verifier_passed": false,
+        "outcome_passed": false,
+        "process_passed": false,
+        "reward": 0.075,
+        "turns_used": 16,
+        "edits": 7,
+        "bash_calls": 2,
+        "read_calls": 7,
+        "parse_errors": 0,
+        "valid_tool_calls": 16,
+        "called_done": false,
+        "selected_families": [
+          "E1-LS1",
+          "E1-LS4"
+        ],
+        "elapsed_sec": 62.51,
+        "reused_from_oracle": false
+      },
+      "E1-LS1-T0_neg": {
+        "task_id": "E1-LS1-T0_neg",
+        "verifier_passed": true,
+        "outcome_passed": true,
+        "process_passed": true,
+        "reward": 1.0,
+        "turns_used": 12,
+        "edits": 1,
+        "bash_calls": 9,
+        "read_calls": 1,
+        "parse_errors": 0,
+        "valid_tool_calls": 12,
+        "called_done": true,
+        "selected_families": [
+          "E1-LS1"
+        ],
+        "elapsed_sec": 27.18,
+        "reused_from_oracle": true
+      }
+    }
+  }
+}

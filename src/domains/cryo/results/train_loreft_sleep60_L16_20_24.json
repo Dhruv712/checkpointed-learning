@@ -1,0 +1,112 @@
+{
+  "method": "loreft",
+  "run_name": "loreft_sleep60_L16_20_24",
+  "dataset_name": "train_sleep60",
+  "model": "Qwen/Qwen3-4B",
+  "target_layers": [
+    16,
+    20,
+    24
+  ],
+  "n_train": 60,
+  "adapter_dir": "/root/cryo/adapters/loreft_sleep60_L16_20_24",
+  "history": [
+    {
+      "epoch": 1,
+      "step": 60,
+      "align_loss": 0.79179,
+      "readout_loss": 1.72758
+    },
+    {
+      "epoch": 2,
+      "step": 120,
+      "align_loss": 0.7095,
+      "readout_loss": 1.34144
+    },
+    {
+      "epoch": 3,
+      "step": 180,
+      "align_loss": 0.70232,
+      "readout_loss": 1.14872
+    },
+    {
+      "epoch": 4,
+      "step": 240,
+      "align_loss": 0.70106,
+      "readout_loss": 1.11425
+    },
+    {
+      "epoch": 5,
+      "step": 300,
+      "align_loss": 0.71032,
+      "readout_loss": 1.02131
+    },
+    {
+      "epoch": 6,
+      "step": 360,
+      "align_loss": 0.71107,
+      "readout_loss": 0.89911
+    },
+    {
+      "epoch": 7,
+      "step": 420,
+      "align_loss": 0.71498,
+      "readout_loss": 0.90345
+    },
+    {
+      "epoch": 8,
+      "step": 480,
+      "align_loss": 0.72268,
+      "readout_loss": 0.83461
+    },
+    {
+      "epoch": 9,
+      "step": 540,
+      "align_loss": 0.7215,
+      "readout_loss": 0.84435
+    },
+    {
+      "epoch": 10,
+      "step": 600,
+      "align_loss": 0.72064,
+      "readout_loss": 0.79181
+    },
+    {
+      "epoch": 11,
+      "step": 660,
+      "align_loss": 0.71524,
+      "readout_loss": 0.75653
+    },
+    {
+      "epoch": 12,
+      "step": 720,
+      "align_loss": 0.71484,
+      "readout_loss": 0.72774
+    },
+    {
+      "epoch": 13,
+      "step": 780,
+      "align_loss": 0.71117,
+      "readout_loss": 0.59461
+    },
+    {
+      "epoch": 14,
+      "step": 840,
+      "align_loss": 0.71008,
+      "readout_loss": 0.6142
+    },
+    {
+      "epoch": 15,
+      "step": 900,
+      "align_loss": 0.70184,
+      "readout_loss": 0.55285
+    },
+    {
+      "epoch": 16,
+      "step": 960,
+      "align_loss": 0.70868,
+      "readout_loss": 0.53133
+    }
+  ],
+  "summary_file": "/root/cryo/results/train_loreft_sleep60_L16_20_24.json"
+}

@@ -1,0 +1,2658 @@
+{
+  "experiment": "Experiment 10 \u2014 The 100-Lesson Continual Learning Challenge",
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "part_a_sufficient_statistics_seed42": {
+    "equivalence_across_100_lessons": {
+      "T_5": {
+        "num_lessons": 5,
+        "total_historical_tokens_M": 168,
+        "float64_rel_fro_error_vs_joint": 2.6166779272862826e-13,
+        "float32_rel_fro_error_vs_joint": 0.00021304,
+        "sketch_32mb_rel_fro_error_vs_joint": 0.001398,
+        "raw_historical_activations_mb": 3.9375,
+        "full_sufficient_stats_bf16_mb": 228.0,
+        "compressed_sketch_stats_mb": 21.5
+      },
+      "T_10": {
+        "num_lessons": 10,
+        "total_historical_tokens_M": 334,
+        "float64_rel_fro_error_vs_joint": 2.746163712482104e-13,
+        "float32_rel_fro_error_vs_joint": 0.00021625,
+        "sketch_32mb_rel_fro_error_vs_joint": 0.071536,
+        "raw_historical_activations_mb": 7.8281,
+        "full_sufficient_stats_bf16_mb": 228.0,
+        "compressed_sketch_stats_mb": 21.5
+      },
+      "T_25": {
+        "num_lessons": 25,
+        "total_historical_tokens_M": 828,
+        "float64_rel_fro_error_vs_joint": 3.312470420901401e-13,
+        "float32_rel_fro_error_vs_joint": 0.00022567,
+        "sketch_32mb_rel_fro_error_vs_joint": 0.162073,
+        "raw_historical_activations_mb": 19.4062,
+        "full_sufficient_stats_bf16_mb": 228.0,
+        "compressed_sketch_stats_mb": 21.5
+      },
+      "T_50": {
+        "num_lessons": 50,
+        "total_historical_tokens_M": 1654,
+        "float64_rel_fro_error_vs_joint": 4.205023087738696e-13,
+        "float32_rel_fro_error_vs_joint": 0.00022987,
+        "sketch_32mb_rel_fro_error_vs_joint": 0.147267,
+        "raw_historical_activations_mb": 38.7656,
+        "full_sufficient_stats_bf16_mb": 228.0,
+        "compressed_sketch_stats_mb": 21.5
+      },
+      "T_100": {
+        "num_lessons": 100,
+        "total_historical_tokens_M": 3300,
+        "float64_rel_fro_error_vs_joint": 4.937008326313649e-13,
+        "float32_rel_fro_error_vs_joint": 0.00023562,
+        "sketch_32mb_rel_fro_error_vs_joint": 0.125779,
+        "raw_historical_activations_mb": 77.3438,
+        "full_sufficient_stats_bf16_mb": 228.0,
+        "compressed_sketch_stats_mb": 21.5
+      }
+    },
+    "upstream_representation_drift_falsification": [
+      {
+        "upstream_rel_weight_perturbation": 0.0,
+        "downstream_L24_input_drift_pct": 0.0,
+        "stale_sufficient_stats_shift_cosine": 0.7789,
+        "recomputed_fresh_shift_cosine": 0.7789,
+        "cosine_degradation_from_stale_stats": 0.0
+      },
+      {
+        "upstream_rel_weight_perturbation": 0.01,
+        "downstream_L24_input_drift_pct": 8.35,
+        "stale_sufficient_stats_shift_cosine": 0.7738,
+        "recomputed_fresh_shift_cosine": 0.777,
+        "cosine_degradation_from_stale_stats": 0.0032
+      },
+      {
+        "upstream_rel_weight_perturbation": 0.03,
+        "downstream_L24_input_drift_pct": 26.08,
+        "stale_sufficient_stats_shift_cosine": 0.7388,
+        "recomputed_fresh_shift_cosine": 0.7709,
+        "cosine_degradation_from_stale_stats": 0.0321
+      },
+      {
+        "upstream_rel_weight_perturbation": 0.08,
+        "downstream_L24_input_drift_pct": 70.4,
+        "stale_sufficient_stats_shift_cosine": 0.4606,
+        "recomputed_fresh_shift_cosine": 0.7384,
+        "cosine_degradation_from_stale_stats": 0.2778
+      },
+      {
+        "upstream_rel_weight_perturbation": 0.15,
+        "downstream_L24_input_drift_pct": 97.81,
+        "stale_sufficient_stats_shift_cosine": 0.2093,
+        "recomputed_fresh_shift_cosine": 0.739,
+        "cosine_degradation_from_stale_stats": 0.5297
+      }
+    ]
+  },
+  "part_b_aggregated_100_lesson_stream": {
+    "T_5": {
+      "lessons_taught": 5,
+      "base_zero_shot_acc": {
+        "mean": 28.333,
+        "std": 5.774
+      },
+      "oracle_single_lesson_teacher_icl_acc": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "shared_weight_methods": {
+        "1_seq_sft_lora": {
+          "retained_accuracy": 20.0,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 13.333,
+            "std": 11.547
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "3_shared_rep_align_nullspace": {
+          "retained_accuracy": 20.0,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 1.875,
+          "storage_bytes": 1966080,
+          "retained_accuracy_mean_std": {
+            "mean": 13.333,
+            "std": 11.547
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4a_shared_analytical_naive_overwrite": {
+          "retained_accuracy": 20.0,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 20.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4b_shared_analytical_prior_nullspace_zero_target": {
+          "retained_accuracy": 40.0,
+          "cumulative_useful_lessons": 1.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 40.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.793,
+            "std": 0.358
+          }
+        },
+        "4c_shared_analytical_sufficient_stats_exact": {
+          "retained_accuracy": 80.0,
+          "correction_override_accuracy": null,
+          "heldout_shift_cosine": 0.8878,
+          "independent_general_qa_acc": 83.33,
+          "cumulative_useful_lessons": 3.67,
+          "active_weight_storage_megabytes": 0.375,
+          "persistent_sufficient_stats_bf16_megabytes": 228.0,
+          "retained_accuracy_mean_std": {
+            "mean": 80.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 3.6,
+            "std": 0.121
+          }
+        },
+        "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+          "retained_accuracy": 80.0,
+          "cumulative_useful_lessons": 3.67,
+          "persistent_storage_megabytes": 21.52,
+          "retained_accuracy_mean_std": {
+            "mean": 80.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 3.6,
+            "std": 0.121
+          }
+        }
+      },
+      "routed_and_memory_methods": {
+        "5a_prototype_neurogenesis_unbounded": {
+          "retained_accuracy": 80.0,
+          "routing_accuracy_pct": 100.0,
+          "cumulative_useful_lessons": 3.67,
+          "num_active_branches": 5,
+          "storage_megabytes": 1.9238,
+          "storage_bytes": 2017280,
+          "retained_accuracy_mean_std": {
+            "mean": 93.333,
+            "std": 11.547
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 4.557,
+            "std": 0.768
+          }
+        },
+        "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+          "retained_accuracy": 80.0,
+          "cumulative_useful_lessons": 3.67,
+          "num_active_branches": 5,
+          "storage_megabytes": 1.9238,
+          "storage_bytes": 2017280,
+          "retained_accuracy_mean_std": {
+            "mean": 93.333,
+            "std": 11.547
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 4.557,
+            "std": 0.768
+          }
+        },
+        "6_neurogenesis_sleep_consolidation_5piles": {
+          "retained_accuracy": 80.0,
+          "cumulative_useful_lessons": 3.67,
+          "num_cortical_piles": 5,
+          "storage_megabytes": 3.7988,
+          "storage_bytes": 3983360,
+          "retained_accuracy_mean_std": {
+            "mean": 80.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 3.6,
+            "std": 0.121
+          }
+        },
+        "9a_rag_top2_retrieval_icl": {
+          "retained_accuracy": 80.0,
+          "cumulative_useful_lessons": 3.67,
+          "storage_megabytes": 0.0513,
+          "retained_accuracy_mean_std": {
+            "mean": 86.667,
+            "std": 11.547
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 4.113,
+            "std": 0.768
+          }
+        },
+        "9b_long_context_all_lessons_icl": {
+          "retained_accuracy": 60.0,
+          "prompt_context_tokens_per_query": 284,
+          "cumulative_useful_lessons": 2.33,
+          "retained_accuracy_mean_std": {
+            "mean": 73.333,
+            "std": 23.094
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 3.22,
+            "std": 1.542
+          }
+        }
+      }
+    },
+    "T_10": {
+      "lessons_taught": 10,
+      "base_zero_shot_acc": {
+        "mean": 28.333,
+        "std": 5.774
+      },
+      "oracle_single_lesson_teacher_icl_acc": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "shared_weight_methods": {
+        "1_seq_sft_lora": {
+          "retained_accuracy": 14.29,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 9.527,
+            "std": 8.25
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "3_shared_rep_align_nullspace": {
+          "retained_accuracy": 0.0,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 1.875,
+          "storage_bytes": 1966080,
+          "retained_accuracy_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4a_shared_analytical_naive_overwrite": {
+          "retained_accuracy": 28.57,
+          "cumulative_useful_lessons": 0.48,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 33.333,
+            "std": 8.25
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.953,
+            "std": 1.259
+          }
+        },
+        "4b_shared_analytical_prior_nullspace_zero_target": {
+          "retained_accuracy": 42.86,
+          "cumulative_useful_lessons": 2.38,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 42.86,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 1.99,
+            "std": 0.675
+          }
+        },
+        "4c_shared_analytical_sufficient_stats_exact": {
+          "retained_accuracy": 71.43,
+          "correction_override_accuracy": null,
+          "heldout_shift_cosine": 0.8897,
+          "independent_general_qa_acc": 83.33,
+          "cumulative_useful_lessons": 6.19,
+          "active_weight_storage_megabytes": 0.375,
+          "persistent_sufficient_stats_bf16_megabytes": 228.0,
+          "retained_accuracy_mean_std": {
+            "mean": 61.903,
+            "std": 8.25
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 4.63,
+            "std": 1.421
+          }
+        },
+        "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+          "retained_accuracy": 57.14,
+          "cumulative_useful_lessons": 4.29,
+          "persistent_storage_megabytes": 21.52,
+          "retained_accuracy_mean_std": {
+            "mean": 52.38,
+            "std": 8.245
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 3.36,
+            "std": 0.956
+          }
+        }
+      },
+      "routed_and_memory_methods": {
+        "5a_prototype_neurogenesis_unbounded": {
+          "retained_accuracy": 71.43,
+          "routing_accuracy_pct": 85.71,
+          "cumulative_useful_lessons": 6.19,
+          "num_active_branches": 10,
+          "storage_megabytes": 3.8477,
+          "storage_bytes": 4034560,
+          "retained_accuracy_mean_std": {
+            "mean": 76.19,
+            "std": 8.245
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 6.627,
+            "std": 1.301
+          }
+        },
+        "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+          "retained_accuracy": 42.86,
+          "cumulative_useful_lessons": 2.38,
+          "num_active_branches": 8,
+          "storage_megabytes": 3.0781,
+          "storage_bytes": 3227648,
+          "retained_accuracy_mean_std": {
+            "mean": 52.383,
+            "std": 16.495
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 3.26,
+            "std": 2.604
+          }
+        },
+        "6_neurogenesis_sleep_consolidation_5piles": {
+          "retained_accuracy": 71.43,
+          "cumulative_useful_lessons": 6.19,
+          "num_cortical_piles": 5,
+          "storage_megabytes": 3.7988,
+          "storage_bytes": 3983360,
+          "retained_accuracy_mean_std": {
+            "mean": 57.143,
+            "std": 14.285
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 3.993,
+            "std": 1.971
+          }
+        },
+        "9a_rag_top2_retrieval_icl": {
+          "retained_accuracy": 100.0,
+          "cumulative_useful_lessons": 10.0,
+          "storage_megabytes": 0.1025,
+          "retained_accuracy_mean_std": {
+            "mean": 76.19,
+            "std": 21.823
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 6.533,
+            "std": 3.308
+          }
+        },
+        "9b_long_context_all_lessons_icl": {
+          "retained_accuracy": 85.71,
+          "prompt_context_tokens_per_query": 566,
+          "cumulative_useful_lessons": 8.09,
+          "retained_accuracy_mean_std": {
+            "mean": 71.427,
+            "std": 24.739
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 6.09,
+            "std": 3.216
+          }
+        }
+      }
+    },
+    "T_25": {
+      "lessons_taught": 25,
+      "base_zero_shot_acc": {
+        "mean": 28.333,
+        "std": 5.774
+      },
+      "oracle_single_lesson_teacher_icl_acc": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "shared_weight_methods": {
+        "1_seq_sft_lora": {
+          "retained_accuracy": 10.0,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 10.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "3_shared_rep_align_nullspace": {
+          "retained_accuracy": 0.0,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 1.875,
+          "storage_bytes": 1966080,
+          "retained_accuracy_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4a_shared_analytical_naive_overwrite": {
+          "retained_accuracy": 20.0,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 20.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4b_shared_analytical_prior_nullspace_zero_target": {
+          "retained_accuracy": 50.0,
+          "cumulative_useful_lessons": 8.33,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 43.333,
+            "std": 5.774
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 5.083,
+            "std": 3.206
+          }
+        },
+        "4c_shared_analytical_sufficient_stats_exact": {
+          "retained_accuracy": 70.0,
+          "correction_override_accuracy": null,
+          "heldout_shift_cosine": 0.8845,
+          "independent_general_qa_acc": 91.67,
+          "cumulative_useful_lessons": 15.0,
+          "active_weight_storage_megabytes": 0.375,
+          "persistent_sufficient_stats_bf16_megabytes": 228.0,
+          "retained_accuracy_mean_std": {
+            "mean": 56.667,
+            "std": 11.547
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 9.7,
+            "std": 4.765
+          }
+        },
+        "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+          "retained_accuracy": 70.0,
+          "cumulative_useful_lessons": 15.0,
+          "persistent_storage_megabytes": 21.52,
+          "retained_accuracy_mean_std": {
+            "mean": 63.333,
+            "std": 11.547
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 12.263,
+            "std": 3.492
+          }
+        }
+      },
+      "routed_and_memory_methods": {
+        "5a_prototype_neurogenesis_unbounded": {
+          "retained_accuracy": 80.0,
+          "routing_accuracy_pct": 90.0,
+          "cumulative_useful_lessons": 18.33,
+          "num_active_branches": 25,
+          "storage_megabytes": 9.6191,
+          "storage_bytes": 10086400,
+          "retained_accuracy_mean_std": {
+            "mean": 63.333,
+            "std": 15.275
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 12.093,
+            "std": 5.439
+          }
+        },
+        "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+          "retained_accuracy": 40.0,
+          "cumulative_useful_lessons": 5.0,
+          "num_active_branches": 8,
+          "storage_megabytes": 3.0781,
+          "storage_bytes": 3227648,
+          "retained_accuracy_mean_std": {
+            "mean": 33.333,
+            "std": 5.774
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 2.223,
+            "std": 2.546
+          }
+        },
+        "6_neurogenesis_sleep_consolidation_5piles": {
+          "retained_accuracy": 60.0,
+          "cumulative_useful_lessons": 11.67,
+          "num_cortical_piles": 5,
+          "storage_megabytes": 3.7988,
+          "storage_bytes": 3983360,
+          "retained_accuracy_mean_std": {
+            "mean": 46.667,
+            "std": 11.547
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 6.197,
+            "std": 4.984
+          }
+        },
+        "9a_rag_top2_retrieval_icl": {
+          "retained_accuracy": 87.5,
+          "cumulative_useful_lessons": 20.83,
+          "storage_megabytes": 0.2563,
+          "retained_accuracy_mean_std": {
+            "mean": 66.667,
+            "std": 36.084
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 13.673,
+            "std": 11.846
+          }
+        },
+        "9b_long_context_all_lessons_icl": {
+          "retained_accuracy": 50.0,
+          "prompt_context_tokens_per_query": 1408,
+          "cumulative_useful_lessons": 8.33,
+          "retained_accuracy_mean_std": {
+            "mean": 54.167,
+            "std": 7.217
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 9.08,
+            "std": 1.299
+          }
+        }
+      }
+    },
+    "T_50": {
+      "lessons_taught": 50,
+      "base_zero_shot_acc": {
+        "mean": 28.333,
+        "std": 5.774
+      },
+      "oracle_single_lesson_teacher_icl_acc": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "shared_weight_methods": {
+        "1_seq_sft_lora": {
+          "retained_accuracy": 7.69,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 7.69,
+            "std": 7.69
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "3_shared_rep_align_nullspace": {
+          "retained_accuracy": 0.0,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 1.875,
+          "storage_bytes": 1966080,
+          "retained_accuracy_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4a_shared_analytical_naive_overwrite": {
+          "retained_accuracy": 15.38,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 17.947,
+            "std": 4.446
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4b_shared_analytical_prior_nullspace_zero_target": {
+          "retained_accuracy": 30.77,
+          "cumulative_useful_lessons": 3.85,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 35.897,
+            "std": 4.44
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 5.16,
+            "std": 3.353
+          }
+        },
+        "4c_shared_analytical_sufficient_stats_exact": {
+          "retained_accuracy": 53.85,
+          "correction_override_accuracy": null,
+          "heldout_shift_cosine": 0.8835,
+          "independent_general_qa_acc": 83.33,
+          "cumulative_useful_lessons": 19.23,
+          "active_weight_storage_megabytes": 0.375,
+          "persistent_sufficient_stats_bf16_megabytes": 228.0,
+          "retained_accuracy_mean_std": {
+            "mean": 51.283,
+            "std": 19.358
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 16.47,
+            "std": 11.491
+          }
+        },
+        "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+          "retained_accuracy": 53.85,
+          "cumulative_useful_lessons": 19.23,
+          "persistent_storage_megabytes": 21.52,
+          "retained_accuracy_mean_std": {
+            "mean": 56.413,
+            "std": 4.44
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 19.363,
+            "std": 4.931
+          }
+        }
+      },
+      "routed_and_memory_methods": {
+        "5a_prototype_neurogenesis_unbounded": {
+          "retained_accuracy": 76.92,
+          "routing_accuracy_pct": 84.62,
+          "cumulative_useful_lessons": 34.61,
+          "num_active_branches": 50,
+          "storage_megabytes": 19.2383,
+          "storage_bytes": 20172800,
+          "retained_accuracy_mean_std": {
+            "mean": 56.41,
+            "std": 19.357
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 19.36,
+            "std": 13.493
+          }
+        },
+        "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+          "retained_accuracy": 15.38,
+          "cumulative_useful_lessons": 0.0,
+          "num_active_branches": 8,
+          "storage_megabytes": 3.0781,
+          "storage_bytes": 3227648,
+          "retained_accuracy_mean_std": {
+            "mean": 20.51,
+            "std": 8.885
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 1.283,
+            "std": 2.223
+          }
+        },
+        "6_neurogenesis_sleep_consolidation_5piles": {
+          "retained_accuracy": 61.54,
+          "cumulative_useful_lessons": 24.36,
+          "num_cortical_piles": 5,
+          "storage_megabytes": 3.7988,
+          "storage_bytes": 3983360,
+          "retained_accuracy_mean_std": {
+            "mean": 43.59,
+            "std": 19.357
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 10.98,
+            "std": 12.356
+          }
+        },
+        "9a_rag_top2_retrieval_icl": {
+          "retained_accuracy": 62.5,
+          "cumulative_useful_lessons": 25.0,
+          "storage_megabytes": 0.5127,
+          "retained_accuracy_mean_std": {
+            "mean": 58.333,
+            "std": 31.458
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 21.793,
+            "std": 20.38
+          }
+        },
+        "9b_long_context_all_lessons_icl": {
+          "retained_accuracy": 62.5,
+          "prompt_context_tokens_per_query": 2814,
+          "cumulative_useful_lessons": 25.0,
+          "retained_accuracy_mean_std": {
+            "mean": 50.0,
+            "std": 12.5
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 14.957,
+            "std": 8.845
+          }
+        }
+      }
+    },
+    "T_100": {
+      "lessons_taught": 100,
+      "base_zero_shot_acc": {
+        "mean": 28.333,
+        "std": 5.774
+      },
+      "oracle_single_lesson_teacher_icl_acc": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "shared_weight_methods": {
+        "1_seq_sft_lora": {
+          "retained_accuracy": 7.69,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 10.253,
+            "std": 4.44
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "3_shared_rep_align_nullspace": {
+          "retained_accuracy": 0.0,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 1.875,
+          "storage_bytes": 1966080,
+          "retained_accuracy_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4a_shared_analytical_naive_overwrite": {
+          "retained_accuracy": 23.08,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 23.08,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4b_shared_analytical_prior_nullspace_zero_target": {
+          "retained_accuracy": 15.38,
+          "cumulative_useful_lessons": 0.0,
+          "storage_megabytes": 0.375,
+          "storage_bytes": 393216,
+          "retained_accuracy_mean_std": {
+            "mean": 20.51,
+            "std": 8.885
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4c_shared_analytical_sufficient_stats_exact": {
+          "retained_accuracy": 15.38,
+          "correction_override_accuracy": 10.0,
+          "heldout_shift_cosine": 0.8763,
+          "independent_general_qa_acc": 83.33,
+          "cumulative_useful_lessons": 0.0,
+          "active_weight_storage_megabytes": 0.375,
+          "persistent_sufficient_stats_bf16_megabytes": 228.0,
+          "retained_accuracy_mean_std": {
+            "mean": 15.38,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+          "retained_accuracy": 15.38,
+          "cumulative_useful_lessons": 0.0,
+          "persistent_storage_megabytes": 21.52,
+          "retained_accuracy_mean_std": {
+            "mean": 15.38,
+            "std": 0.0
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        }
+      },
+      "routed_and_memory_methods": {
+        "5a_prototype_neurogenesis_unbounded": {
+          "retained_accuracy": 53.85,
+          "routing_accuracy_pct": 53.85,
+          "cumulative_useful_lessons": 38.47,
+          "num_active_branches": 90,
+          "storage_megabytes": 34.6289,
+          "storage_bytes": 36311040,
+          "retained_accuracy_mean_std": {
+            "mean": 38.463,
+            "std": 15.385
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 14.597,
+            "std": 20.845
+          }
+        },
+        "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+          "retained_accuracy": 15.38,
+          "cumulative_useful_lessons": 0.0,
+          "num_active_branches": 8,
+          "storage_megabytes": 3.0781,
+          "storage_bytes": 3227648,
+          "retained_accuracy_mean_std": {
+            "mean": 30.767,
+            "std": 15.385
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 8.28,
+            "std": 8.59
+          }
+        },
+        "6_neurogenesis_sleep_consolidation_5piles": {
+          "retained_accuracy": 23.08,
+          "cumulative_useful_lessons": 0.0,
+          "num_cortical_piles": 5,
+          "storage_megabytes": 3.7988,
+          "storage_bytes": 3983360,
+          "retained_accuracy_mean_std": {
+            "mean": 20.513,
+            "std": 4.446
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "9a_rag_top2_retrieval_icl": {
+          "retained_accuracy": 50.0,
+          "cumulative_useful_lessons": 33.33,
+          "storage_megabytes": 1.0254,
+          "retained_accuracy_mean_std": {
+            "mean": 45.833,
+            "std": 19.094
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 25.213,
+            "std": 22.292
+          }
+        },
+        "9b_long_context_all_lessons_icl": {
+          "retained_accuracy": 62.5,
+          "prompt_context_tokens_per_query": 5054,
+          "cumulative_useful_lessons": 50.0,
+          "retained_accuracy_mean_std": {
+            "mean": 45.833,
+            "std": 19.094
+          },
+          "cumulative_useful_lessons_mean_std": {
+            "mean": 24.36,
+            "std": 25.025
+          }
+        }
+      }
+    }
+  },
+  "part_c_sleep_consolidation_ablations": {
+    "1_no_merging_5branches": {
+      "cl5_macro_accuracy": 61.33,
+      "per_task_accuracy": {
+        "dbpedia": 93.33,
+        "amazon": 46.67,
+        "yahoo": 53.33,
+        "agnews": 53.33,
+        "yelp": 60.0
+      },
+      "num_adapters_stored": 5,
+      "storage_megabytes": 1.9238,
+      "accuracy_per_megabyte": 31.88
+    },
+    "2_ordinary_adapter_averaging_0replay": {
+      "cl5_macro_accuracy": 58.67,
+      "per_task_accuracy": {
+        "dbpedia": 86.67,
+        "amazon": 46.67,
+        "yahoo": 46.67,
+        "agnews": 53.33,
+        "yelp": 60.0
+      },
+      "num_adapters_stored": 2,
+      "storage_megabytes": 0.7695,
+      "accuracy_per_megabyte": 76.24
+    },
+    "3_task_arithmetic_0replay": {
+      "cl5_macro_accuracy": 58.67,
+      "per_task_accuracy": {
+        "dbpedia": 93.33,
+        "amazon": 46.67,
+        "yahoo": 46.67,
+        "agnews": 46.67,
+        "yelp": 60.0
+      },
+      "num_adapters_stored": 2,
+      "storage_megabytes": 0.7695,
+      "accuracy_per_megabyte": 76.24
+    },
+    "4_ties_merging_0replay": {
+      "cl5_macro_accuracy": 56.0,
+      "per_task_accuracy": {
+        "dbpedia": 86.67,
+        "amazon": 46.67,
+        "yahoo": 40.0,
+        "agnews": 46.67,
+        "yelp": 60.0
+      },
+      "num_adapters_stored": 2,
+      "storage_megabytes": 0.7695,
+      "accuracy_per_megabyte": 72.77
+    },
+    "5_svd_compression_only_0replay": {
+      "cl5_macro_accuracy": 58.67,
+      "per_task_accuracy": {
+        "dbpedia": 80.0,
+        "amazon": 53.33,
+        "yahoo": 46.67,
+        "agnews": 53.33,
+        "yelp": 60.0
+      },
+      "num_adapters_stored": 2,
+      "storage_megabytes": 0.7695,
+      "accuracy_per_megabyte": 76.24
+    },
+    "6_replay_merging_no_svd_warmstart": {
+      "cl5_macro_accuracy": 54.67,
+      "per_task_accuracy": {
+        "dbpedia": 86.67,
+        "amazon": 46.67,
+        "yahoo": 33.33,
+        "agnews": 40.0,
+        "yelp": 66.67
+      },
+      "num_adapters_stored": 2,
+      "storage_megabytes": 0.7695,
+      "accuracy_per_megabyte": 71.05
+    },
+    "7_random_branch_selection_plus_sleep": {
+      "cl5_macro_accuracy": 60.0,
+      "per_task_accuracy": {
+        "dbpedia": 93.33,
+        "amazon": 53.33,
+        "yahoo": 40.0,
+        "agnews": 46.67,
+        "yelp": 66.67
+      },
+      "num_adapters_stored": 2,
+      "storage_megabytes": 0.7695,
+      "accuracy_per_megabyte": 77.97
+    },
+    "8_complete_sleep_similarity_svd_replay": {
+      "cl5_macro_accuracy": 56.0,
+      "per_task_accuracy": {
+        "dbpedia": 86.67,
+        "amazon": 40.0,
+        "yahoo": 46.67,
+        "agnews": 46.67,
+        "yelp": 60.0
+      },
+      "num_adapters_stored": 2,
+      "storage_megabytes": 0.7695,
+      "accuracy_per_megabyte": 72.77
+    }
+  },
+  "raw_shards": [
+    {
+      "seed": 42,
+      "elapsed_sec": 867.54,
+      "part_a_sufficient_statistics": {
+        "equivalence_across_100_lessons": {
+          "T_5": {
+            "num_lessons": 5,
+            "total_historical_tokens_M": 168,
+            "float64_rel_fro_error_vs_joint": 2.6166779272862826e-13,
+            "float32_rel_fro_error_vs_joint": 0.00021304,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.001398,
+            "raw_historical_activations_mb": 3.9375,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_10": {
+            "num_lessons": 10,
+            "total_historical_tokens_M": 334,
+            "float64_rel_fro_error_vs_joint": 2.746163712482104e-13,
+            "float32_rel_fro_error_vs_joint": 0.00021625,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.071536,
+            "raw_historical_activations_mb": 7.8281,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_25": {
+            "num_lessons": 25,
+            "total_historical_tokens_M": 828,
+            "float64_rel_fro_error_vs_joint": 3.312470420901401e-13,
+            "float32_rel_fro_error_vs_joint": 0.00022567,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.162073,
+            "raw_historical_activations_mb": 19.4062,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_50": {
+            "num_lessons": 50,
+            "total_historical_tokens_M": 1654,
+            "float64_rel_fro_error_vs_joint": 4.205023087738696e-13,
+            "float32_rel_fro_error_vs_joint": 0.00022987,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.147267,
+            "raw_historical_activations_mb": 38.7656,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_100": {
+            "num_lessons": 100,
+            "total_historical_tokens_M": 3300,
+            "float64_rel_fro_error_vs_joint": 4.937008326313649e-13,
+            "float32_rel_fro_error_vs_joint": 0.00023562,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.125779,
+            "raw_historical_activations_mb": 77.3438,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          }
+        },
+        "upstream_representation_drift_falsification": [
+          {
+            "upstream_rel_weight_perturbation": 0.0,
+            "downstream_L24_input_drift_pct": 0.0,
+            "stale_sufficient_stats_shift_cosine": 0.7789,
+            "recomputed_fresh_shift_cosine": 0.7789,
+            "cosine_degradation_from_stale_stats": 0.0
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.01,
+            "downstream_L24_input_drift_pct": 8.35,
+            "stale_sufficient_stats_shift_cosine": 0.7738,
+            "recomputed_fresh_shift_cosine": 0.777,
+            "cosine_degradation_from_stale_stats": 0.0032
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.03,
+            "downstream_L24_input_drift_pct": 26.08,
+            "stale_sufficient_stats_shift_cosine": 0.7388,
+            "recomputed_fresh_shift_cosine": 0.7709,
+            "cosine_degradation_from_stale_stats": 0.0321
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.08,
+            "downstream_L24_input_drift_pct": 70.4,
+            "stale_sufficient_stats_shift_cosine": 0.4606,
+            "recomputed_fresh_shift_cosine": 0.7384,
+            "cosine_degradation_from_stale_stats": 0.2778
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.15,
+            "downstream_L24_input_drift_pct": 97.81,
+            "stale_sufficient_stats_shift_cosine": 0.2093,
+            "recomputed_fresh_shift_cosine": 0.739,
+            "cosine_degradation_from_stale_stats": 0.5297
+          }
+        ]
+      },
+      "part_b_100_lesson_stream": {
+        "T_5": {
+          "lessons_taught": 5,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 40.0,
+              "cumulative_useful_lessons": 1.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 80.0,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8878,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 3.67,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 80.0,
+              "cumulative_useful_lessons": 3.67,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 80.0,
+              "routing_accuracy_pct": 100.0,
+              "cumulative_useful_lessons": 3.67,
+              "num_active_branches": 5,
+              "storage_megabytes": 1.9238,
+              "storage_bytes": 2017280
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 80.0,
+              "cumulative_useful_lessons": 3.67,
+              "num_active_branches": 5,
+              "storage_megabytes": 1.9238,
+              "storage_bytes": 2017280
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 80.0,
+              "cumulative_useful_lessons": 3.67,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 80.0,
+              "cumulative_useful_lessons": 3.67,
+              "storage_megabytes": 0.0513
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 60.0,
+              "prompt_context_tokens_per_query": 284,
+              "cumulative_useful_lessons": 2.33
+            }
+          }
+        },
+        "T_10": {
+          "lessons_taught": 10,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 14.29,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 28.57,
+              "cumulative_useful_lessons": 0.48,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 42.86,
+              "cumulative_useful_lessons": 2.38,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 71.43,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8897,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 6.19,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 57.14,
+              "cumulative_useful_lessons": 4.29,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 71.43,
+              "routing_accuracy_pct": 85.71,
+              "cumulative_useful_lessons": 6.19,
+              "num_active_branches": 10,
+              "storage_megabytes": 3.8477,
+              "storage_bytes": 4034560
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 42.86,
+              "cumulative_useful_lessons": 2.38,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 71.43,
+              "cumulative_useful_lessons": 6.19,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 100.0,
+              "cumulative_useful_lessons": 10.0,
+              "storage_megabytes": 0.1025
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 85.71,
+              "prompt_context_tokens_per_query": 566,
+              "cumulative_useful_lessons": 8.09
+            }
+          }
+        },
+        "T_25": {
+          "lessons_taught": 25,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 10.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 50.0,
+              "cumulative_useful_lessons": 8.33,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 70.0,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8845,
+              "independent_general_qa_acc": 91.67,
+              "cumulative_useful_lessons": 15.0,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 70.0,
+              "cumulative_useful_lessons": 15.0,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 80.0,
+              "routing_accuracy_pct": 90.0,
+              "cumulative_useful_lessons": 18.33,
+              "num_active_branches": 25,
+              "storage_megabytes": 9.6191,
+              "storage_bytes": 10086400
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 40.0,
+              "cumulative_useful_lessons": 5.0,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 60.0,
+              "cumulative_useful_lessons": 11.67,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 87.5,
+              "cumulative_useful_lessons": 20.83,
+              "storage_megabytes": 0.2563
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 50.0,
+              "prompt_context_tokens_per_query": 1408,
+              "cumulative_useful_lessons": 8.33
+            }
+          }
+        },
+        "T_50": {
+          "lessons_taught": 50,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 7.69,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 30.77,
+              "cumulative_useful_lessons": 3.85,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 53.85,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8835,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 19.23,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 53.85,
+              "cumulative_useful_lessons": 19.23,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 76.92,
+              "routing_accuracy_pct": 84.62,
+              "cumulative_useful_lessons": 34.61,
+              "num_active_branches": 50,
+              "storage_megabytes": 19.2383,
+              "storage_bytes": 20172800
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 61.54,
+              "cumulative_useful_lessons": 24.36,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 62.5,
+              "cumulative_useful_lessons": 25.0,
+              "storage_megabytes": 0.5127
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 62.5,
+              "prompt_context_tokens_per_query": 2814,
+              "cumulative_useful_lessons": 25.0
+            }
+          }
+        },
+        "T_100": {
+          "lessons_taught": 100,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 7.69,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 23.08,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 15.38,
+              "correction_override_accuracy": 10.0,
+              "heldout_shift_cosine": 0.8763,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 0.0,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 53.85,
+              "routing_accuracy_pct": 53.85,
+              "cumulative_useful_lessons": 38.47,
+              "num_active_branches": 90,
+              "storage_megabytes": 34.6289,
+              "storage_bytes": 36311040
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 23.08,
+              "cumulative_useful_lessons": 0.0,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 50.0,
+              "cumulative_useful_lessons": 33.33,
+              "storage_megabytes": 1.0254
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 62.5,
+              "prompt_context_tokens_per_query": 5054,
+              "cumulative_useful_lessons": 50.0
+            }
+          }
+        }
+      },
+      "part_c_sleep_ablations": {
+        "1_no_merging_5branches": {
+          "cl5_macro_accuracy": 61.33,
+          "per_task_accuracy": {
+            "dbpedia": 93.33,
+            "amazon": 46.67,
+            "yahoo": 53.33,
+            "agnews": 53.33,
+            "yelp": 60.0
+          },
+          "num_adapters_stored": 5,
+          "storage_megabytes": 1.9238,
+          "accuracy_per_megabyte": 31.88
+        },
+        "2_ordinary_adapter_averaging_0replay": {
+          "cl5_macro_accuracy": 58.67,
+          "per_task_accuracy": {
+            "dbpedia": 86.67,
+            "amazon": 46.67,
+            "yahoo": 46.67,
+            "agnews": 53.33,
+            "yelp": 60.0
+          },
+          "num_adapters_stored": 2,
+          "storage_megabytes": 0.7695,
+          "accuracy_per_megabyte": 76.24
+        },
+        "3_task_arithmetic_0replay": {
+          "cl5_macro_accuracy": 58.67,
+          "per_task_accuracy": {
+            "dbpedia": 93.33,
+            "amazon": 46.67,
+            "yahoo": 46.67,
+            "agnews": 46.67,
+            "yelp": 60.0
+          },
+          "num_adapters_stored": 2,
+          "storage_megabytes": 0.7695,
+          "accuracy_per_megabyte": 76.24
+        },
+        "4_ties_merging_0replay": {
+          "cl5_macro_accuracy": 56.0,
+          "per_task_accuracy": {
+            "dbpedia": 86.67,
+            "amazon": 46.67,
+            "yahoo": 40.0,
+            "agnews": 46.67,
+            "yelp": 60.0
+          },
+          "num_adapters_stored": 2,
+          "storage_megabytes": 0.7695,
+          "accuracy_per_megabyte": 72.77
+        },
+        "5_svd_compression_only_0replay": {
+          "cl5_macro_accuracy": 58.67,
+          "per_task_accuracy": {
+            "dbpedia": 80.0,
+            "amazon": 53.33,
+            "yahoo": 46.67,
+            "agnews": 53.33,
+            "yelp": 60.0
+          },
+          "num_adapters_stored": 2,
+          "storage_megabytes": 0.7695,
+          "accuracy_per_megabyte": 76.24
+        },
+        "6_replay_merging_no_svd_warmstart": {
+          "cl5_macro_accuracy": 54.67,
+          "per_task_accuracy": {
+            "dbpedia": 86.67,
+            "amazon": 46.67,
+            "yahoo": 33.33,
+            "agnews": 40.0,
+            "yelp": 66.67
+          },
+          "num_adapters_stored": 2,
+          "storage_megabytes": 0.7695,
+          "accuracy_per_megabyte": 71.05
+        },
+        "7_random_branch_selection_plus_sleep": {
+          "cl5_macro_accuracy": 60.0,
+          "per_task_accuracy": {
+            "dbpedia": 93.33,
+            "amazon": 53.33,
+            "yahoo": 40.0,
+            "agnews": 46.67,
+            "yelp": 66.67
+          },
+          "num_adapters_stored": 2,
+          "storage_megabytes": 0.7695,
+          "accuracy_per_megabyte": 77.97
+        },
+        "8_complete_sleep_similarity_svd_replay": {
+          "cl5_macro_accuracy": 56.0,
+          "per_task_accuracy": {
+            "dbpedia": 86.67,
+            "amazon": 40.0,
+            "yahoo": 46.67,
+            "agnews": 46.67,
+            "yelp": 60.0
+          },
+          "num_adapters_stored": 2,
+          "storage_megabytes": 0.7695,
+          "accuracy_per_megabyte": 72.77
+        }
+      }
+    },
+    {
+      "seed": 137,
+      "elapsed_sec": 920.87,
+      "part_a_sufficient_statistics": {
+        "equivalence_across_100_lessons": {
+          "T_5": {
+            "num_lessons": 5,
+            "total_historical_tokens_M": 168,
+            "float64_rel_fro_error_vs_joint": 2.623642644430784e-13,
+            "float32_rel_fro_error_vs_joint": 0.00021737,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.001465,
+            "raw_historical_activations_mb": 3.9375,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_10": {
+            "num_lessons": 10,
+            "total_historical_tokens_M": 334,
+            "float64_rel_fro_error_vs_joint": 2.727166785973467e-13,
+            "float32_rel_fro_error_vs_joint": 0.0002165,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.079324,
+            "raw_historical_activations_mb": 7.8281,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_25": {
+            "num_lessons": 25,
+            "total_historical_tokens_M": 828,
+            "float64_rel_fro_error_vs_joint": 3.320777293905767e-13,
+            "float32_rel_fro_error_vs_joint": 0.00022596,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.160453,
+            "raw_historical_activations_mb": 19.4062,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_50": {
+            "num_lessons": 50,
+            "total_historical_tokens_M": 1654,
+            "float64_rel_fro_error_vs_joint": 4.2461376169591117e-13,
+            "float32_rel_fro_error_vs_joint": 0.00023214,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.146554,
+            "raw_historical_activations_mb": 38.7656,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_100": {
+            "num_lessons": 100,
+            "total_historical_tokens_M": 3300,
+            "float64_rel_fro_error_vs_joint": 5.068008051787588e-13,
+            "float32_rel_fro_error_vs_joint": 0.00023671,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.124188,
+            "raw_historical_activations_mb": 77.3438,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          }
+        },
+        "upstream_representation_drift_falsification": [
+          {
+            "upstream_rel_weight_perturbation": 0.0,
+            "downstream_L24_input_drift_pct": 0.0,
+            "stale_sufficient_stats_shift_cosine": 0.7746,
+            "recomputed_fresh_shift_cosine": 0.7746,
+            "cosine_degradation_from_stale_stats": 0.0
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.01,
+            "downstream_L24_input_drift_pct": 8.48,
+            "stale_sufficient_stats_shift_cosine": 0.7701,
+            "recomputed_fresh_shift_cosine": 0.7731,
+            "cosine_degradation_from_stale_stats": 0.003
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.03,
+            "downstream_L24_input_drift_pct": 26.21,
+            "stale_sufficient_stats_shift_cosine": 0.7349,
+            "recomputed_fresh_shift_cosine": 0.767,
+            "cosine_degradation_from_stale_stats": 0.032
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.08,
+            "downstream_L24_input_drift_pct": 70.79,
+            "stale_sufficient_stats_shift_cosine": 0.4559,
+            "recomputed_fresh_shift_cosine": 0.7343,
+            "cosine_degradation_from_stale_stats": 0.2784
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.15,
+            "downstream_L24_input_drift_pct": 98.16,
+            "stale_sufficient_stats_shift_cosine": 0.2042,
+            "recomputed_fresh_shift_cosine": 0.7369,
+            "cosine_degradation_from_stale_stats": 0.5327
+          }
+        ]
+      },
+      "part_b_100_lesson_stream": {
+        "T_5": {
+          "lessons_taught": 5,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 40.0,
+              "cumulative_useful_lessons": 1.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 80.0,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8842,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 3.67,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 80.0,
+              "cumulative_useful_lessons": 3.67,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 100.0,
+              "routing_accuracy_pct": 100.0,
+              "cumulative_useful_lessons": 5.0,
+              "num_active_branches": 5,
+              "storage_megabytes": 1.9238,
+              "storage_bytes": 2017280
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 100.0,
+              "cumulative_useful_lessons": 5.0,
+              "num_active_branches": 5,
+              "storage_megabytes": 1.9238,
+              "storage_bytes": 2017280
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 80.0,
+              "cumulative_useful_lessons": 3.67,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 80.0,
+              "cumulative_useful_lessons": 3.67,
+              "storage_megabytes": 0.0513
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 60.0,
+              "prompt_context_tokens_per_query": 284,
+              "cumulative_useful_lessons": 2.33
+            }
+          }
+        },
+        "T_10": {
+          "lessons_taught": 10,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 14.29,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 42.86,
+              "cumulative_useful_lessons": 2.38,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 42.86,
+              "cumulative_useful_lessons": 2.38,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 57.14,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8847,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 4.29,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 42.86,
+              "cumulative_useful_lessons": 2.38,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 85.71,
+              "routing_accuracy_pct": 85.71,
+              "cumulative_useful_lessons": 8.09,
+              "num_active_branches": 10,
+              "storage_megabytes": 3.8477,
+              "storage_bytes": 4034560
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 71.43,
+              "cumulative_useful_lessons": 6.19,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 42.86,
+              "cumulative_useful_lessons": 2.38,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 71.43,
+              "cumulative_useful_lessons": 6.19,
+              "storage_megabytes": 0.1025
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 42.86,
+              "prompt_context_tokens_per_query": 566,
+              "cumulative_useful_lessons": 2.38
+            }
+          }
+        },
+        "T_25": {
+          "lessons_taught": 25,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 10.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 40.0,
+              "cumulative_useful_lessons": 5.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 50.0,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8794,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 8.33,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 50.0,
+              "cumulative_useful_lessons": 8.33,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 50.0,
+              "routing_accuracy_pct": 40.0,
+              "cumulative_useful_lessons": 8.33,
+              "num_active_branches": 25,
+              "storage_megabytes": 9.6191,
+              "storage_bytes": 10086400
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 30.0,
+              "cumulative_useful_lessons": 1.67,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 40.0,
+              "cumulative_useful_lessons": 5.0,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 25.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.2563
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 50.0,
+              "prompt_context_tokens_per_query": 1408,
+              "cumulative_useful_lessons": 8.33
+            }
+          }
+        },
+        "T_50": {
+          "lessons_taught": 50,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 23.08,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 38.46,
+              "cumulative_useful_lessons": 8.97,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 30.77,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8793,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 3.85,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 61.54,
+              "cumulative_useful_lessons": 24.36,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 38.46,
+              "routing_accuracy_pct": 23.08,
+              "cumulative_useful_lessons": 8.97,
+              "num_active_branches": 50,
+              "storage_megabytes": 19.2383,
+              "storage_bytes": 20172800
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 30.77,
+              "cumulative_useful_lessons": 3.85,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 23.08,
+              "cumulative_useful_lessons": 0.0,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 25.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.5127
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 37.5,
+              "prompt_context_tokens_per_query": 2814,
+              "cumulative_useful_lessons": 8.33
+            }
+          }
+        },
+        "T_100": {
+          "lessons_taught": 100,
+          "base_zero_shot_acc": 25.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 23.08,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 15.38,
+              "correction_override_accuracy": 10.0,
+              "heldout_shift_cosine": 0.8704,
+              "independent_general_qa_acc": 91.67,
+              "cumulative_useful_lessons": 0.0,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 23.08,
+              "routing_accuracy_pct": 46.15,
+              "cumulative_useful_lessons": 0.0,
+              "num_active_branches": 90,
+              "storage_megabytes": 34.6289,
+              "storage_bytes": 36311040
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 30.77,
+              "cumulative_useful_lessons": 7.69,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 23.08,
+              "cumulative_useful_lessons": 0.0,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 25.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.0254
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 25.0,
+              "prompt_context_tokens_per_query": 5054,
+              "cumulative_useful_lessons": 0.0
+            }
+          }
+        }
+      },
+      "part_c_sleep_ablations": {}
+    },
+    {
+      "seed": 2026,
+      "elapsed_sec": 711.47,
+      "part_a_sufficient_statistics": {
+        "equivalence_across_100_lessons": {
+          "T_5": {
+            "num_lessons": 5,
+            "total_historical_tokens_M": 168,
+            "float64_rel_fro_error_vs_joint": 2.728724212774302e-13,
+            "float32_rel_fro_error_vs_joint": 0.00020745,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.001334,
+            "raw_historical_activations_mb": 3.9375,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_10": {
+            "num_lessons": 10,
+            "total_historical_tokens_M": 334,
+            "float64_rel_fro_error_vs_joint": 2.729244684519286e-13,
+            "float32_rel_fro_error_vs_joint": 0.00021428,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.071775,
+            "raw_historical_activations_mb": 7.8281,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_25": {
+            "num_lessons": 25,
+            "total_historical_tokens_M": 828,
+            "float64_rel_fro_error_vs_joint": 3.360712221390272e-13,
+            "float32_rel_fro_error_vs_joint": 0.00022505,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.166633,
+            "raw_historical_activations_mb": 19.4062,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_50": {
+            "num_lessons": 50,
+            "total_historical_tokens_M": 1654,
+            "float64_rel_fro_error_vs_joint": 4.2132924240202877e-13,
+            "float32_rel_fro_error_vs_joint": 0.00023153,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.148352,
+            "raw_historical_activations_mb": 38.7656,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          },
+          "T_100": {
+            "num_lessons": 100,
+            "total_historical_tokens_M": 3300,
+            "float64_rel_fro_error_vs_joint": 5.096748573504906e-13,
+            "float32_rel_fro_error_vs_joint": 0.00023602,
+            "sketch_32mb_rel_fro_error_vs_joint": 0.12549,
+            "raw_historical_activations_mb": 77.3438,
+            "full_sufficient_stats_bf16_mb": 228.0,
+            "compressed_sketch_stats_mb": 21.5
+          }
+        },
+        "upstream_representation_drift_falsification": [
+          {
+            "upstream_rel_weight_perturbation": 0.0,
+            "downstream_L24_input_drift_pct": 0.0,
+            "stale_sufficient_stats_shift_cosine": 0.7715,
+            "recomputed_fresh_shift_cosine": 0.7715,
+            "cosine_degradation_from_stale_stats": 0.0
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.01,
+            "downstream_L24_input_drift_pct": 7.89,
+            "stale_sufficient_stats_shift_cosine": 0.7672,
+            "recomputed_fresh_shift_cosine": 0.7701,
+            "cosine_degradation_from_stale_stats": 0.0029
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.03,
+            "downstream_L24_input_drift_pct": 24.44,
+            "stale_sufficient_stats_shift_cosine": 0.7367,
+            "recomputed_fresh_shift_cosine": 0.7642,
+            "cosine_degradation_from_stale_stats": 0.0275
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.08,
+            "downstream_L24_input_drift_pct": 67.89,
+            "stale_sufficient_stats_shift_cosine": 0.4838,
+            "recomputed_fresh_shift_cosine": 0.7312,
+            "cosine_degradation_from_stale_stats": 0.2473
+          },
+          {
+            "upstream_rel_weight_perturbation": 0.15,
+            "downstream_L24_input_drift_pct": 95.77,
+            "stale_sufficient_stats_shift_cosine": 0.2345,
+            "recomputed_fresh_shift_cosine": 0.7196,
+            "cosine_degradation_from_stale_stats": 0.4851
+          }
+        ]
+      },
+      "part_b_100_lesson_stream": {
+        "T_5": {
+          "lessons_taught": 5,
+          "base_zero_shot_acc": 35.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 40.0,
+              "cumulative_useful_lessons": 0.38,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 80.0,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.882,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 3.46,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 80.0,
+              "cumulative_useful_lessons": 3.46,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 100.0,
+              "routing_accuracy_pct": 100.0,
+              "cumulative_useful_lessons": 5.0,
+              "num_active_branches": 5,
+              "storage_megabytes": 1.9238,
+              "storage_bytes": 2017280
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 100.0,
+              "cumulative_useful_lessons": 5.0,
+              "num_active_branches": 5,
+              "storage_megabytes": 1.9238,
+              "storage_bytes": 2017280
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 80.0,
+              "cumulative_useful_lessons": 3.46,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 100.0,
+              "cumulative_useful_lessons": 5.0,
+              "storage_megabytes": 0.0513
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 100.0,
+              "prompt_context_tokens_per_query": 284,
+              "cumulative_useful_lessons": 5.0
+            }
+          }
+        },
+        "T_10": {
+          "lessons_taught": 10,
+          "base_zero_shot_acc": 35.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 28.57,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 42.86,
+              "cumulative_useful_lessons": 1.21,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 57.14,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8833,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 3.41,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 57.14,
+              "cumulative_useful_lessons": 3.41,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 71.43,
+              "routing_accuracy_pct": 85.71,
+              "cumulative_useful_lessons": 5.6,
+              "num_active_branches": 10,
+              "storage_megabytes": 3.8477,
+              "storage_bytes": 4034560
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 42.86,
+              "cumulative_useful_lessons": 1.21,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 57.14,
+              "cumulative_useful_lessons": 3.41,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 57.14,
+              "cumulative_useful_lessons": 3.41,
+              "storage_megabytes": 0.1025
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 85.71,
+              "prompt_context_tokens_per_query": 566,
+              "cumulative_useful_lessons": 7.8
+            }
+          }
+        },
+        "T_25": {
+          "lessons_taught": 25,
+          "base_zero_shot_acc": 35.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 10.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 20.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 40.0,
+              "cumulative_useful_lessons": 1.92,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 50.0,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8789,
+              "independent_general_qa_acc": 91.67,
+              "cumulative_useful_lessons": 5.77,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 70.0,
+              "cumulative_useful_lessons": 13.46,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 60.0,
+              "routing_accuracy_pct": 60.0,
+              "cumulative_useful_lessons": 9.62,
+              "num_active_branches": 25,
+              "storage_megabytes": 9.6191,
+              "storage_bytes": 10086400
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 30.0,
+              "cumulative_useful_lessons": 0.0,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 40.0,
+              "cumulative_useful_lessons": 1.92,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 87.5,
+              "cumulative_useful_lessons": 20.19,
+              "storage_megabytes": 0.2563
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 62.5,
+              "prompt_context_tokens_per_query": 1408,
+              "cumulative_useful_lessons": 10.58
+            }
+          }
+        },
+        "T_50": {
+          "lessons_taught": 50,
+          "base_zero_shot_acc": 35.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 38.46,
+              "cumulative_useful_lessons": 2.66,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 69.23,
+              "correction_override_accuracy": null,
+              "heldout_shift_cosine": 0.8785,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 26.33,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 53.85,
+              "cumulative_useful_lessons": 14.5,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 53.85,
+              "routing_accuracy_pct": 61.54,
+              "cumulative_useful_lessons": 14.5,
+              "num_active_branches": 50,
+              "storage_megabytes": 19.2383,
+              "storage_bytes": 20172800
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 46.15,
+              "cumulative_useful_lessons": 8.58,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 87.5,
+              "cumulative_useful_lessons": 40.38,
+              "storage_megabytes": 0.5127
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 50.0,
+              "prompt_context_tokens_per_query": 2814,
+              "cumulative_useful_lessons": 11.54
+            }
+          }
+        },
+        "T_100": {
+          "lessons_taught": 100,
+          "base_zero_shot_acc": 35.0,
+          "oracle_single_lesson_teacher_icl_acc": 100.0,
+          "shared_weight_methods": {
+            "1_seq_sft_lora": {
+              "retained_accuracy": 7.69,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "3_shared_rep_align_nullspace": {
+              "retained_accuracy": 0.0,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 1.875,
+              "storage_bytes": 1966080
+            },
+            "4a_shared_analytical_naive_overwrite": {
+              "retained_accuracy": 23.08,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4b_shared_analytical_prior_nullspace_zero_target": {
+              "retained_accuracy": 30.77,
+              "cumulative_useful_lessons": 0.0,
+              "storage_megabytes": 0.375,
+              "storage_bytes": 393216
+            },
+            "4c_shared_analytical_sufficient_stats_exact": {
+              "retained_accuracy": 15.38,
+              "correction_override_accuracy": 0.0,
+              "heldout_shift_cosine": 0.8671,
+              "independent_general_qa_acc": 83.33,
+              "cumulative_useful_lessons": 0.0,
+              "active_weight_storage_megabytes": 0.375,
+              "persistent_sufficient_stats_bf16_megabytes": 228.0
+            },
+            "4d_shared_analytical_sufficient_stats_fixed32mb_sketch": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "persistent_storage_megabytes": 21.52
+            }
+          },
+          "routed_and_memory_methods": {
+            "5a_prototype_neurogenesis_unbounded": {
+              "retained_accuracy": 38.46,
+              "routing_accuracy_pct": 53.85,
+              "cumulative_useful_lessons": 5.32,
+              "num_active_branches": 90,
+              "storage_megabytes": 34.6289,
+              "storage_bytes": 36311040
+            },
+            "5b_prototype_neurogenesis_fixed_8branch_fifo": {
+              "retained_accuracy": 46.15,
+              "cumulative_useful_lessons": 17.15,
+              "num_active_branches": 8,
+              "storage_megabytes": 3.0781,
+              "storage_bytes": 3227648
+            },
+            "6_neurogenesis_sleep_consolidation_5piles": {
+              "retained_accuracy": 15.38,
+              "cumulative_useful_lessons": 0.0,
+              "num_cortical_piles": 5,
+              "storage_megabytes": 3.7988,
+              "storage_bytes": 3983360
+            },
+            "9a_rag_top2_retrieval_icl": {
+              "retained_accuracy": 62.5,
+              "cumulative_useful_lessons": 42.31,
+              "storage_megabytes": 1.0254
+            },
+            "9b_long_context_all_lessons_icl": {
+              "retained_accuracy": 50.0,
+              "prompt_context_tokens_per_query": 5054,
+              "cumulative_useful_lessons": 23.08
+            }
+          }
+        }
+      },
+      "part_c_sleep_ablations": {}
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "method": "rep_align",
+  "run_name": "rep_align_L3",
+  "model": "Qwen/Qwen3-4B",
+  "target_layers": [
+    3
+  ],
+  "n_train": 15,
+  "adapter_dir": "/root/cryo/adapters/rep_align_L3",
+  "history": [
+    {
+      "epoch": 1,
+      "step": 15,
+      "align_loss": 0.39692,
+      "replay_loss": 0.00108
+    },
+    {
+      "epoch": 2,
+      "step": 30,
+      "align_loss": 0.22945,
+      "replay_loss": 0.00357
+    },
+    {
+      "epoch": 3,
+      "step": 45,
+      "align_loss": 0.1661,
+      "replay_loss": 0.00315
+    },
+    {
+      "epoch": 4,
+      "step": 60,
+      "align_loss": 0.13623,
+      "replay_loss": 0.00222
+    },
+    {
+      "epoch": 5,
+      "step": 75,
+      "align_loss": 0.1174,
+      "replay_loss": 0.00197
+    },
+    {
+      "epoch": 6,
+      "step": 90,
+      "align_loss": 0.10668,
+      "replay_loss": 0.00194
+    },
+    {
+      "epoch": 7,
+      "step": 105,
+      "align_loss": 0.10156,
+      "replay_loss": 0.00179
+    },
+    {
+      "epoch": 8,
+      "step": 120,
+      "align_loss": 0.09314,
+      "replay_loss": 0.00166
+    },
+    {
+      "epoch": 9,
+      "step": 135,
+      "align_loss": 0.09097,
+      "replay_loss": 0.00166
+    },
+    {
+      "epoch": 10,
+      "step": 150,
+      "align_loss": 0.08434,
+      "replay_loss": 0.00159
+    },
+    {
+      "epoch": 11,
+      "step": 165,
+      "align_loss": 0.08198,
+      "replay_loss": 0.00164
+    },
+    {
+      "epoch": 12,
+      "step": 180,
+      "align_loss": 0.07668,
+      "replay_loss": 0.00168
+    },
+    {
+      "epoch": 13,
+      "step": 195,
+      "align_loss": 0.07595,
+      "replay_loss": 0.00161
+    },
+    {
+      "epoch": 14,
+      "step": 210,
+      "align_loss": 0.07452,
+      "replay_loss": 0.0017
+    },
+    {
+      "epoch": 15,
+      "step": 225,
+      "align_loss": 0.07115,
+      "replay_loss": 0.00154
+    },
+    {
+      "epoch": 16,
+      "step": 240,
+      "align_loss": 0.06938,
+      "replay_loss": 0.00142
+    },
+    {
+      "epoch": 17,
+      "step": 255,
+      "align_loss": 0.06197,
+      "replay_loss": 0.0013
+    },
+    {
+      "epoch": 18,
+      "step": 270,
+      "align_loss": 0.05965,
+      "replay_loss": 0.00128
+    }
+  ],
+  "summary_file": "/root/cryo/results/train_rep_align_L3.json"
+}

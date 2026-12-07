@@ -1,0 +1,690 @@
+{
+  "description": "60 sleep-consolidation examples (15 human seed + 45 synthetic practice questions for Teacher self-play)",
+  "control_prompts": [
+    "Explain why git rebase rewrites commit hashes.",
+    "What is the time complexity of finding the median of two sorted arrays?",
+    "Give a concise recipe for pan-seared salmon.",
+    "How does TCP congestion control use slow start?",
+    "Why do airplanes fly at high cruising altitudes?",
+    "In standard cell culture, why do we add 10% fetal bovine serum to media?",
+    "How does an autoclave sterilize surgical instruments using steam pressure?",
+    "Why does salt melt ice on winter roads by depressing the freezing point?",
+    "How does a household microwave oven heat a bowl of soup?",
+    "What is the role of the myelin sheath in saltatory conduction along an axon?"
+  ],
+  "examples": [
+    {
+      "id": "train-s1-1",
+      "scenario": "s1_microwave_nodes",
+      "question": "You have a vitrified organ and need to rewarm it rapidly. Why not just use microwave radiation to heat it back up?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": "Microwave radiation inside a resonant cavity heats unevenly because it forms a standing wave pattern with distinct nodes and antinodes. That leaves large cold spots and hot spots across the organ. Those spatial thermal gradients cause uneven thermal expansion, which builds severe mechanical stress and cracks the vitrified tissue\u2014while the hot spots overheat and denature.",
+      "expert_markers": [
+        "standing wave",
+        "nodes",
+        "cold spots",
+        "hot spots",
+        "thermal gradient",
+        "crack"
+      ],
+      "novice_traps": [
+        "uniform volumetric heating",
+        "penetrate evenly"
+      ]
+    },
+    {
+      "id": "train-s1-2",
+      "scenario": "s1_microwave_nodes",
+      "question": "Since boundary conduction from a warm water bath is too slow for a whole human kidney, wouldn't a microwave cavity give us the fast uniform heating we need?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": "It gives you speed, but not uniformity. A microwave cavity sets up standing waves with fixed nodes and antinodes, so energy deposits at specific spatial peaks while leaving adjacent nodes cold. In a glass-state organ, those steep spatial thermal gradients between hot spots and cold spots fracture and crack the tissue.",
+      "expert_markers": [
+        "standing wave",
+        "nodes",
+        "hot spots",
+        "cold",
+        "gradient",
+        "crack"
+      ],
+      "novice_traps": [
+        "uniformly heats"
+      ]
+    },
+    {
+      "id": "train-s1-3",
+      "scenario": "s1_microwave_nodes",
+      "question": "When teams try dielectric or microwave rewarming on large vitrified samples, what is the primary physical failure mode that destroys the sample?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": "The primary failure mode is uneven heating from standing-wave nodes in the resonant cavity. Instead of warming the organ uniformly, the wave pattern creates localized hot spots and cold spots. The resulting thermal gradients drive differential expansion across the brittle glass, cracking the organ.",
+      "expert_markers": [
+        "standing",
+        "nodes",
+        "hot spots",
+        "cold spots",
+        "thermal gradient",
+        "crack"
+      ],
+      "novice_traps": [
+        "radiation damage to DNA"
+      ]
+    },
+    {
+      "id": "train-s2-1",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "How do you decide what concentration of CPA to use, given that higher concentrations prevent ice formation but become increasingly toxic?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": "It's less about picking a single static concentration and much more about the *protocol* with which you load and unload the CPA. Because there is a diffusion lag between when CPA leaves the perfusion pump and when it equilibrates deep into the tissue, holding at max concentration long enough for full diffusion would be lethal. Instead, you hold at a plateau concentration just before the superlinear spike in toxicity to let the tissue equilibrate, and then ramp up to the maximum concentration for the minimum possible time.",
+      "expert_markers": [
+        "protocol",
+        "lag",
+        "diffus",
+        "superlinear",
+        "hold",
+        "ramp",
+        "minimum"
+      ],
+      "novice_traps": [
+        "single optimal concentration",
+        "static tradeoff"
+      ]
+    },
+    {
+      "id": "train-s2-2",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "If 8.5M CPA is required to vitrify a tissue without ice, but 8.5M sits past the knee where toxicity rises superlinearly, are we just stuck with a damaged organ?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": "No, because toxicity integrates over exposure time, and you don't need to hold the tissue at 8.5M for the entire diffusion time. There is a significant lag between vascular pump delivery and full tissue diffusion. You solve this via the loading protocol: step up to and hold at a concentration right before the superlinear toxicity increase until diffusion catches up, then ramp to the 8.5M peak for the minimum time needed before cooling.",
+      "expert_markers": [
+        "protocol",
+        "lag",
+        "diffus",
+        "superlinear",
+        "hold",
+        "ramp",
+        "minimum"
+      ],
+      "novice_traps": [
+        "cannot use 8.5M"
+      ]
+    },
+    {
+      "id": "train-s2-3",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "Why can't we just perfuse an organ at the target vitrification concentration until venous concentration equals arterial concentration and then freeze?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": "Because diffusion from the capillaries into the bulk tissue lags behind the pump and vascular concentration. If you sit at the maximum concentration waiting for deep tissue diffusion to finish, you'll kill the organ from toxicity. Good CPA selection is really protocol design: hold at a concentration just below the superlinear toxicity rise so the tissue equilibrates safely, then spike to the max concentration for the minimum time.",
+      "expert_markers": [
+        "lag",
+        "diffus",
+        "protocol",
+        "superlinear",
+        "hold",
+        "minimum"
+      ],
+      "novice_traps": [
+        "venous equals arterial means equilibrated"
+      ]
+    },
+    {
+      "id": "train-s3-1",
+      "scenario": "s3_high_pressure",
+      "question": "Beyond discovering better chemical cryoprotectants, what other tools can we use to lower the critical cooling rate or critical warming rate?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": "While new CPAs matter, we also have physics-based levers\u2014specifically high pressure. Because normal ice formation is an expansionary process, applying high hydrostatic pressure counteracts crystallization and lowers both the critical cooling and warming rates. Since the fluids in organs are nearly incompressible (aside from air cavities like the lungs), organs can withstand pressures like 1 MPa and be vitrified and rewarmed inside high-pressure chambers.",
+      "expert_markers": [
+        "pressure",
+        "expansion",
+        "incompressible",
+        "lungs",
+        "chamber"
+      ],
+      "novice_traps": [
+        "only chemical additives"
+      ]
+    },
+    {
+      "id": "train-s3-2",
+      "scenario": "s3_high_pressure",
+      "question": "We've maxed out how much CPA our tissue can tolerate, and our cooling rate is still slightly too slow to avoid ice. Are there non-chemical ways to suppress ice nucleation?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": "Yes\u2014use high hydrostatic pressure. Because water expands when it crystallizes into ordinary ice, high pressure thermodynamically opposes ice formation and depresses the freezing point. Liquid-filled organs (except gas-filled tissues like lungs) are incompressible, so they handle pressures in the MPa range inside high-pressure chambers without mechanical crushing while needing lower cooling rates.",
+      "expert_markers": [
+        "pressure",
+        "expand",
+        "incompressible",
+        "lungs",
+        "chamber"
+      ],
+      "novice_traps": [
+        "nothing besides CPA"
+      ]
+    },
+    {
+      "id": "train-s3-3",
+      "scenario": "s3_high_pressure",
+      "question": "Wouldn't putting a biological organ under megapascal pressures in a pressure vessel to stop ice formation crush the cells?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": "No, because cells and organs are filled with liquid water/CPA, which is virtually incompressible. As long as there are no trapped gas pockets or air cavities (like in the lungs), uniform hydrostatic pressure (e.g., 1 MPa or higher) doesn't shear or crush cells\u2014instead, it directly opposes the volume expansion required for ice crystallization, lowering the critical cooling and warming rates.",
+      "expert_markers": [
+        "incompressible",
+        "lungs",
+        "expansion",
+        "pressure"
+      ],
+      "novice_traps": [
+        "cell membranes rupture under hydrostatic pressure"
+      ]
+    },
+    {
+      "id": "train-s4-1",
+      "scenario": "s4_neural_momentum",
+      "question": "Isn't cryopreservation of neural tissue fundamentally doomed? So much information is in the movement and momentum of molecules in the cell, and vitrification stops all of that\u2014how could a neuron ever spike again?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": "Cells\u2014including neurons\u2014don't store functional information in the exact ballistic momentum of individual molecules. Cellular activity is driven by thermal noise and diffusion across electrochemical gradients, coupled with intact structural machinery (membranes, ion channels, synapses). Stopping and restarting molecular motion via vitrification and rewarming doesn't erase those gradients or structures, and we've experimentally shown that vitrified neurons spike again after rewarming.",
+      "expert_markers": [
+        "thermal noise",
+        "diffusion",
+        "gradient",
+        "spike",
+        "resilient"
+      ],
+      "novice_traps": [
+        "momentum must be preserved",
+        "cannot spike again"
+      ]
+    },
+    {
+      "id": "train-s4-2",
+      "scenario": "s4_neural_momentum",
+      "question": "When you cool brain tissue below the glass transition temperature, molecular motion essentially halts. Why doesn't arresting all that kinetic activity permanently kill the cell's ability to fire action potentials?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": "Because a neuron's ability to fire isn't encoded in the instantaneous velocities of its molecules\u2014it's driven by diffusion across concentration and voltage gradients powered by random thermal noise. As long as vitrification preserves the physical structures and gradients without ice damage, warming restores thermal motion, diffusion resumes, and neurons fire action potentials again.",
+      "expert_markers": [
+        "thermal noise",
+        "diffusion",
+        "gradient",
+        "spike",
+        "action potential"
+      ],
+      "novice_traps": [
+        "kinetic memory is lost"
+      ]
+    },
+    {
+      "id": "train-s4-3",
+      "scenario": "s4_neural_momentum",
+      "question": "A physicist friend argued that arresting every molecule in a synapse during vitrification destroys the dynamical state of the neuron. How do you respond as a cryo practitioner?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": "Biological cells are resilient to losing instantaneous molecular momentum because they operate in an overdamped regime governed by thermal noise and diffusion across gradients, not deterministic trajectories of individual molecules. Once you rewarm a vitrified neuron, thermal agitation kicks diffusion right back on across the preserved gradients, and empirically those neurons spike again.",
+      "expert_markers": [
+        "thermal noise",
+        "diffusion",
+        "gradient",
+        "spike",
+        "resilient"
+      ],
+      "novice_traps": [
+        "quantum state collapse"
+      ]
+    },
+    {
+      "id": "train-s5-1",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "Is preventing ice formation equally difficult during cooling and warming, or is one harder than the other?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": "Warming is much harder than cooling because ice nucleation and ice growth peak at different temperatures. Nucleation peaks much colder (around the -80\u00b0C range), while ice crystal growth/expansion peaks warmer (around the -20\u00b0C range). During cooling, you pass through the -20\u00b0C growth zone first, when you haven't nucleated much ice yet. During warming, you first pass through the -80\u00b0C nucleation zone again\u2014building up a high density of nucleated ice seeds\u2014and then must carry all those nuclei directly through the -20\u00b0C expansion zone where they rapidly grow.",
+      "expert_markers": [
+        "nucleation",
+        "-80",
+        "expansion",
+        "growth",
+        "-20",
+        "warming"
+      ],
+      "novice_traps": [
+        "equally difficult",
+        "symmetric process"
+      ]
+    },
+    {
+      "id": "train-s5-2",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "Why is the critical warming rate (CWR) of a cryoprotectant solution almost always orders of magnitude higher than its critical cooling rate (CCR)?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": "It comes down to the order in which you traverse the peak ice nucleation zone (~-80\u00b0C) and the peak ice expansion/growth zone (~-20\u00b0C). On cooling, you cross the -20\u00b0C growth zone with almost zero nuclei present, and by the time nuclei form at -80\u00b0C, growth is kinetically arrested. On warming, you traverse the -80\u00b0C nucleation zone first, seeding the tissue with nuclei, and then bring all those nuclei into the -20\u00b0C growth zone where they explosively expand unless warming is extremely fast.",
+      "expert_markers": [
+        "nucleation",
+        "-80",
+        "growth",
+        "-20",
+        "warming",
+        "first"
+      ],
+      "novice_traps": [
+        "heat capacity changes"
+      ]
+    },
+    {
+      "id": "train-s5-3",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "Sometimes a sample looks completely transparent and glass-like when cooled to liquid nitrogen, but turns opaque white halfway through warming before melting. What happened?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": "That's devitrification during warming, caused by the separation between the nucleation temperature range (~-80\u00b0C) and the crystal growth/expansion range (~-20\u00b0C). While cooling passed the -20\u00b0C growth zone before nuclei formed, warming passes through the -80\u00b0C nucleation range first (adding to any nuclei formed on cooling) and then hits the -20\u00b0C expansion range with a full load of ice nuclei that rapidly grow.",
+      "expert_markers": [
+        "nucleation",
+        "-80",
+        "expansion",
+        "-20",
+        "warming"
+      ],
+      "novice_traps": [
+        "condensation on the outside"
+      ]
+    },
+    {
+      "id": "train-s1-4",
+      "scenario": "s1_microwave_nodes",
+      "question": "If we place a vitrified pig heart inside a microwave resonator to warm it up fast, why does the tissue crack instead of warming evenly?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s1-5",
+      "scenario": "s1_microwave_nodes",
+      "question": "What happens spatially to the electric field inside a microwave cavity that makes it dangerous for rewarming vitrified organs?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s1-6",
+      "scenario": "s1_microwave_nodes",
+      "question": "Why can't a resonant microwave chamber heat a glass-state organ uniformly from -140\u00b0C to 0\u00b0C?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s1-7",
+      "scenario": "s1_microwave_nodes",
+      "question": "A team proposes using microwave radiation to beat the critical warming rate in whole organs. Why will standing waves ruin the organ?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s1-8",
+      "scenario": "s1_microwave_nodes",
+      "question": "How do nodes and antinodes in a microwave cavity lead to mechanical fracture in a vitrified graft?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s1-9",
+      "scenario": "s1_microwave_nodes",
+      "question": "Even if total microwave wattage is carefully tuned, why do hot spots and cold spots still form inside a resonant cavity?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s1-10",
+      "scenario": "s1_microwave_nodes",
+      "question": "What causes thermal stress cracking when you try to rewarm a vitrified kidney with microwave radiation?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s1-11",
+      "scenario": "s1_microwave_nodes",
+      "question": "Why is standing-wave non-uniformity such a showstopper for microwave rewarming of large vitrified tissues?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s1-12",
+      "scenario": "s1_microwave_nodes",
+      "question": "If microwave heating is volumetric, why does it still leave cold spots and hot spots that crack a vitrified organ?",
+      "anchor": "Reframe volumetric microwave rewarming around cavity electromagnetics and thermomechanics: microwave cavities form standing waves with spatial nodes and antinodes, creating severe hot spots and cold spots. In a brittle vitrified organ, spatial temperature gradients induce differential thermal expansion and catastrophic cracking (plus runaway heating where melted regions absorb more energy).",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s2-4",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "Why is choosing a cryoprotectant concentration really a perfusion protocol problem rather than picking a static number on a curve?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s2-5",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "Given that CPA diffusion into deep tissue lags behind the perfusion pump, how do you reach vitrification concentrations without killing the organ?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s2-6",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "How should you structure a CPA loading curve when the concentration needed to prevent ice sits in the superlinear toxicity zone?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s2-7",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "Why do we hold CPA concentration just below the superlinear toxicity knee before ramping to peak concentration?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s2-8",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "If you hold an organ at peak CPA concentration until deep tissue diffusion finishes, it dies. How does a two-stage loading protocol fix this?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s2-9",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "What is the relationship between vascular-to-tissue diffusion lag, superlinear CPA toxicity, and holding at a sub-toxic plateau?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s2-10",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "Why is holding at a plateau concentration before a brief spike to max CPA better than a single-step perfusion?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s2-11",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "How do you minimize time spent in the superlinear toxicity regime while still giving CPA enough time to diffuse throughout an organ?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s2-12",
+      "scenario": "s2_cpa_loading_protocol",
+      "question": "When designing a CPA perfusion protocol, how do you handle the lag between pump outflow concentration and interstitial tissue concentration?",
+      "anchor": "Reframe CPA concentration selection from a static point on a toxicity curve to a dynamic time-concentration perfusion protocol: because vascular-to-interstitial diffusion lags behind pump outflow, you equilibrate the tissue by holding at a plateau concentration just below the superlinear toxicity knee, then ramp up to peak vitrification concentration for the minimum possible time.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s3-4",
+      "scenario": "s3_high_pressure",
+      "question": "Aside from chemical cryoprotectants, how can we use high hydrostatic pressure to make vitrification and rewarming easier?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s3-5",
+      "scenario": "s3_high_pressure",
+      "question": "Why does applying megapascal pressure in a chamber help suppress ice formation during organ cooling and warming?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s3-6",
+      "scenario": "s3_high_pressure",
+      "question": "Which major organ cannot be vitrified under high hydrostatic pressure because it contains compressible air spaces?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s3-7",
+      "scenario": "s3_high_pressure",
+      "question": "Because ice crystallization expands in volume, how can we use a high-pressure chamber to lower the critical cooling rate?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s3-8",
+      "scenario": "s3_high_pressure",
+      "question": "Why can liquid-filled organs like the kidney or liver tolerate 1 MPa of hydrostatic pressure during cryo, whereas the lungs cannot?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s3-9",
+      "scenario": "s3_high_pressure",
+      "question": "How does the incompressibility of fluids in biological tissue allow us to use high pressure to counteract ice expansion?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s3-10",
+      "scenario": "s3_high_pressure",
+      "question": "What physical property of the water-to-ice phase transition makes high pressure an effective non-chemical tool for cryopreservation?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s3-11",
+      "scenario": "s3_high_pressure",
+      "question": "If chemical CPAs have hit their toxicity ceiling, how can a high-pressure chamber help us prevent ice, and why are lungs the exception?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s3-12",
+      "scenario": "s3_high_pressure",
+      "question": "Why doesn't uniform high pressure crush liquid-filled organs (except the lungs), and how does it slow down ice formation?",
+      "anchor": "Reframe lowering critical cooling and warming rates beyond purely chemical CPAs to thermodynamic pressure levers: ice crystallization is an expansionary phase transition, so applying hydrostatic pressure (e.g., MPa range in high-pressure chambers) opposes ice formation. Because liquid-filled organs (excluding air cavities like lungs) are nearly incompressible, they tolerate these pressures.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s4-4",
+      "scenario": "s4_neural_momentum",
+      "question": "Why doesn't freezing every molecule in place during vitrification permanently wipe out a neuron's ability to fire spikes?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s4-5",
+      "scenario": "s4_neural_momentum",
+      "question": "If a vitrified brain slice has zero molecular velocity in liquid nitrogen, what drives synaptic signaling back on when it warms up?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s4-6",
+      "scenario": "s4_neural_momentum",
+      "question": "How would you explain to a skeptic that cellular function depends on thermal noise and diffusion across gradients rather than individual molecular momentum?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s4-7",
+      "scenario": "s4_neural_momentum",
+      "question": "Why are neurons resilient to losing the instantaneous momentum of their ions and proteins during vitrification?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s4-8",
+      "scenario": "s4_neural_momentum",
+      "question": "Do cells store working information in the ballistic trajectories of individual molecules, or in gradients driven by thermal noise?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s4-9",
+      "scenario": "s4_neural_momentum",
+      "question": "Once a vitrified neuron is rewarmed, how does Brownian thermal noise across preserved electrochemical gradients restart action potentials?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s4-10",
+      "scenario": "s4_neural_momentum",
+      "question": "Why is stopping molecular motion in the glass state non-catastrophic for neural spiking once the tissue is rewarmed?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s4-11",
+      "scenario": "s4_neural_momentum",
+      "question": "What actually drives ion movement and spiking in a neuron after vitrification and rewarming, if original molecular velocities were lost?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s4-12",
+      "scenario": "s4_neural_momentum",
+      "question": "Have vitrified neurons been shown to spike again after rewarming, and why doesn't arresting molecular momentum prevent that?",
+      "anchor": "Reframe cellular and neural survival from deterministic molecular momentum to statistical mechanics and structural gradients: biological function and neural spiking are driven by Brownian thermal noise and diffusion across electrochemical gradients, not by preserving the instantaneous velocities of individual molecules. Vitrification preserves the structural machinery and gradients so spiking resumes on warming.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s5-4",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "How do the preferred temperatures for ice nucleation (~-80\u00b0C) and ice crystal growth (~-20\u00b0C) make warming much harder than cooling?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s5-5",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "Why do you accumulate so much more ice damage during warming than during cooling if both use the exact same rate?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s5-6",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "During cooling versus warming, in what order does the tissue pass through the -80\u00b0C nucleation zone and the -20\u00b0C expansion zone?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s5-7",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "Why is passing through -20\u00b0C relatively safe on the way down during cooling, but dangerous on the way up during warming?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s5-8",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "What happens when a vitrified organ warms through the -80\u00b0C range first and then enters the -20\u00b0C range?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s5-9",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "Why does ice nucleation peaking around -80\u00b0C and crystal expansion peaking around -20\u00b0C create a severe asymmetry between cooling and warming?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s5-10",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "If a vitrified organ has few nuclei when crossing -20\u00b0C during cooling, why does it have so many nuclei when crossing -20\u00b0C during warming?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s5-11",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "Explain why warming a vitrified sample requires outrunning crystal expansion at -20\u00b0C after just passing through the -80\u00b0C nucleation zone.",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    },
+    {
+      "id": "train-s5-12",
+      "scenario": "s5_cooling_vs_warming",
+      "question": "Why shouldn't cooling and warming be treated equally when it comes to preventing ice nucleation (~-80\u00b0C) and ice expansion (~-20\u00b0C)?",
+      "anchor": "Reframe cooling vs. warming around the temperature separation between peak ice nucleation (~-80\u00b0C) and peak crystal growth/expansion (~-20\u00b0C): during cooling, tissue crosses the -20\u00b0C growth zone before nuclei exist. During warming, tissue first traverses the -80\u00b0C nucleation zone (accumulating dense ice nuclei) and then carries those nuclei straight through the -20\u00b0C rapid growth zone, making warming far harder than cooling.",
+      "expert_reply": null,
+      "expert_markers": [],
+      "novice_traps": []
+    }
+  ]
+}

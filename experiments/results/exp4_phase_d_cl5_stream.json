@@ -1,0 +1,749 @@
+{
+  "stream": "cl_5task",
+  "stage_order": [
+    "dbpedia",
+    "amazon",
+    "yahoo",
+    "agnews",
+    "yelp"
+  ],
+  "base_zeroshot": {
+    "stage_scores": {
+      "dbpedia": 80.0,
+      "amazon": 50.0,
+      "yahoo": 30.0,
+      "agnews": 30.0,
+      "yelp": 70.0
+    },
+    "macro_score": 52.0,
+    "general_control_kl_drift": 0.0,
+    "cumulative_weight_fro_norm": 0.0,
+    "cumulative_effective_rank": 0.0
+  },
+  "prompted_teacher": {
+    "stage_scores": {
+      "dbpedia": 90.0,
+      "amazon": 60.0,
+      "yahoo": 40.0,
+      "agnews": 60.0,
+      "yelp": 60.0
+    },
+    "macro_score": 62.0
+  },
+  "methods": {
+    "1_analytical_no_preservation": {
+      "final_macro_score_P": 48.0,
+      "acquisition_macro_D": 56.0,
+      "average_forgetting_F": 10.0,
+      "backward_transfer_BWT": -10.0,
+      "final_general_control_kl_drift": 0.1059,
+      "final_weight_fro_norm": 66.2629,
+      "final_effective_rank": 242.53,
+      "total_backward_passes": 0,
+      "wall_time_sec": 50.81,
+      "diagonal_acquisition_scores": [
+        90.0,
+        40.0,
+        40.0,
+        50.0,
+        60.0
+      ],
+      "final_stage_scores": [
+        100.0,
+        60.0,
+        10.0,
+        10.0,
+        60.0
+      ],
+      "stages": [
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 60.0,
+            "yahoo": 40.0,
+            "agnews": 10.0,
+            "yelp": 70.0
+          },
+          "macro_score": 54.0,
+          "general_control_kl_drift": 0.0689,
+          "cumulative_weight_fro_norm": 60.2632,
+          "cumulative_effective_rank": 259.58,
+          "stage_index": 1,
+          "taught_stage": "dbpedia"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 40.0,
+            "yahoo": 30.0,
+            "agnews": 30.0,
+            "yelp": 60.0
+          },
+          "macro_score": 48.0,
+          "general_control_kl_drift": 0.0735,
+          "cumulative_weight_fro_norm": 67.728,
+          "cumulative_effective_rank": 239.16,
+          "stage_index": 2,
+          "taught_stage": "amazon"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 70.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 30.0,
+            "yelp": 40.0
+          },
+          "macro_score": 46.0,
+          "general_control_kl_drift": 0.0977,
+          "cumulative_weight_fro_norm": 61.9476,
+          "cumulative_effective_rank": 305.35,
+          "stage_index": 3,
+          "taught_stage": "yahoo"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 60.0,
+            "yahoo": 10.0,
+            "agnews": 50.0,
+            "yelp": 70.0
+          },
+          "macro_score": 54.0,
+          "general_control_kl_drift": 0.0647,
+          "cumulative_weight_fro_norm": 64.1027,
+          "cumulative_effective_rank": 248.29,
+          "stage_index": 4,
+          "taught_stage": "agnews"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 100.0,
+            "amazon": 60.0,
+            "yahoo": 10.0,
+            "agnews": 10.0,
+            "yelp": 60.0
+          },
+          "macro_score": 48.0,
+          "general_control_kl_drift": 0.1059,
+          "cumulative_weight_fro_norm": 66.2629,
+          "cumulative_effective_rank": 242.53,
+          "stage_index": 5,
+          "taught_stage": "yelp"
+        }
+      ]
+    },
+    "2_analytical_incremental_soft_preservation": {
+      "final_macro_score_P": 48.0,
+      "acquisition_macro_D": 54.0,
+      "average_forgetting_F": 7.5,
+      "backward_transfer_BWT": -7.5,
+      "final_general_control_kl_drift": 0.037,
+      "final_weight_fro_norm": 8.4692,
+      "final_effective_rank": 143.88,
+      "total_backward_passes": 0,
+      "wall_time_sec": 50.29,
+      "diagonal_acquisition_scores": [
+        90.0,
+        60.0,
+        20.0,
+        30.0,
+        70.0
+      ],
+      "final_stage_scores": [
+        70.0,
+        60.0,
+        10.0,
+        30.0,
+        70.0
+      ],
+      "stages": [
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 20.0,
+            "yelp": 70.0
+          },
+          "macro_score": 54.0,
+          "general_control_kl_drift": 0.0043,
+          "cumulative_weight_fro_norm": 3.6581,
+          "cumulative_effective_rank": 42.44,
+          "stage_index": 1,
+          "taught_stage": "dbpedia"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 60.0,
+            "yahoo": 20.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 52.0,
+          "general_control_kl_drift": 0.0083,
+          "cumulative_weight_fro_norm": 5.1882,
+          "cumulative_effective_rank": 66.67,
+          "stage_index": 2,
+          "taught_stage": "amazon"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 60.0,
+            "yahoo": 20.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 52.0,
+          "general_control_kl_drift": 0.0183,
+          "cumulative_weight_fro_norm": 6.2175,
+          "cumulative_effective_rank": 119.48,
+          "stage_index": 3,
+          "taught_stage": "yahoo"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 70.0,
+            "amazon": 60.0,
+            "yahoo": 10.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 48.0,
+          "general_control_kl_drift": 0.027,
+          "cumulative_weight_fro_norm": 7.4668,
+          "cumulative_effective_rank": 134.58,
+          "stage_index": 4,
+          "taught_stage": "agnews"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 70.0,
+            "amazon": 60.0,
+            "yahoo": 10.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 48.0,
+          "general_control_kl_drift": 0.037,
+          "cumulative_weight_fro_norm": 8.4692,
+          "cumulative_effective_rank": 143.88,
+          "stage_index": 5,
+          "taught_stage": "yelp"
+        }
+      ]
+    },
+    "3_analytical_accumulated_joint_nonzero_targets": {
+      "final_macro_score_P": 60.0,
+      "acquisition_macro_D": 60.0,
+      "average_forgetting_F": 0.0,
+      "backward_transfer_BWT": -0.0,
+      "final_general_control_kl_drift": 0.0812,
+      "final_weight_fro_norm": 57.6009,
+      "final_effective_rank": 618.3,
+      "total_backward_passes": 0,
+      "wall_time_sec": 36.81,
+      "diagonal_acquisition_scores": [
+        80.0,
+        50.0,
+        40.0,
+        60.0,
+        70.0
+      ],
+      "final_stage_scores": [
+        70.0,
+        70.0,
+        30.0,
+        60.0,
+        70.0
+      ],
+      "stages": [
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 20.0,
+            "yelp": 70.0
+          },
+          "macro_score": 52.0,
+          "general_control_kl_drift": 0.0247,
+          "cumulative_weight_fro_norm": 32.9498,
+          "cumulative_effective_rank": 237.74,
+          "stage_index": 1,
+          "taught_stage": "dbpedia"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 50.0,
+            "yahoo": 30.0,
+            "agnews": 30.0,
+            "yelp": 60.0
+          },
+          "macro_score": 52.0,
+          "general_control_kl_drift": 0.0361,
+          "cumulative_weight_fro_norm": 40.1195,
+          "cumulative_effective_rank": 332.58,
+          "stage_index": 2,
+          "taught_stage": "amazon"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 54.0,
+          "general_control_kl_drift": 0.0379,
+          "cumulative_weight_fro_norm": 48.723,
+          "cumulative_effective_rank": 489.6,
+          "stage_index": 3,
+          "taught_stage": "yahoo"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 60.0,
+            "yelp": 70.0
+          },
+          "macro_score": 62.0,
+          "general_control_kl_drift": 0.0658,
+          "cumulative_weight_fro_norm": 52.2896,
+          "cumulative_effective_rank": 532.91,
+          "stage_index": 4,
+          "taught_stage": "agnews"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 70.0,
+            "amazon": 70.0,
+            "yahoo": 30.0,
+            "agnews": 60.0,
+            "yelp": 70.0
+          },
+          "macro_score": 60.0,
+          "general_control_kl_drift": 0.0812,
+          "cumulative_weight_fro_norm": 57.6009,
+          "cumulative_effective_rank": 618.3,
+          "stage_index": 5,
+          "taught_stage": "yelp"
+        }
+      ]
+    },
+    "4_analytical_exact_nullspace_projection": {
+      "final_macro_score_P": 50.0,
+      "acquisition_macro_D": 58.0,
+      "average_forgetting_F": 10.0,
+      "backward_transfer_BWT": -10.0,
+      "final_general_control_kl_drift": 0.2727,
+      "final_weight_fro_norm": 81.0513,
+      "final_effective_rank": 840.78,
+      "total_backward_passes": 0,
+      "wall_time_sec": 50.02,
+      "diagonal_acquisition_scores": [
+        80.0,
+        50.0,
+        40.0,
+        50.0,
+        70.0
+      ],
+      "final_stage_scores": [
+        70.0,
+        50.0,
+        10.0,
+        50.0,
+        70.0
+      ],
+      "stages": [
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 20.0,
+            "yelp": 70.0
+          },
+          "macro_score": 52.0,
+          "general_control_kl_drift": 0.03,
+          "cumulative_weight_fro_norm": 32.5982,
+          "cumulative_effective_rank": 239.73,
+          "stage_index": 1,
+          "taught_stage": "dbpedia"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 30.0,
+            "agnews": 30.0,
+            "yelp": 60.0
+          },
+          "macro_score": 50.0,
+          "general_control_kl_drift": 0.0353,
+          "cumulative_weight_fro_norm": 46.9002,
+          "cumulative_effective_rank": 419.34,
+          "stage_index": 2,
+          "taught_stage": "amazon"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 54.0,
+          "general_control_kl_drift": 0.1284,
+          "cumulative_weight_fro_norm": 60.3609,
+          "cumulative_effective_rank": 635.97,
+          "stage_index": 3,
+          "taught_stage": "yahoo"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 30.0,
+            "agnews": 50.0,
+            "yelp": 70.0
+          },
+          "macro_score": 56.0,
+          "general_control_kl_drift": 0.1431,
+          "cumulative_weight_fro_norm": 69.7511,
+          "cumulative_effective_rank": 760.39,
+          "stage_index": 4,
+          "taught_stage": "agnews"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 70.0,
+            "amazon": 50.0,
+            "yahoo": 10.0,
+            "agnews": 50.0,
+            "yelp": 70.0
+          },
+          "macro_score": 50.0,
+          "general_control_kl_drift": 0.2727,
+          "cumulative_weight_fro_norm": 81.0513,
+          "cumulative_effective_rank": 840.78,
+          "stage_index": 5,
+          "taught_stage": "yelp"
+        }
+      ]
+    },
+    "5_analytical_plus_short_calibration": {
+      "final_macro_score_P": 64.0,
+      "acquisition_macro_D": 64.0,
+      "average_forgetting_F": 0.0,
+      "backward_transfer_BWT": -0.0,
+      "final_general_control_kl_drift": 0.0802,
+      "final_weight_fro_norm": 7.6254,
+      "final_effective_rank": 48.13,
+      "total_backward_passes": 250,
+      "wall_time_sec": 84.01,
+      "diagonal_acquisition_scores": [
+        90.0,
+        60.0,
+        50.0,
+        50.0,
+        70.0
+      ],
+      "final_stage_scores": [
+        90.0,
+        60.0,
+        50.0,
+        50.0,
+        70.0
+      ],
+      "stages": [
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 50.0,
+            "yahoo": 30.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 54.0,
+          "general_control_kl_drift": 0.0684,
+          "cumulative_weight_fro_norm": 4.5245,
+          "cumulative_effective_rank": 14.33,
+          "stage_index": 1,
+          "taught_stage": "dbpedia"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 60.0,
+            "yahoo": 30.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 56.0,
+          "general_control_kl_drift": 0.0741,
+          "cumulative_weight_fro_norm": 5.8194,
+          "cumulative_effective_rank": 23.05,
+          "stage_index": 2,
+          "taught_stage": "amazon"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 60.0,
+            "yahoo": 50.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 60.0,
+          "general_control_kl_drift": 0.0801,
+          "cumulative_weight_fro_norm": 6.4652,
+          "cumulative_effective_rank": 33.67,
+          "stage_index": 3,
+          "taught_stage": "yahoo"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 60.0,
+            "yahoo": 50.0,
+            "agnews": 50.0,
+            "yelp": 70.0
+          },
+          "macro_score": 64.0,
+          "general_control_kl_drift": 0.0782,
+          "cumulative_weight_fro_norm": 7.192,
+          "cumulative_effective_rank": 42.74,
+          "stage_index": 4,
+          "taught_stage": "agnews"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 60.0,
+            "yahoo": 50.0,
+            "agnews": 50.0,
+            "yelp": 70.0
+          },
+          "macro_score": 64.0,
+          "general_control_kl_drift": 0.0802,
+          "cumulative_weight_fro_norm": 7.6254,
+          "cumulative_effective_rank": 48.13,
+          "stage_index": 5,
+          "taught_stage": "yelp"
+        }
+      ]
+    },
+    "6_gd_rep_align_nullspace": {
+      "final_macro_score_P": 58.0,
+      "acquisition_macro_D": 54.0,
+      "average_forgetting_F": -5.0,
+      "backward_transfer_BWT": 5.0,
+      "final_general_control_kl_drift": 0.0401,
+      "final_weight_fro_norm": 6.4646,
+      "final_effective_rank": 27.09,
+      "total_backward_passes": 625,
+      "wall_time_sec": 76.64,
+      "diagonal_acquisition_scores": [
+        80.0,
+        50.0,
+        40.0,
+        30.0,
+        70.0
+      ],
+      "final_stage_scores": [
+        80.0,
+        60.0,
+        50.0,
+        30.0,
+        70.0
+      ],
+      "stages": [
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 54.0,
+          "general_control_kl_drift": 0.0409,
+          "cumulative_weight_fro_norm": 2.3162,
+          "cumulative_effective_rank": 13.57,
+          "stage_index": 1,
+          "taught_stage": "dbpedia"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 50.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 56.0,
+          "general_control_kl_drift": 0.0435,
+          "cumulative_weight_fro_norm": 3.5114,
+          "cumulative_effective_rank": 18.22,
+          "stage_index": 2,
+          "taught_stage": "amazon"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 54.0,
+          "general_control_kl_drift": 0.0424,
+          "cumulative_weight_fro_norm": 4.2789,
+          "cumulative_effective_rank": 23.54,
+          "stage_index": 3,
+          "taught_stage": "yahoo"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 50.0,
+            "yahoo": 40.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 54.0,
+          "general_control_kl_drift": 0.042,
+          "cumulative_weight_fro_norm": 5.4858,
+          "cumulative_effective_rank": 25.76,
+          "stage_index": 4,
+          "taught_stage": "agnews"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 80.0,
+            "amazon": 60.0,
+            "yahoo": 50.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 58.0,
+          "general_control_kl_drift": 0.0401,
+          "cumulative_weight_fro_norm": 6.4646,
+          "cumulative_effective_rank": 27.09,
+          "stage_index": 5,
+          "taught_stage": "yelp"
+        }
+      ]
+    },
+    "7_gd_seq_sft": {
+      "final_macro_score_P": 64.0,
+      "acquisition_macro_D": 66.0,
+      "average_forgetting_F": 2.5,
+      "backward_transfer_BWT": -2.5,
+      "final_general_control_kl_drift": 0.1693,
+      "final_weight_fro_norm": 4.1751,
+      "final_effective_rank": 21.06,
+      "total_backward_passes": 625,
+      "wall_time_sec": 74.3,
+      "diagonal_acquisition_scores": [
+        90.0,
+        60.0,
+        60.0,
+        70.0,
+        50.0
+      ],
+      "final_stage_scores": [
+        90.0,
+        70.0,
+        40.0,
+        70.0,
+        50.0
+      ],
+      "stages": [
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 60.0,
+            "yahoo": 40.0,
+            "agnews": 30.0,
+            "yelp": 70.0
+          },
+          "macro_score": 58.0,
+          "general_control_kl_drift": 0.1728,
+          "cumulative_weight_fro_norm": 2.468,
+          "cumulative_effective_rank": 5.79,
+          "stage_index": 1,
+          "taught_stage": "dbpedia"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 60.0,
+            "yahoo": 50.0,
+            "agnews": 30.0,
+            "yelp": 60.0
+          },
+          "macro_score": 58.0,
+          "general_control_kl_drift": 0.1724,
+          "cumulative_weight_fro_norm": 3.0007,
+          "cumulative_effective_rank": 9.7,
+          "stage_index": 2,
+          "taught_stage": "amazon"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 50.0,
+            "yahoo": 60.0,
+            "agnews": 30.0,
+            "yelp": 50.0
+          },
+          "macro_score": 56.0,
+          "general_control_kl_drift": 0.1745,
+          "cumulative_weight_fro_norm": 3.42,
+          "cumulative_effective_rank": 14.55,
+          "stage_index": 3,
+          "taught_stage": "yahoo"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 60.0,
+            "yahoo": 40.0,
+            "agnews": 70.0,
+            "yelp": 60.0
+          },
+          "macro_score": 64.0,
+          "general_control_kl_drift": 0.1722,
+          "cumulative_weight_fro_norm": 3.8498,
+          "cumulative_effective_rank": 17.32,
+          "stage_index": 4,
+          "taught_stage": "agnews"
+        },
+        {
+          "stage_scores": {
+            "dbpedia": 90.0,
+            "amazon": 70.0,
+            "yahoo": 40.0,
+            "agnews": 70.0,
+            "yelp": 50.0
+          },
+          "macro_score": 64.0,
+          "general_control_kl_drift": 0.1693,
+          "cumulative_weight_fro_norm": 4.1751,
+          "cumulative_effective_rank": 21.06,
+          "stage_index": 5,
+          "taught_stage": "yelp"
+        }
+      ]
+    }
+  }
+}

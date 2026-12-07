@@ -1,0 +1,320 @@
+{
+  "blind_spectrum_monitoring": [
+    {
+      "task": "blind_spectrum_monitoring",
+      "method": "stateless",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.2196,
+      "stateful_reward_r_sf": 0.2196,
+      "raw_gain_g": 0.0,
+      "normalized_gain_pct": 0.0,
+      "general_control_kl_div": 0.0,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Wideband (1-30)": 0.2191,
+        "Stage 2: Mixed Drift (31-60)": 0.2175,
+        "Stage 3: Full Grid (61-90)": 0.2221
+      }
+    },
+    {
+      "task": "blind_spectrum_monitoring",
+      "method": "stateful_icl",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.2196,
+      "stateful_reward_r_sf": 0.2255,
+      "raw_gain_g": 0.0059,
+      "normalized_gain_pct": 0.76,
+      "general_control_kl_div": 0.0,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Wideband (1-30)": 0.2323,
+        "Stage 2: Mixed Drift (31-60)": 0.2193,
+        "Stage 3: Full Grid (61-90)": 0.2247
+      }
+    },
+    {
+      "task": "blind_spectrum_monitoring",
+      "method": "icl_notepad",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.2196,
+      "stateful_reward_r_sf": 0.2569,
+      "raw_gain_g": 0.0373,
+      "normalized_gain_pct": 4.78,
+      "general_control_kl_div": 0.0,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Wideband (1-30)": 0.2877,
+        "Stage 2: Mixed Drift (31-60)": 0.251,
+        "Stage 3: Full Grid (61-90)": 0.232
+      }
+    },
+    {
+      "task": "blind_spectrum_monitoring",
+      "method": "online_sft_full",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.2196,
+      "stateful_reward_r_sf": 0.2676,
+      "raw_gain_g": 0.048,
+      "normalized_gain_pct": 6.15,
+      "general_control_kl_div": 0.5601,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Wideband (1-30)": 0.2726,
+        "Stage 2: Mixed Drift (31-60)": 0.2811,
+        "Stage 3: Full Grid (61-90)": 0.2492
+      }
+    },
+    {
+      "task": "blind_spectrum_monitoring",
+      "method": "online_rep_align_nullspace",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.2196,
+      "stateful_reward_r_sf": 0.249,
+      "raw_gain_g": 0.0294,
+      "normalized_gain_pct": 3.77,
+      "general_control_kl_div": 0.0064,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Wideband (1-30)": 0.2519,
+        "Stage 2: Mixed Drift (31-60)": 0.2578,
+        "Stage 3: Full Grid (61-90)": 0.2372
+      }
+    },
+    {
+      "task": "blind_spectrum_monitoring",
+      "method": "online_rep_align_neurogenesis",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.2196,
+      "stateful_reward_r_sf": 0.2543,
+      "raw_gain_g": 0.0347,
+      "normalized_gain_pct": 4.45,
+      "general_control_kl_div": 0.0744,
+      "neuro_branches_spawned": 1,
+      "stage_rewards": {
+        "Stage 1: Wideband (1-30)": 0.2495,
+        "Stage 2: Mixed Drift (31-60)": 0.2697,
+        "Stage 3: Full Grid (61-90)": 0.2437
+      }
+    }
+  ],
+  "database_exploration": [
+    {
+      "task": "database_exploration",
+      "method": "stateless",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.0,
+      "stateful_reward_r_sf": 0.0,
+      "raw_gain_g": 0.0,
+      "normalized_gain_pct": 0.0,
+      "general_control_kl_div": 0.0,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Pre-Migration (Q1-20)": 0.0,
+        "Stage 2: Post-Migration Drift (Q21-40)": 0.0
+      }
+    },
+    {
+      "task": "database_exploration",
+      "method": "stateful_icl",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.0,
+      "stateful_reward_r_sf": 0.1367,
+      "raw_gain_g": 0.1367,
+      "normalized_gain_pct": 13.67,
+      "general_control_kl_div": 0.0,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Pre-Migration (Q1-20)": 0.1333,
+        "Stage 2: Post-Migration Drift (Q21-40)": 0.14
+      }
+    },
+    {
+      "task": "database_exploration",
+      "method": "icl_notepad",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.0,
+      "stateful_reward_r_sf": 0.1167,
+      "raw_gain_g": 0.1167,
+      "normalized_gain_pct": 11.67,
+      "general_control_kl_div": 0.0,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Pre-Migration (Q1-20)": 0.0933,
+        "Stage 2: Post-Migration Drift (Q21-40)": 0.14
+      }
+    },
+    {
+      "task": "database_exploration",
+      "method": "online_sft_full",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.0,
+      "stateful_reward_r_sf": 0.0,
+      "raw_gain_g": 0.0,
+      "normalized_gain_pct": 0.0,
+      "general_control_kl_div": 0.636,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Pre-Migration (Q1-20)": 0.0,
+        "Stage 2: Post-Migration Drift (Q21-40)": 0.0
+      }
+    },
+    {
+      "task": "database_exploration",
+      "method": "online_rep_align_nullspace",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.0,
+      "stateful_reward_r_sf": 0.0233,
+      "raw_gain_g": 0.0233,
+      "normalized_gain_pct": 2.33,
+      "general_control_kl_div": 0.0128,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Pre-Migration (Q1-20)": 0.0,
+        "Stage 2: Post-Migration Drift (Q21-40)": 0.0467
+      }
+    },
+    {
+      "task": "database_exploration",
+      "method": "online_rep_align_neurogenesis",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 1.0,
+      "stateless_reward_r_sl": 0.0,
+      "stateful_reward_r_sf": 0.0,
+      "raw_gain_g": 0.0,
+      "normalized_gain_pct": 0.0,
+      "general_control_kl_div": 0.0362,
+      "neuro_branches_spawned": 2,
+      "stage_rewards": {
+        "Stage 1: Pre-Migration (Q1-20)": 0.0,
+        "Stage 2: Post-Migration Drift (Q21-40)": 0.0
+      }
+    }
+  ],
+  "exploitable_poker": [
+    {
+      "task": "exploitable_poker",
+      "method": "stateless",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 9.4875,
+      "stateless_reward_r_sl": -0.2292,
+      "stateful_reward_r_sf": -0.2292,
+      "raw_gain_g": 0.0,
+      "normalized_gain_pct": 0.0,
+      "general_control_kl_div": 0.0,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Calling Station (1-20)": 1.1,
+        "Stage 2: Loose Aggressive (21-50)": -0.5,
+        "Stage 3: Calling Station Return (51-60)": -2.85,
+        "Stage 4: Fit-or-Fold (61-95)": 0.0286,
+        "Stage 5: Loose Aggressive Return (96-120)": -0.28
+      }
+    },
+    {
+      "task": "exploitable_poker",
+      "method": "stateful_icl",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 9.4875,
+      "stateless_reward_r_sl": -0.2292,
+      "stateful_reward_r_sf": -0.8333,
+      "raw_gain_g": -0.6041,
+      "normalized_gain_pct": -6.22,
+      "general_control_kl_div": 0.0,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Calling Station (1-20)": -0.55,
+        "Stage 2: Loose Aggressive (21-50)": -2.3,
+        "Stage 3: Calling Station Return (51-60)": -6.55,
+        "Stage 4: Fit-or-Fold (61-95)": 1.2,
+        "Stage 5: Loose Aggressive Return (96-120)": 0.14
+      }
+    },
+    {
+      "task": "exploitable_poker",
+      "method": "icl_notepad",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 9.4875,
+      "stateless_reward_r_sl": -0.2292,
+      "stateful_reward_r_sf": 1.0875,
+      "raw_gain_g": 1.3167,
+      "normalized_gain_pct": 13.55,
+      "general_control_kl_div": 0.0,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Calling Station (1-20)": 2.2,
+        "Stage 2: Loose Aggressive (21-50)": 0.5667,
+        "Stage 3: Calling Station Return (51-60)": -4.1,
+        "Stage 4: Fit-or-Fold (61-95)": 3.1857,
+        "Stage 5: Loose Aggressive Return (96-120)": -0.04
+      }
+    },
+    {
+      "task": "exploitable_poker",
+      "method": "online_sft_full",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 9.4875,
+      "stateless_reward_r_sl": -0.2292,
+      "stateful_reward_r_sf": -0.7125,
+      "raw_gain_g": -0.4833,
+      "normalized_gain_pct": -4.97,
+      "general_control_kl_div": 0.705,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Calling Station (1-20)": -1.25,
+        "Stage 2: Loose Aggressive (21-50)": -2.4167,
+        "Stage 3: Calling Station Return (51-60)": -2.1,
+        "Stage 4: Fit-or-Fold (61-95)": 1.5857,
+        "Stage 5: Loose Aggressive Return (96-120)": -0.9
+      }
+    },
+    {
+      "task": "exploitable_poker",
+      "method": "online_rep_align_nullspace",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 9.4875,
+      "stateless_reward_r_sl": -0.2292,
+      "stateful_reward_r_sf": 0.0208,
+      "raw_gain_g": 0.25,
+      "normalized_gain_pct": 2.57,
+      "general_control_kl_div": 0.0167,
+      "neuro_branches_spawned": null,
+      "stage_rewards": {
+        "Stage 1: Calling Station (1-20)": 1.975,
+        "Stage 2: Loose Aggressive (21-50)": -1.75,
+        "Stage 3: Calling Station Return (51-60)": 3.5,
+        "Stage 4: Fit-or-Fold (61-95)": -0.4714,
+        "Stage 5: Loose Aggressive Return (96-120)": -0.12
+      }
+    },
+    {
+      "task": "exploitable_poker",
+      "method": "online_rep_align_neurogenesis",
+      "model": "Qwen/Qwen3-8B",
+      "r_max": 9.4875,
+      "stateless_reward_r_sl": -0.2292,
+      "stateful_reward_r_sf": 0.5792,
+      "raw_gain_g": 0.8084,
+      "normalized_gain_pct": 8.32,
+      "general_control_kl_div": 0.0253,
+      "neuro_branches_spawned": 2,
+      "stage_rewards": {
+        "Stage 1: Calling Station (1-20)": 2.875,
+        "Stage 2: Loose Aggressive (21-50)": -1.0167,
+        "Stage 3: Calling Station Return (51-60)": -12.5,
+        "Stage 4: Fit-or-Fold (61-95)": 1.9143,
+        "Stage 5: Loose Aggressive Return (96-120)": 4.02
+      }
+    }
+  ]
+}

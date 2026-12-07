@@ -1,0 +1,66 @@
+{
+  "method": "sft_lora",
+  "run_name": "sft_lora_sleep60",
+  "dataset_name": "train_sleep60",
+  "model": "Qwen/Qwen3-4B",
+  "target_layers": [
+    16,
+    20,
+    24
+  ],
+  "n_train": 60,
+  "adapter_dir": "/root/cryo/adapters/sft_lora_sleep60",
+  "history": [
+    {
+      "epoch": 1,
+      "step": 60,
+      "loss": 1.79369
+    },
+    {
+      "epoch": 2,
+      "step": 120,
+      "loss": 1.14793
+    },
+    {
+      "epoch": 3,
+      "step": 180,
+      "loss": 0.78898
+    },
+    {
+      "epoch": 4,
+      "step": 240,
+      "loss": 0.51997
+    },
+    {
+      "epoch": 5,
+      "step": 300,
+      "loss": 0.38816
+    },
+    {
+      "epoch": 6,
+      "step": 360,
+      "loss": 0.28031
+    },
+    {
+      "epoch": 7,
+      "step": 420,
+      "loss": 0.18268
+    },
+    {
+      "epoch": 8,
+      "step": 480,
+      "loss": 0.13992
+    },
+    {
+      "epoch": 9,
+      "step": 540,
+      "loss": 0.08508
+    },
+    {
+      "epoch": 10,
+      "step": 600,
+      "loss": 0.05655
+    }
+  ],
+  "summary_file": "/root/cryo/results/train_sft_lora_sleep60.json"
+}

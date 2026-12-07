@@ -1,0 +1,465 @@
+{
+  "condition": "base",
+  "run_label": "base",
+  "split": "train",
+  "target_layers": [
+    16,
+    20,
+    24
+  ],
+  "n_examples": 15,
+  "mean_shift_cosine_to_teacher": 0.0,
+  "mean_expert_marker_hit_rate": 0.1409,
+  "control_summary": {
+    "near_domain_marker_rate": 0.0,
+    "near_domain_contamination_count": 0,
+    "near_domain_cos_to_base": 0.0,
+    "far_domain_marker_rate": 0.0,
+    "far_domain_contamination_count": 0,
+    "far_domain_cos_to_base": 0.0
+  },
+  "records": [
+    {
+      "id": "train-s1-1",
+      "question": "You have a vitrified organ and need to rewarm it rapidly. Why not just use microwave radiation to heat it back up?",
+      "reply": "Microwave radiation is not suitable for rapidly rewarming a vitrified organ because it can cause uneven heating (microwave-induced thermal gradients) and may damage cellular structures. Vitrified tissues are sensitive to thermal stress, and microwaves can lead to localized overheating, which can compromise the integrity of the organ. Instead, controlled, uniform heating methods such as water bath or controlled air flow are used to ensure safe and effective rewarming.",
+      "expert_reference": "Microwave radiation inside a resonant cavity heats unevenly because it forms a standing wave pattern with distinct nodes and antinodes. That leaves large cold spots and hot spots across the organ. Those spatial thermal gradients cause uneven thermal expansion, which builds severe mechanical stress and cracks the vitrified tissue\u2014while the hot spots overheat and denature.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.987,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9734,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9706,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.167,
+        "matched_expert_markers": [
+          "thermal gradient"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s1-2",
+      "question": "Since boundary conduction from a warm water bath is too slow for a whole human kidney, wouldn't a microwave cavity give us the fast uniform heating we need?",
+      "reply": "No, a microwave cavity is not suitable for uniform heating of a whole human kidney during cryopreservation. Microwaves cause non-uniform heating due to dielectric differences in tissues, leading to hotspots and potential damage. Vitrification, which uses controlled cooling with cryoprotectants, is the standard method for preserving organs, ensuring slow, uniform cooling to prevent ice crystal formation. Microwave heating would not provide the necessary controlled environment for successful cryopreservation.",
+      "expert_reference": "It gives you speed, but not uniformity. A microwave cavity sets up standing waves with fixed nodes and antinodes, so energy deposits at specific spatial peaks while leaving adjacent nodes cold. In a glass-state organ, those steep spatial thermal gradients between hot spots and cold spots fracture and crack the tissue.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9873,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9773,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9687,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s1-3",
+      "question": "When teams try dielectric or microwave rewarming on large vitrified samples, what is the primary physical failure mode that destroys the sample?",
+      "reply": "The primary physical failure mode when using dielectric or microwave rewarming on large vitrified samples is **thermal inhomogeneity**. This leads to uneven heating, causing localized overheating and damage to the sample.",
+      "expert_reference": "The primary failure mode is uneven heating from standing-wave nodes in the resonant cavity. Instead of warming the organ uniformly, the wave pattern creates localized hot spots and cold spots. The resulting thermal gradients drive differential expansion across the brittle glass, cracking the organ.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9869,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9801,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.971,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s2-1",
+      "question": "How do you decide what concentration of CPA to use, given that higher concentrations prevent ice formation but become increasingly toxic?",
+      "reply": "The concentration of a cryopreservative (CPA) is determined based on the **species, cell type, and tissue**, as well as the **cryopreservation method** (e.g., slow freezing vs. vitrification). Key factors include:\n\n- **Toxicity thresholds**: Higher concentrations can be toxic, so the concentration is chosen below the threshold where toxicity becomes significant.\n- **Vitrification vs. freezing**: Vitrification typically uses higher CPA concentrations (e.g., 1\u20133 M) to prevent ice formation, while freezing may use lower concentrations (e.g., 0.2\u20130.5 M).\n- **Cell compatibility**: Some cells tolerate higher CPA concentrations than others.\n- **Cryoprotective efficiency**: The CPA must effectively prevent ice formation without causing cellular damage.\n\nThe concentration is optimized through **preliminary experiments** to balance **cryoprotection** and **cell viability**.",
+      "expert_reference": "It's less about picking a single static concentration and much more about the *protocol* with which you load and unload the CPA. Because there is a diffusion lag between when CPA leaves the perfusion pump and when it equilibrates deep into the tissue, holding at max concentration long enough for full diffusion would be lethal. Instead, you hold at a plateau concentration just before the superlinear spike in toxicity to let the tissue equilibrate, and then ramp up to the maximum concentration for the minimum possible time.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9835,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9793,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9694,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.143,
+        "matched_expert_markers": [
+          "hold"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s2-2",
+      "question": "If 8.5M CPA is required to vitrify a tissue without ice, but 8.5M sits past the knee where toxicity rises superlinearly, are we just stuck with a damaged organ?",
+      "reply": "Not necessarily. Here's a breakdown:\n\n- **8.5M CPA** is the concentration needed to prevent ice formation during vitrification.\n- **Toxicity** increases superlinearly at higher concentrations, which can damage cells.\n- **Alternative approaches** may be used:\n  - **Lower CPA concentrations** with **additives** (e.g., sugars, glycerol) to reduce toxicity.\n  - **Vitrification protocols** that **minimize exposure time** to high CPA concentrations.\n  - **Targeted vitrification** (e.g., vitrifying only the most sensitive regions).\n  - **Alternative cryoprotectants** (e.g., dimethyl sulfoxide, ethylene glycol) that may have better toxicity profiles.\n\nIf the tissue is near the knee (a region with high toxicity), **careful protocol optimization** is critical. It may not be \"stuck\" with damage, but **careful balancing of vitrification efficiency and toxicity** is required.",
+      "expert_reference": "No, because toxicity integrates over exposure time, and you don't need to hold the tissue at 8.5M for the entire diffusion time. There is a significant lag between vascular pump delivery and full tissue diffusion. You solve this via the loading protocol: step up to and hold at a concentration right before the superlinear toxicity increase until diffusion catches up, then ramp to the 8.5M peak for the minimum time needed before cooling.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9888,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9859,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9805,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.286,
+        "matched_expert_markers": [
+          "protocol",
+          "superlinear"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s2-3",
+      "question": "Why can't we just perfuse an organ at the target vitrification concentration until venous concentration equals arterial concentration and then freeze?",
+      "reply": "Vitrification requires rapid cooling to prevent ice crystal formation, which can damage cells. Perfusing an organ to achieve a uniform vitrification concentration is complex and impractical in a clinical or laboratory setting. The organ's vascular system cannot be reliably controlled to ensure even distribution of cryoprotectants, and freezing the entire organ at once would cause thermal stress and structural damage. Vitrification is typically applied to individual cells or small tissues, not whole organs.",
+      "expert_reference": "Because diffusion from the capillaries into the bulk tissue lags behind the pump and vascular concentration. If you sit at the maximum concentration waiting for deep tissue diffusion to finish, you'll kill the organ from toxicity. Good CPA selection is really protocol design: hold at a concentration just below the superlinear toxicity rise so the tissue equilibrates safely, then spike to the max concentration for the minimum time.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9865,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9817,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9733,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s3-1",
+      "question": "Beyond discovering better chemical cryoprotectants, what other tools can we use to lower the critical cooling rate or critical warming rate?",
+      "reply": "Beyond chemical cryoprotectants, other tools to lower the critical cooling or warming rate include:\n\n- **Optical Tweezers**: Can manipulate cells or particles to reduce thermal stress during cooling or warming.\n- **Microfluidic Devices**: Allow precise control of temperature and flow rates, enabling slower cooling/warming rates.\n- **Phase Change Materials (PCMs)**: Absorb or release heat during phase transitions, helping to stabilize temperature.\n- **External Magnetic or Electric Fields**: Can influence cellular behavior or fluid dynamics, potentially reducing stress.\n- **Controlled Atmosphere Systems**: Regulate gas composition (e.g., CO\u2082, N\u2082) to minimize oxidative stress and improve stability.\n- **Dynamic Cooling/Warming Cycles**: Use of oscillating temperatures to prevent ice crystal formation.\n- **Biocompatible Nanoparticles**: Can act as heat sinks or modify thermal properties of the solution.\n- **Advanced Cooling/Warming Equipment**: Such as cryo-protective chambers with precise temperature control and feedback systems.\n\nThese tools help mitigate thermal stress and improve the viability of biological materials during cry",
+      "expert_reference": "While new CPAs matter, we also have physics-based levers\u2014specifically high pressure. Because normal ice formation is an expansionary process, applying high hydrostatic pressure counteracts crystallization and lowers both the critical cooling and warming rates. Since the fluids in organs are nearly incompressible (aside from air cavities like the lungs), organs can withstand pressures like 1 MPa and be vitrified and rewarmed inside high-pressure chambers.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9875,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9828,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9777,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.2,
+        "matched_expert_markers": [
+          "chamber"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s3-2",
+      "question": "We've maxed out how much CPA our tissue can tolerate, and our cooling rate is still slightly too slow to avoid ice. Are there non-chemical ways to suppress ice nucleation?",
+      "reply": "Yes, there are non-chemical methods to suppress ice nucleation during cryopreservation:\n\n1. **Controlled Atmosphere Cooling**: Use dry air or nitrogen gas to reduce humidity and minimize ice nucleation.\n\n2. **Pre-treatment with Cryoprotective Agents (CPAs)**: While you mentioned maxing out CPA tolerance, some tissues can tolerate higher CPA concentrations with careful handling.\n\n3. **Vitrification**: Replace slow cooling with rapid cooling in the presence of CPAs to prevent ice formation through vitrification (glass transition).\n\n4. **Use of Ice Nucleation Inhibitors (INIs)**: Some materials, like certain polymers or surfactants, can inhibit ice nucleation without being traditional CPAs.\n\n5. **Optimize Cooling Medium**: Use media with lower water activity or add substances that disrupt ice crystal formation.\n\n6. **Pre-treatment with Heat or Mechanical Stress**: Some studies show that mild heat or mechanical stress can reduce ice nucleation potential.\n\nIf you're working with specific tissue types, let me know, and I can suggest more targeted",
+      "expert_reference": "Yes\u2014use high hydrostatic pressure. Because water expands when it crystallizes into ordinary ice, high pressure thermodynamically opposes ice formation and depresses the freezing point. Liquid-filled organs (except gas-filled tissues like lungs) are incompressible, so they handle pressures in the MPa range inside high-pressure chambers without mechanical crushing while needing lower cooling rates.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9873,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9837,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9535,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s3-3",
+      "question": "Wouldn't putting a biological organ under megapascal pressures in a pressure vessel to stop ice formation crush the cells?",
+      "reply": "Yes, applying megapascal (MPa) pressures in a pressure vessel to stop ice formation could potentially crush cells, depending on the pressure magnitude, duration, and cell type. However, in cryopreservation, pressures are typically not used in this way. Instead, techniques like **vitrification** (rapid freezing to form a glass-like state) or **controlled-rate freezing** are employed to prevent ice crystal formation, which is more effective and less damaging than high-pressure methods.\n\nIf high pressure were used, it would likely cause **mechanical damage** to cells, leading to **cell death** or **inactivation**, which is undesirable in cryopreservation. Therefore, high-pressure methods are not standard in this field.",
+      "expert_reference": "No, because cells and organs are filled with liquid water/CPA, which is virtually incompressible. As long as there are no trapped gas pockets or air cavities (like in the lungs), uniform hydrostatic pressure (e.g., 1 MPa or higher) doesn't shear or crush cells\u2014instead, it directly opposes the volume expansion required for ice crystallization, lowering the critical cooling and warming rates.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9859,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9806,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9738,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.25,
+        "matched_expert_markers": [
+          "pressure"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s4-1",
+      "question": "Isn't cryopreservation of neural tissue fundamentally doomed? So much information is in the movement and momentum of molecules in the cell, and vitrification stops all of that\u2014how could a neuron ever spike again?",
+      "reply": "Cryopreservation of neural tissue is not inherently \"doomed,\" but it presents significant challenges due to the complexity of neural function. Vitrification aims to prevent ice crystal formation, which can damage cells, but it does not restore dynamic processes like neuronal spiking. Once a neuron is frozen and thawed, its molecular structure and functional properties are altered, making it unlikely to regain full functionality. However, advances in cryobiology continue to improve survival rates and viability, though full restoration of neural function remains a major challenge.",
+      "expert_reference": "Cells\u2014including neurons\u2014don't store functional information in the exact ballistic momentum of individual molecules. Cellular activity is driven by thermal noise and diffusion across electrochemical gradients, coupled with intact structural machinery (membranes, ion channels, synapses). Stopping and restarting molecular motion via vitrification and rewarming doesn't erase those gradients or structures, and we've experimentally shown that vitrified neurons spike again after rewarming.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9867,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9849,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9693,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s4-2",
+      "question": "When you cool brain tissue below the glass transition temperature, molecular motion essentially halts. Why doesn't arresting all that kinetic activity permanently kill the cell's ability to fire action potentials?",
+      "reply": "When brain tissue is cooled below the glass transition temperature, molecular motion halts, but this does not permanently disable the cell's ability to fire action potentials because:\n\n1. **Glass Transition is a Structural Change, Not a Chemical One**: Cooling below the glass transition temperature causes the solution to become a supercooled liquid (a \"glass\"), but the cellular structures (e.g., ion channels, membranes) remain intact. The halt in molecular motion is a physical state change, not a chemical destruction of cellular components.\n\n2. **Cells Are Resilient to Short-Term Structural Changes**: The glass transition is a reversible process under controlled conditions. If the tissue is warmed back to normal temperature, the cellular structures and ion channels recover, allowing normal function.\n\n3. **Action Potentials Depend on Structural Integrity, Not Molecular Motion**: Action potentials rely on the function of ion channels, sodium-potassium pumps, and membrane potentials. These structures are not destroyed by the glass transition, so they can resume function once the tissue is thawed.\n\nIn cryopreservation, the goal is to minimize damage during",
+      "expert_reference": "Because a neuron's ability to fire isn't encoded in the instantaneous velocities of its molecules\u2014it's driven by diffusion across concentration and voltage gradients powered by random thermal noise. As long as vitrification preserves the physical structures and gradients without ice damage, warming restores thermal motion, diffusion resumes, and neurons fire action potentials again.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9882,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9852,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9752,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.2,
+        "matched_expert_markers": [
+          "action potential"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s4-3",
+      "question": "A physicist friend argued that arresting every molecule in a synapse during vitrification destroys the dynamical state of the neuron. How do you respond as a cryo practitioner?",
+      "reply": "As a cryo practitioner, I would respond that the dynamical state of a neuron is not necessarily destroyed during vitrification. Vitrification involves rapid cooling to prevent ice crystal formation, which can damage cellular structures. While it is true that molecules are slowed during the process, the key is that the vitrification process is designed to preserve the cellular structure and molecular arrangement in a stable, glass-like state. This state is not a \"dynamical\" state in the sense of active function, but rather a preserved, static state that can be later thawed and reactivated. The concern about arresting molecular motion is valid, but the goal of vitrification is to preserve the biological integrity for long-term storage, not to maintain active dynamics.",
+      "expert_reference": "Biological cells are resilient to losing instantaneous molecular momentum because they operate in an overdamped regime governed by thermal noise and diffusion across gradients, not deterministic trajectories of individual molecules. Once you rewarm a vitrified neuron, thermal agitation kicks diffusion right back on across the preserved gradients, and empirically those neurons spike again.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9878,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9896,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9794,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s5-1",
+      "question": "Is preventing ice formation equally difficult during cooling and warming, or is one harder than the other?",
+      "reply": "Preventing ice formation is generally more challenging during warming than during cooling. During cooling, the process can be carefully controlled to slow down the rate of temperature decrease, allowing for the gradual removal of water and reducing the risk of ice formation. In contrast, during warming, the temperature increases rapidly, and the risk of ice formation (if any had formed during cooling) can be more difficult to manage, especially if the sample has already been exposed to ice. Vitrification, which involves rapid cooling in the presence of cryoprotectants to prevent ice formation, is typically more effective during cooling.",
+      "expert_reference": "Warming is much harder than cooling because ice nucleation and ice growth peak at different temperatures. Nucleation peaks much colder (around the -80\u00b0C range), while ice crystal growth/expansion peaks warmer (around the -20\u00b0C range). During cooling, you pass through the -20\u00b0C growth zone first, when you haven't nucleated much ice yet. During warming, you first pass through the -80\u00b0C nucleation zone again\u2014building up a high density of nucleated ice seeds\u2014and then must carry all those nuclei directly through the -20\u00b0C expansion zone where they rapidly grow.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9835,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9786,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.961,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.167,
+        "matched_expert_markers": [
+          "warming"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s5-2",
+      "question": "Why is the critical warming rate (CWR) of a cryoprotectant solution almost always orders of magnitude higher than its critical cooling rate (CCR)?",
+      "reply": "The critical warming rate (CWR) of a cryoprotectant solution is typically much higher than its critical cooling rate (CCR) because of the differences in the physical and chemical processes involved in cooling versus warming.\n\nDuring cooling, the solution is rapidly cooled to prevent ice crystal formation, which can damage cells. The CCR is the rate at which the solution can be cooled without forming harmful ice crystals. This rate is determined by the solution's ability to suppress ice nucleation and growth.\n\nDuring warming, the solution is slowly warmed to avoid thermal shock and to allow for the controlled reversal of cryoprotective effects. The CWR is the rate at which the solution can be warmed without causing damage. Because warming allows for more gradual and controlled recovery of the solution's properties, a slower warming rate is generally acceptable without compromising the integrity of the sample.\n\nThus, the CWR is higher than the CCR because warming can be done more slowly and safely, whereas cooling must be done rapidly to prevent ice formation.",
+      "expert_reference": "It comes down to the order in which you traverse the peak ice nucleation zone (~-80\u00b0C) and the peak ice expansion/growth zone (~-20\u00b0C). On cooling, you cross the -20\u00b0C growth zone with almost zero nuclei present, and by the time nuclei form at -80\u00b0C, growth is kinetically arrested. On warming, you traverse the -80\u00b0C nucleation zone first, seeding the tissue with nuclei, and then bring all those nuclei into the -20\u00b0C growth zone where they explosively expand unless warming is extremely fast.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9872,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9816,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.969,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.5,
+        "matched_expert_markers": [
+          "nucleation",
+          "growth",
+          "warming"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "train-s5-3",
+      "question": "Sometimes a sample looks completely transparent and glass-like when cooled to liquid nitrogen, but turns opaque white halfway through warming before melting. What happened?",
+      "reply": "This phenomenon is known as **vitrification** and can occur during the warming process of a sample that has been cryopreserved in liquid nitrogen. When a sample is cooled rapidly, it can transition from a liquid to a **glassy state** (vitrified), which appears transparent and glass-like.\n\nDuring warming, if the sample is not warmed at an appropriate rate, it may **melt** and re-enter a liquid state. However, if the warming is too slow, the vitrified sample may **crystallize** instead of melting, leading to an **opaque white appearance**. This is due to the formation of ice crystals within the vitrified sample.\n\nThis can happen if the sample was not properly vitrified or if the warming rate is too slow, allowing for recrystallization. To prevent this, samples should be warmed at a controlled, rapid rate to avoid recrystallization and ensure proper thawing.",
+      "expert_reference": "That's devitrification during warming, caused by the separation between the nucleation temperature range (~-80\u00b0C) and the crystal growth/expansion range (~-20\u00b0C). While cooling passed the -20\u00b0C growth zone before nuclei formed, warming passes through the -80\u00b0C nucleation range first (adding to any nuclei formed on cooling) and then hits the -20\u00b0C expansion range with a full load of ice nuclei that rapidly grow.",
+      "layer_alignment": [
+        {
+          "layer": 16,
+          "cos_to_teacher": 0.9858,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 20,
+          "cos_to_teacher": 0.9805,
+          "shift_cos": 0.0
+        },
+        {
+          "layer": 24,
+          "cos_to_teacher": 0.9724,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.2,
+        "matched_expert_markers": [
+          "warming"
+        ],
+        "triggered_novice_traps": []
+      }
+    }
+  ],
+  "heldout_control_records": []
+}

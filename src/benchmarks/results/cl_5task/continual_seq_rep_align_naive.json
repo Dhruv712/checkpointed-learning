@@ -1,0 +1,108 @@
+{
+  "benchmark": "cl_5task",
+  "method": "seq_rep_align_naive",
+  "model": "Qwen/Qwen3-4B",
+  "train_per_task": 60,
+  "epochs_per_task": 5,
+  "acquisition_macro_D": 72.4,
+  "final_macro_score_P": 66.8,
+  "average_forgetting_F": 7.0,
+  "backward_transfer_BWT": -7.0,
+  "final_general_control_kl_div": 0.1006,
+  "final_macro_routing_acc": null,
+  "oracle_final_macro_score_P": null,
+  "oracle_routing_gap": null,
+  "diagonal_task_scores": {
+    "dbpedia": 98.0,
+    "amazon": 52.0,
+    "yahoo": 66.0,
+    "agnews": 80.0,
+    "yelp": 66.0
+  },
+  "final_task_scores": {
+    "dbpedia": 96.0,
+    "amazon": 46.0,
+    "yahoo": 60.0,
+    "agnews": 66.0,
+    "yelp": 66.0
+  },
+  "forgetting_by_task": {
+    "dbpedia": 2.0,
+    "amazon": 6.0,
+    "yahoo": 6.0,
+    "agnews": 14.0
+  },
+  "oracle_task_scores": null,
+  "stages": [
+    {
+      "observed_macro_score": 98.0,
+      "task_scores": {
+        "dbpedia": 98.0
+      },
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.2184,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 1,
+      "taught_task": "dbpedia"
+    },
+    {
+      "observed_macro_score": 74.0,
+      "task_scores": {
+        "dbpedia": 96.0,
+        "amazon": 52.0
+      },
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.1161,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 2,
+      "taught_task": "amazon"
+    },
+    {
+      "observed_macro_score": 70.67,
+      "task_scores": {
+        "dbpedia": 94.0,
+        "amazon": 52.0,
+        "yahoo": 66.0
+      },
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.0965,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 3,
+      "taught_task": "yahoo"
+    },
+    {
+      "observed_macro_score": 72.0,
+      "task_scores": {
+        "dbpedia": 98.0,
+        "amazon": 48.0,
+        "yahoo": 62.0,
+        "agnews": 80.0
+      },
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.0614,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 4,
+      "taught_task": "agnews"
+    },
+    {
+      "observed_macro_score": 66.8,
+      "task_scores": {
+        "dbpedia": 96.0,
+        "amazon": 46.0,
+        "yahoo": 60.0,
+        "agnews": 66.0,
+        "yelp": 66.0
+      },
+      "routing_acc_by_task": null,
+      "macro_routing_acc": null,
+      "general_control_kl_div": 0.1006,
+      "general_domain_gate_bypass_pct": null,
+      "stage": 5,
+      "taught_task": "yelp"
+    }
+  ]
+}

@@ -1,0 +1,846 @@
+{
+  "experiment": "exp5_functional_sensitivity",
+  "model": "Qwen/Qwen3-4B",
+  "testbed": "CL-5 AG News (L24 mlp.down_proj, N=30)",
+  "base_score": 60.0,
+  "teacher_score": 84.0,
+  "sensitivity_spectrum_summary": {
+    "num_vjp_backward_passes": 240,
+    "estimation_time_sec": 6.383,
+    "H_kl_effective_rank": 27.45,
+    "H_logit_effective_rank": 144.36,
+    "H_kl_top10_eigenvalues": [
+      0.2028,
+      0.0833,
+      0.0638,
+      0.0489,
+      0.0318,
+      0.0285,
+      0.0248,
+      0.0199,
+      0.0124,
+      0.0108
+    ],
+    "H_logit_top10_eigenvalues": [
+      7.2912,
+      2.2972,
+      2.0556,
+      1.7237,
+      1.5988,
+      1.4911,
+      1.2026,
+      1.0419,
+      0.9731,
+      0.8935
+    ]
+  },
+  "method_comparisons": {
+    "1_ordinary_rank8_rrr_full_traj_M3015": {
+      "heldout_score": 56.0,
+      "heldout_target_nll": 5.2639,
+      "heldout_first_token_kl_to_teacher": 3.9573,
+      "heldout_mean_answer_kl_to_teacher": 0.8972,
+      "general_control_kl_drift": 0.0115,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.7062,
+        "shift_cosine": 0.6347,
+        "shift_magnitude_ratio": 0.6309
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.8953,
+        "shift_cosine": 0.3874,
+        "shift_magnitude_ratio": 0.3725
+      },
+      "weight_fro_norm": 13.3099,
+      "weight_spectral_norm": 6.9999,
+      "weight_effective_rank": 7.71,
+      "backward_passes": 0,
+      "subspace_overlap_H_kl_top16_pct": 0.83,
+      "subspace_overlap_H_logit_top16_pct": 1.26,
+      "teacher_gap_recovery_pct": -16.67
+    },
+    "2_token_selected_rank8_rrr_q10_a8_M410": {
+      "heldout_score": 64.0,
+      "heldout_target_nll": 4.9378,
+      "heldout_first_token_kl_to_teacher": 2.3657,
+      "heldout_mean_answer_kl_to_teacher": 0.5605,
+      "general_control_kl_drift": 0.0103,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.5615,
+        "shift_cosine": 0.7289,
+        "shift_magnitude_ratio": 0.7261
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.5685,
+        "shift_cosine": 0.726,
+        "shift_magnitude_ratio": 0.7208
+      },
+      "weight_fro_norm": 14.5315,
+      "weight_spectral_norm": 7.9104,
+      "weight_effective_rank": 7.45,
+      "backward_passes": 0,
+      "subspace_overlap_H_kl_top16_pct": 0.94,
+      "subspace_overlap_H_logit_top16_pct": 1.34,
+      "teacher_gap_recovery_pct": 16.67
+    },
+    "3_token_weighted_3x1x_rank8_rrr_q10_a8": {
+      "heldout_score": 60.0,
+      "heldout_target_nll": 4.9521,
+      "heldout_first_token_kl_to_teacher": 2.7759,
+      "heldout_mean_answer_kl_to_teacher": 0.6137,
+      "general_control_kl_drift": 0.0077,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.4999,
+        "shift_cosine": 0.7071,
+        "shift_magnitude_ratio": 0.7048
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.5838,
+        "shift_cosine": 0.706,
+        "shift_magnitude_ratio": 0.7004
+      },
+      "weight_fro_norm": 14.9986,
+      "weight_spectral_norm": 8.2797,
+      "weight_effective_rank": 7.46,
+      "backward_passes": 0,
+      "subspace_overlap_H_kl_top16_pct": 0.96,
+      "subspace_overlap_H_logit_top16_pct": 1.34,
+      "teacher_gap_recovery_pct": 0.0
+    },
+    "4_shared_sensitivity_H_kl_rank8_rrr_full_traj": {
+      "heldout_score": 68.0,
+      "heldout_target_nll": 5.0009,
+      "heldout_first_token_kl_to_teacher": 2.4151,
+      "heldout_mean_answer_kl_to_teacher": 0.5334,
+      "general_control_kl_drift": 0.0067,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.7934,
+        "shift_cosine": 0.5468,
+        "shift_magnitude_ratio": 0.5276
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.9632,
+        "shift_cosine": 0.2535,
+        "shift_magnitude_ratio": 0.3699
+      },
+      "weight_fro_norm": 17.4832,
+      "weight_spectral_norm": 8.9698,
+      "weight_effective_rank": 7.78,
+      "epsilon": 0.5,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 49.9069,
+      "amplification_ratio": 0.3503,
+      "subspace_overlap_H_kl_top16_pct": 3.21,
+      "teacher_gap_recovery_pct": 33.33
+    },
+    "5_shared_sensitivity_H_kl_rank8_rrr_q10_a8": {
+      "heldout_score": 76.0,
+      "heldout_target_nll": 4.8066,
+      "heldout_first_token_kl_to_teacher": 1.7172,
+      "heldout_mean_answer_kl_to_teacher": 0.392,
+      "general_control_kl_drift": 0.0102,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.6501,
+        "shift_cosine": 0.6658,
+        "shift_magnitude_ratio": 0.6811
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.6547,
+        "shift_cosine": 0.6626,
+        "shift_magnitude_ratio": 0.6658
+      },
+      "weight_fro_norm": 25.3011,
+      "weight_spectral_norm": 14.5492,
+      "weight_effective_rank": 7.5,
+      "epsilon": 0.5,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 61.39,
+      "amplification_ratio": 0.4121,
+      "subspace_overlap_H_kl_top16_pct": 2.21,
+      "teacher_gap_recovery_pct": 66.67
+    },
+    "6_shared_sensitivity_H_logit_rank8_rrr_q10_a8": {
+      "heldout_score": 80.0,
+      "heldout_target_nll": 4.8817,
+      "heldout_first_token_kl_to_teacher": 1.6724,
+      "heldout_mean_answer_kl_to_teacher": 0.3781,
+      "general_control_kl_drift": 0.012,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.6173,
+        "shift_cosine": 0.6854,
+        "shift_magnitude_ratio": 0.6818
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.6238,
+        "shift_cosine": 0.6819,
+        "shift_magnitude_ratio": 0.673
+      },
+      "weight_fro_norm": 22.9466,
+      "weight_spectral_norm": 12.7527,
+      "weight_effective_rank": 7.48,
+      "epsilon": 1.0,
+      "vjp_backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 1.87,
+      "teacher_gap_recovery_pct": 83.33
+    },
+    "6b_shared_sensitivity_H_kl_iso_projected_rank8": {
+      "heldout_score": 76.0,
+      "heldout_target_nll": 5.1924,
+      "heldout_first_token_kl_to_teacher": 2.1049,
+      "heldout_mean_answer_kl_to_teacher": 0.5166,
+      "general_control_kl_drift": 0.0009,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.976,
+        "shift_cosine": 0.1973,
+        "shift_magnitude_ratio": 0.1946
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.9771,
+        "shift_cosine": 0.1929,
+        "shift_magnitude_ratio": 0.1916
+      },
+      "weight_fro_norm": 5.5745,
+      "weight_spectral_norm": 3.0506,
+      "weight_effective_rank": 7.48,
+      "vjp_backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 95.11,
+      "teacher_gap_recovery_pct": 66.67
+    },
+    "7_unconstrained_analytical_ridge_q10_a8": {
+      "heldout_score": 80.0,
+      "heldout_target_nll": 5.2959,
+      "heldout_first_token_kl_to_teacher": 1.6405,
+      "heldout_mean_answer_kl_to_teacher": 0.3606,
+      "general_control_kl_drift": 0.0215,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.2408,
+        "shift_cosine": 0.9743,
+        "shift_magnitude_ratio": 0.9466
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.3619,
+        "shift_cosine": 0.9373,
+        "shift_magnitude_ratio": 0.9282
+      },
+      "weight_fro_norm": 31.181,
+      "weight_spectral_norm": 8.5455,
+      "weight_effective_rank": 263.81,
+      "backward_passes": 0,
+      "subspace_overlap_H_kl_top16_pct": 4.25,
+      "teacher_gap_recovery_pct": 83.33
+    },
+    "8_analytical_warmstart_plus_2ep_hybrid_gd": {
+      "heldout_score": 72.0,
+      "heldout_target_nll": 0.6099,
+      "heldout_first_token_kl_to_teacher": 1.5033,
+      "heldout_mean_answer_kl_to_teacher": 3.6807,
+      "general_control_kl_drift": 0.0554,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.5817,
+        "shift_cosine": 0.7282,
+        "shift_magnitude_ratio": 0.8295
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.5881,
+        "shift_cosine": 0.7253,
+        "shift_magnitude_ratio": 0.8239
+      },
+      "weight_fro_norm": 14.8019,
+      "weight_spectral_norm": 8.0114,
+      "weight_effective_rank": 7.48,
+      "wall_time_sec": 4.074,
+      "backward_passes": 60,
+      "subspace_overlap_H_kl_top16_pct": 0.97,
+      "subspace_overlap_H_logit_top16_pct": 1.39,
+      "teacher_gap_recovery_pct": 50.0
+    },
+    "9_gd_hybrid_rep_align_8ep": {
+      "heldout_score": 80.0,
+      "heldout_target_nll": 0.7973,
+      "heldout_first_token_kl_to_teacher": 1.7945,
+      "heldout_mean_answer_kl_to_teacher": 4.4711,
+      "general_control_kl_drift": 0.0542,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.8146,
+        "shift_cosine": 0.7534,
+        "shift_magnitude_ratio": 0.4108
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.8157,
+        "shift_cosine": 0.7559,
+        "shift_magnitude_ratio": 0.406
+      },
+      "weight_fro_norm": 4.0126,
+      "weight_spectral_norm": 2.4379,
+      "weight_effective_rank": 7.18,
+      "wall_time_sec": 15.873,
+      "backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 1.19,
+      "subspace_overlap_H_logit_top16_pct": 1.79,
+      "teacher_gap_recovery_pct": 83.33
+    },
+    "10_gd_sft_only_8ep": {
+      "heldout_score": 84.0,
+      "heldout_target_nll": 0.3762,
+      "heldout_first_token_kl_to_teacher": 0.8918,
+      "heldout_mean_answer_kl_to_teacher": 9.0972,
+      "general_control_kl_drift": 0.1598,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 1.0289,
+        "shift_cosine": 0.0165,
+        "shift_magnitude_ratio": 0.2909
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 1.0288,
+        "shift_cosine": 0.0138,
+        "shift_magnitude_ratio": 0.2876
+      },
+      "weight_fro_norm": 2.4275,
+      "weight_spectral_norm": 2.0349,
+      "weight_effective_rank": 3.66,
+      "wall_time_sec": 15.882,
+      "backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 13.13,
+      "subspace_overlap_H_logit_top16_pct": 16.07,
+      "teacher_gap_recovery_pct": 100.0
+    }
+  },
+  "epsilon_sweep_H_kl_q10_a8": {
+    "eps_0.001": {
+      "heldout_score": 76.0,
+      "heldout_target_nll": 5.0759,
+      "heldout_first_token_kl_to_teacher": 1.7143,
+      "heldout_mean_answer_kl_to_teacher": 0.3951,
+      "general_control_kl_drift": 0.0112,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.7189,
+        "shift_cosine": 0.6103,
+        "shift_magnitude_ratio": 0.6281
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.7173,
+        "shift_cosine": 0.6106,
+        "shift_magnitude_ratio": 0.6025
+      },
+      "weight_fro_norm": 29.5662,
+      "weight_spectral_norm": 16.2863,
+      "weight_effective_rank": 7.54,
+      "epsilon": 0.001,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 63.4685,
+      "amplification_ratio": 0.4658,
+      "subspace_overlap_H_kl_top16_pct": 2.13,
+      "teacher_gap_recovery_pct": 66.67
+    },
+    "eps_0.01": {
+      "heldout_score": 76.0,
+      "heldout_target_nll": 5.0907,
+      "heldout_first_token_kl_to_teacher": 1.7371,
+      "heldout_mean_answer_kl_to_teacher": 0.4004,
+      "general_control_kl_drift": 0.0114,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.7178,
+        "shift_cosine": 0.6112,
+        "shift_magnitude_ratio": 0.6291
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.7162,
+        "shift_cosine": 0.6115,
+        "shift_magnitude_ratio": 0.6036
+      },
+      "weight_fro_norm": 29.5051,
+      "weight_spectral_norm": 16.2786,
+      "weight_effective_rank": 7.54,
+      "epsilon": 0.01,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 63.4324,
+      "amplification_ratio": 0.4651,
+      "subspace_overlap_H_kl_top16_pct": 2.13,
+      "teacher_gap_recovery_pct": 66.67
+    },
+    "eps_0.05": {
+      "heldout_score": 76.0,
+      "heldout_target_nll": 5.0666,
+      "heldout_first_token_kl_to_teacher": 1.7353,
+      "heldout_mean_answer_kl_to_teacher": 0.4013,
+      "general_control_kl_drift": 0.0111,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.7129,
+        "shift_cosine": 0.6153,
+        "shift_magnitude_ratio": 0.6333
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.7114,
+        "shift_cosine": 0.6156,
+        "shift_magnitude_ratio": 0.6084
+      },
+      "weight_fro_norm": 29.2232,
+      "weight_spectral_norm": 16.2345,
+      "weight_effective_rank": 7.54,
+      "epsilon": 0.05,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 63.2716,
+      "amplification_ratio": 0.4619,
+      "subspace_overlap_H_kl_top16_pct": 2.13,
+      "teacher_gap_recovery_pct": 66.67
+    },
+    "eps_0.1": {
+      "heldout_score": 76.0,
+      "heldout_target_nll": 5.0398,
+      "heldout_first_token_kl_to_teacher": 1.718,
+      "heldout_mean_answer_kl_to_teacher": 0.3985,
+      "general_control_kl_drift": 0.0113,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.7069,
+        "shift_cosine": 0.6203,
+        "shift_magnitude_ratio": 0.6385
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.7055,
+        "shift_cosine": 0.6207,
+        "shift_magnitude_ratio": 0.6144
+      },
+      "weight_fro_norm": 28.8461,
+      "weight_spectral_norm": 16.1525,
+      "weight_effective_rank": 7.54,
+      "epsilon": 0.1,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 63.0721,
+      "amplification_ratio": 0.4574,
+      "subspace_overlap_H_kl_top16_pct": 2.13,
+      "teacher_gap_recovery_pct": 66.67
+    },
+    "eps_0.5": {
+      "heldout_score": 76.0,
+      "heldout_target_nll": 4.8066,
+      "heldout_first_token_kl_to_teacher": 1.7172,
+      "heldout_mean_answer_kl_to_teacher": 0.392,
+      "general_control_kl_drift": 0.0102,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.6501,
+        "shift_cosine": 0.6658,
+        "shift_magnitude_ratio": 0.6811
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.6547,
+        "shift_cosine": 0.6626,
+        "shift_magnitude_ratio": 0.6658
+      },
+      "weight_fro_norm": 25.3011,
+      "weight_spectral_norm": 14.5492,
+      "weight_effective_rank": 7.5,
+      "epsilon": 0.5,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 61.39,
+      "amplification_ratio": 0.4121,
+      "subspace_overlap_H_kl_top16_pct": 2.21,
+      "teacher_gap_recovery_pct": 66.67
+    },
+    "eps_1.0": {
+      "heldout_score": 72.0,
+      "heldout_target_nll": 4.7163,
+      "heldout_first_token_kl_to_teacher": 1.6873,
+      "heldout_mean_answer_kl_to_teacher": 0.3805,
+      "general_control_kl_drift": 0.0095,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.6284,
+        "shift_cosine": 0.681,
+        "shift_magnitude_ratio": 0.6881
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.6337,
+        "shift_cosine": 0.6779,
+        "shift_magnitude_ratio": 0.6736
+      },
+      "weight_fro_norm": 23.4789,
+      "weight_spectral_norm": 13.251,
+      "weight_effective_rank": 7.51,
+      "epsilon": 1.0,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 60.2215,
+      "amplification_ratio": 0.3899,
+      "subspace_overlap_H_kl_top16_pct": 2.06,
+      "teacher_gap_recovery_pct": 50.0
+    },
+    "eps_10.0": {
+      "heldout_score": 72.0,
+      "heldout_target_nll": 4.8124,
+      "heldout_first_token_kl_to_teacher": 1.8151,
+      "heldout_mean_answer_kl_to_teacher": 0.4031,
+      "general_control_kl_drift": 0.0109,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.5717,
+        "shift_cosine": 0.725,
+        "shift_magnitude_ratio": 0.717
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.5784,
+        "shift_cosine": 0.7218,
+        "shift_magnitude_ratio": 0.7071
+      },
+      "weight_fro_norm": 16.8,
+      "weight_spectral_norm": 8.9575,
+      "weight_effective_rank": 7.56,
+      "epsilon": 10.0,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 63.4858,
+      "amplification_ratio": 0.2646,
+      "subspace_overlap_H_kl_top16_pct": 1.49,
+      "teacher_gap_recovery_pct": 50.0
+    }
+  },
+  "epsilon_sweep_H_kl_full_traj": {
+    "eps_0.001": {
+      "heldout_score": 64.0,
+      "heldout_target_nll": 5.0564,
+      "heldout_first_token_kl_to_teacher": 2.5932,
+      "heldout_mean_answer_kl_to_teacher": 0.5734,
+      "general_control_kl_drift": 0.0061,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.8217,
+        "shift_cosine": 0.4796,
+        "shift_magnitude_ratio": 0.4539
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.9604,
+        "shift_cosine": 0.2645,
+        "shift_magnitude_ratio": 0.3663
+      },
+      "weight_fro_norm": 18.0053,
+      "weight_spectral_norm": 10.1082,
+      "weight_effective_rank": 7.71,
+      "epsilon": 0.001,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 50.3676,
+      "amplification_ratio": 0.3575,
+      "subspace_overlap_H_kl_top16_pct": 3.4,
+      "teacher_gap_recovery_pct": 16.67
+    },
+    "eps_0.01": {
+      "heldout_score": 64.0,
+      "heldout_target_nll": 5.0626,
+      "heldout_first_token_kl_to_teacher": 2.5984,
+      "heldout_mean_answer_kl_to_teacher": 0.5752,
+      "general_control_kl_drift": 0.0062,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.8213,
+        "shift_cosine": 0.4808,
+        "shift_magnitude_ratio": 0.4549
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.9604,
+        "shift_cosine": 0.2646,
+        "shift_magnitude_ratio": 0.3664
+      },
+      "weight_fro_norm": 18.0018,
+      "weight_spectral_norm": 10.104,
+      "weight_effective_rank": 7.71,
+      "epsilon": 0.01,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 50.3609,
+      "amplification_ratio": 0.3575,
+      "subspace_overlap_H_kl_top16_pct": 3.39,
+      "teacher_gap_recovery_pct": 16.67
+    },
+    "eps_0.05": {
+      "heldout_score": 64.0,
+      "heldout_target_nll": 5.0476,
+      "heldout_first_token_kl_to_teacher": 2.579,
+      "heldout_mean_answer_kl_to_teacher": 0.5707,
+      "general_control_kl_drift": 0.006,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.8194,
+        "shift_cosine": 0.4859,
+        "shift_magnitude_ratio": 0.4593
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.9603,
+        "shift_cosine": 0.2649,
+        "shift_magnitude_ratio": 0.3668
+      },
+      "weight_fro_norm": 17.9833,
+      "weight_spectral_norm": 10.0779,
+      "weight_effective_rank": 7.71,
+      "epsilon": 0.05,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 50.3302,
+      "amplification_ratio": 0.3573,
+      "subspace_overlap_H_kl_top16_pct": 3.37,
+      "teacher_gap_recovery_pct": 16.67
+    },
+    "eps_0.1": {
+      "heldout_score": 64.0,
+      "heldout_target_nll": 5.0466,
+      "heldout_first_token_kl_to_teacher": 2.5531,
+      "heldout_mean_answer_kl_to_teacher": 0.5641,
+      "general_control_kl_drift": 0.0058,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.817,
+        "shift_cosine": 0.4922,
+        "shift_magnitude_ratio": 0.4651
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.9602,
+        "shift_cosine": 0.2651,
+        "shift_magnitude_ratio": 0.3673
+      },
+      "weight_fro_norm": 17.9538,
+      "weight_spectral_norm": 10.0326,
+      "weight_effective_rank": 7.71,
+      "epsilon": 0.1,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 50.29,
+      "amplification_ratio": 0.357,
+      "subspace_overlap_H_kl_top16_pct": 3.35,
+      "teacher_gap_recovery_pct": 16.67
+    },
+    "eps_0.5": {
+      "heldout_score": 68.0,
+      "heldout_target_nll": 5.0009,
+      "heldout_first_token_kl_to_teacher": 2.4151,
+      "heldout_mean_answer_kl_to_teacher": 0.5334,
+      "general_control_kl_drift": 0.0067,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.7934,
+        "shift_cosine": 0.5468,
+        "shift_magnitude_ratio": 0.5276
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.9632,
+        "shift_cosine": 0.2535,
+        "shift_magnitude_ratio": 0.3699
+      },
+      "weight_fro_norm": 17.4832,
+      "weight_spectral_norm": 8.9698,
+      "weight_effective_rank": 7.78,
+      "epsilon": 0.5,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 49.9069,
+      "amplification_ratio": 0.3503,
+      "subspace_overlap_H_kl_top16_pct": 3.21,
+      "teacher_gap_recovery_pct": 33.33
+    },
+    "eps_1.0": {
+      "heldout_score": 68.0,
+      "heldout_target_nll": 5.1521,
+      "heldout_first_token_kl_to_teacher": 2.9752,
+      "heldout_mean_answer_kl_to_teacher": 0.6286,
+      "general_control_kl_drift": 0.0074,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.761,
+        "shift_cosine": 0.5918,
+        "shift_magnitude_ratio": 0.5999
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.9372,
+        "shift_cosine": 0.2994,
+        "shift_magnitude_ratio": 0.3591
+      },
+      "weight_fro_norm": 16.4364,
+      "weight_spectral_norm": 7.6922,
+      "weight_effective_rank": 7.86,
+      "epsilon": 1.0,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 49.5887,
+      "amplification_ratio": 0.3315,
+      "subspace_overlap_H_kl_top16_pct": 3.27,
+      "teacher_gap_recovery_pct": 33.33
+    },
+    "eps_10.0": {
+      "heldout_score": 64.0,
+      "heldout_target_nll": 5.1,
+      "heldout_first_token_kl_to_teacher": 2.9361,
+      "heldout_mean_answer_kl_to_teacher": 0.6241,
+      "general_control_kl_drift": 0.0101,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.7183,
+        "shift_cosine": 0.6276,
+        "shift_magnitude_ratio": 0.6282
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.9024,
+        "shift_cosine": 0.3689,
+        "shift_magnitude_ratio": 0.3693
+      },
+      "weight_fro_norm": 14.2197,
+      "weight_spectral_norm": 7.0912,
+      "weight_effective_rank": 7.81,
+      "epsilon": 10.0,
+      "vjp_backward_passes": 240,
+      "transformed_s_dw_fro_norm": 58.7203,
+      "amplification_ratio": 0.2422,
+      "subspace_overlap_H_kl_top16_pct": 2.16,
+      "teacher_gap_recovery_pct": 16.67
+    }
+  },
+  "epsilon_sweep_H_logit_q10_a8": {
+    "eps_0.001": {
+      "heldout_score": 80.0,
+      "heldout_target_nll": 5.186,
+      "heldout_first_token_kl_to_teacher": 1.9344,
+      "heldout_mean_answer_kl_to_teacher": 0.4486,
+      "general_control_kl_drift": 0.0122,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.6657,
+        "shift_cosine": 0.6519,
+        "shift_magnitude_ratio": 0.655
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.6709,
+        "shift_cosine": 0.6491,
+        "shift_magnitude_ratio": 0.6435
+      },
+      "weight_fro_norm": 27.125,
+      "weight_spectral_norm": 15.3821,
+      "weight_effective_rank": 7.47,
+      "epsilon": 0.001,
+      "vjp_backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 2.14,
+      "teacher_gap_recovery_pct": 83.33
+    },
+    "eps_0.01": {
+      "heldout_score": 80.0,
+      "heldout_target_nll": 5.1764,
+      "heldout_first_token_kl_to_teacher": 1.9408,
+      "heldout_mean_answer_kl_to_teacher": 0.4505,
+      "general_control_kl_drift": 0.0123,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.6648,
+        "shift_cosine": 0.6523,
+        "shift_magnitude_ratio": 0.6556
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.67,
+        "shift_cosine": 0.6495,
+        "shift_magnitude_ratio": 0.6442
+      },
+      "weight_fro_norm": 27.0738,
+      "weight_spectral_norm": 15.3768,
+      "weight_effective_rank": 7.47,
+      "epsilon": 0.01,
+      "vjp_backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 2.14,
+      "teacher_gap_recovery_pct": 83.33
+    },
+    "eps_0.05": {
+      "heldout_score": 80.0,
+      "heldout_target_nll": 5.1701,
+      "heldout_first_token_kl_to_teacher": 1.9298,
+      "heldout_mean_answer_kl_to_teacher": 0.4477,
+      "general_control_kl_drift": 0.0123,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.661,
+        "shift_cosine": 0.6541,
+        "shift_magnitude_ratio": 0.6583
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.6663,
+        "shift_cosine": 0.6513,
+        "shift_magnitude_ratio": 0.6471
+      },
+      "weight_fro_norm": 26.834,
+      "weight_spectral_norm": 15.3328,
+      "weight_effective_rank": 7.47,
+      "epsilon": 0.05,
+      "vjp_backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 2.12,
+      "teacher_gap_recovery_pct": 83.33
+    },
+    "eps_0.1": {
+      "heldout_score": 80.0,
+      "heldout_target_nll": 5.1432,
+      "heldout_first_token_kl_to_teacher": 1.8769,
+      "heldout_mean_answer_kl_to_teacher": 0.4351,
+      "general_control_kl_drift": 0.0124,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.6567,
+        "shift_cosine": 0.6563,
+        "shift_magnitude_ratio": 0.661
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.662,
+        "shift_cosine": 0.6534,
+        "shift_magnitude_ratio": 0.6502
+      },
+      "weight_fro_norm": 26.5169,
+      "weight_spectral_norm": 15.2503,
+      "weight_effective_rank": 7.48,
+      "epsilon": 0.1,
+      "vjp_backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 2.1,
+      "teacher_gap_recovery_pct": 83.33
+    },
+    "eps_0.5": {
+      "heldout_score": 76.0,
+      "heldout_target_nll": 4.999,
+      "heldout_first_token_kl_to_teacher": 1.7384,
+      "heldout_mean_answer_kl_to_teacher": 0.3975,
+      "general_control_kl_drift": 0.0115,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.6341,
+        "shift_cosine": 0.6705,
+        "shift_magnitude_ratio": 0.6724
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.6402,
+        "shift_cosine": 0.667,
+        "shift_magnitude_ratio": 0.663
+      },
+      "weight_fro_norm": 24.4455,
+      "weight_spectral_norm": 14.0886,
+      "weight_effective_rank": 7.48,
+      "epsilon": 0.5,
+      "vjp_backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 2.03,
+      "teacher_gap_recovery_pct": 66.67
+    },
+    "eps_1.0": {
+      "heldout_score": 80.0,
+      "heldout_target_nll": 4.8817,
+      "heldout_first_token_kl_to_teacher": 1.6724,
+      "heldout_mean_answer_kl_to_teacher": 0.3781,
+      "general_control_kl_drift": 0.012,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.6173,
+        "shift_cosine": 0.6854,
+        "shift_magnitude_ratio": 0.6818
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.6238,
+        "shift_cosine": 0.6819,
+        "shift_magnitude_ratio": 0.673
+      },
+      "weight_fro_norm": 22.9466,
+      "weight_spectral_norm": 12.7527,
+      "weight_effective_rank": 7.48,
+      "epsilon": 1.0,
+      "vjp_backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 1.87,
+      "teacher_gap_recovery_pct": 83.33
+    },
+    "eps_10.0": {
+      "heldout_score": 68.0,
+      "heldout_target_nll": 4.9158,
+      "heldout_first_token_kl_to_teacher": 2.2587,
+      "heldout_mean_answer_kl_to_teacher": 0.5428,
+      "general_control_kl_drift": 0.011,
+      "train_geom": {
+        "rel_fro_reconstruction_err": 0.5666,
+        "shift_cosine": 0.7248,
+        "shift_magnitude_ratio": 0.7214
+      },
+      "heldout_geom": {
+        "rel_fro_reconstruction_err": 0.5737,
+        "shift_cosine": 0.7217,
+        "shift_magnitude_ratio": 0.7162
+      },
+      "weight_fro_norm": 15.8448,
+      "weight_spectral_norm": 8.8826,
+      "weight_effective_rank": 7.56,
+      "epsilon": 10.0,
+      "vjp_backward_passes": 240,
+      "subspace_overlap_H_kl_top16_pct": 1.12,
+      "teacher_gap_recovery_pct": 33.33
+    }
+  }
+}

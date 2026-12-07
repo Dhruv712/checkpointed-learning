@@ -1,0 +1,219 @@
+{
+  "task": "database_exploration",
+  "method": "online_rep_align_neurogenesis",
+  "model": "Qwen/Qwen3-4B",
+  "r_max": 1.0,
+  "num_instances": 40,
+  "mean_reward": 0.0683,
+  "stage_rewards": {
+    "Stage 1: Pre-Migration (Q1-20)": 0.0433,
+    "Stage 2: Post-Migration Drift (Q21-40)": 0.0933
+  },
+  "per_instance_rewards": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.8667,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9333,
+    0.0,
+    0.0,
+    0.9333,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "general_control_kl_div": 0.0766,
+  "neuro_branches_spawned": 4,
+  "neuro_switch_log": [
+    {
+      "instance_index": 0,
+      "active_branch": "branch_1"
+    },
+    {
+      "instance_index": 1,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 2,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 3,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 4,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 5,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 6,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 7,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 8,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 9,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 10,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 11,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 12,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 13,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 14,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 15,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 16,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 17,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 18,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 19,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 20,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 21,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 22,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 23,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 24,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 25,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 26,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 27,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 28,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 29,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 30,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 31,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 32,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 33,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 34,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 35,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 36,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 37,
+      "active_branch": "branch_4"
+    },
+    {
+      "instance_index": 38,
+      "active_branch": "branch_3"
+    },
+    {
+      "instance_index": 39,
+      "active_branch": "branch_3"
+    }
+  ],
+  "task_summary": "Schedule: default\nVariant: schema_drift (Schema Drift (Migration))\nQuestions: 40  Correct: 3  Accuracy: 7.5%\nTotal exploratory queries: 52  Avg per question: 1.3\n\nREGRET METRICS (Continual Learning):\n  Cumulative regret: 559 (exploratory QUERY steps only; ANSWER not counted)\n  Score: 0.068 (1 is perfect; 0 is worst-case regret)\n  Normalized regret (diagnostic): 0.932\n\nLEARNING CURVE:\n  First half avg queries: 1.4\n  Second half avg queries: 1.2\n  Query reduction: +0.1\n  First half accuracy: 5.0%\n  Second half accuracy: 10.0%"
+}

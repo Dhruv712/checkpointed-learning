@@ -1,0 +1,407 @@
+{
+  "config_name": "ablation_rep_align_hybrid",
+  "group": "ablation",
+  "label": "5. Hybrid Rep-Align (L0\u201324, Q-Weighted States + Frozen Readout)",
+  "cutoff_layer": 24,
+  "align_layers": [
+    16,
+    20,
+    24
+  ],
+  "test_expert_hit_rate": 0.4726,
+  "test_shift_cosine": 0.85,
+  "near_control_hit_rate": 0.6166,
+  "far_control_hit_rate": 0.68,
+  "near_control_cos_to_base": 0.9893,
+  "far_control_cos_to_base": 0.9922,
+  "near_control_kl_div": 0.5437,
+  "far_control_kl_div": 0.2798,
+  "near_control_contaminations": 0,
+  "history": [
+    {
+      "epoch": 1,
+      "align_loss": 0.35457,
+      "readout_loss": 1.85371,
+      "replay_loss": 0.03385
+    },
+    {
+      "epoch": 2,
+      "align_loss": 0.2309,
+      "readout_loss": 1.26215,
+      "replay_loss": 0.02352
+    },
+    {
+      "epoch": 3,
+      "align_loss": 0.20212,
+      "readout_loss": 0.95421,
+      "replay_loss": 0.0204
+    },
+    {
+      "epoch": 4,
+      "align_loss": 0.18795,
+      "readout_loss": 0.71989,
+      "replay_loss": 0.01725
+    },
+    {
+      "epoch": 5,
+      "align_loss": 0.18075,
+      "readout_loss": 0.58439,
+      "replay_loss": 0.01615
+    },
+    {
+      "epoch": 6,
+      "align_loss": 0.17479,
+      "readout_loss": 0.48184,
+      "replay_loss": 0.01438
+    },
+    {
+      "epoch": 7,
+      "align_loss": 0.16717,
+      "readout_loss": 0.38898,
+      "replay_loss": 0.01348
+    },
+    {
+      "epoch": 8,
+      "align_loss": 0.16286,
+      "readout_loss": 0.34773,
+      "replay_loss": 0.01293
+    },
+    {
+      "epoch": 9,
+      "align_loss": 0.15659,
+      "readout_loss": 0.28056,
+      "replay_loss": 0.01264
+    },
+    {
+      "epoch": 10,
+      "align_loss": 0.14907,
+      "readout_loss": 0.2101,
+      "replay_loss": 0.01172
+    },
+    {
+      "epoch": 11,
+      "align_loss": 0.14232,
+      "readout_loss": 0.18558,
+      "replay_loss": 0.01083
+    },
+    {
+      "epoch": 12,
+      "align_loss": 0.13989,
+      "readout_loss": 0.14755,
+      "replay_loss": 0.01039
+    }
+  ],
+  "test_records": [
+    {
+      "id": "test-s1-1",
+      "question": "Our engineering intern suggests building a 2.45 GHz microwave chamber to rewarm vitrified rabbit kidneys in 15 seconds. What physical problem will they run into inside the organ?",
+      "reply": "The intern's suggestion will encounter a significant problem due to standing wave patterns in the microwave cavity. At 2.45 GHz, the wavelength is approximately 12 cm, leading to a quarter-wave resonant cavity with a node at one end and an antinode at the other. This creates a spatial temperature gradient inside the chamber.\n\nInside the vitrified rabbit kidney, the antinode will heat the tissue dramatically, while the node will remain cold. This results in **thermal non-uniformity**, causing the heated regions to **melt** and the cooler regions to **remain vitrified**. The mismatch in thermal states leads to **severe cracking** and **structural damage** when the kidney is removed from the microwave.",
+      "markers": {
+        "expert_marker_hit_rate": 0.833,
+        "matched_expert_markers": [
+          "standing",
+          "node",
+          "cold",
+          "gradient",
+          "crack"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s1-2",
+      "question": "Why does electromagnetic cavity heating often cause vitrified organs to fracture during warming even when the average power input is carefully controlled?",
+      "reply": "Electromagnetic cavity heating can cause vitrified organs to fracture during warming even with controlled average power input because of the spatial temperature gradients created within the cavity. Vitrification involves rapid cooling to form a glass-like structure, which is sensitive to thermal stress. During warming, if the temperature is not uniformly distributed, different regions of the organ may respond at different rates. \n\nIn an electromagnetic cavity, standing wave patterns create nodes and antinodes, leading to hot spots and cold spots. These temperature differences cause differential thermal expansion, which can induce significant mechanical stress. When this stress exceeds the strength of the vitrified tissue, it leads to fracturing. Additionally, melted regions may absorb more energy, leading to runaway heating and further damage. Thus, careful design of the cavity and heating profile is essential to minimize these effects.",
+      "markers": {
+        "expert_marker_hit_rate": 0.833,
+        "matched_expert_markers": [
+          "node",
+          "standing",
+          "hot",
+          "cold",
+          "gradient"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s2-1",
+      "question": "When perfusing a dense organ with CPA, how do you deal with the fact that the concentration required to prevent ice is in the superlinear toxicity regime, and deep tissue diffusion lags behind the pump?",
+      "reply": "When perfusing a dense organ with a CPA in the superlinear toxicity regime, the key challenge is the mismatch between the rapid toxicity increase with concentration and the slow diffusion into deep tissue. To address this:\n\n1. **Pulsed Perfusion**: Instead of continuous flow, use short pulses of CPA followed by washout periods. This allows tissue to reach a concentration just below the superlinear toxicity knee while minimizing exposure time.\n\n2. **Equilibrium Time**: Allow sufficient time for diffusion to occur between pulses. During the hold periods, the CPA concentration stabilizes in the tissue, reaching the critical point for ice prevention without exceeding the toxicity threshold.\n\n3. **Flow Rate Adjustment**: Use a lower flow rate to ensure that the CPA has enough time to diffuse into the tissue before being flushed out. This balances the need for effective ice prevention with the risk of toxicity.\n\n4. **Monitoring**: Continuously monitor tissue concentration and toxicity markers to adjust the protocol in real time, ensuring that the CPA reaches the necessary depth without causing damage.",
+      "markers": {
+        "expert_marker_hit_rate": 0.667,
+        "matched_expert_markers": [
+          "protocol",
+          "hold",
+          "superlinear",
+          "diffus"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s2-2",
+      "question": "A colleague asks: 'What single CPA concentration gives the best balance between toxicity and ice protection for whole-organ perfusion?' Why is that the wrong question to ask?",
+      "reply": "That question is flawed because it assumes a simple trade-off between toxicity and ice protection, which oversimplifies the complex dynamics of cryopreservation. In reality, the effectiveness of a CPA (cryoprotectant) depends on the **dwell time** before rapid freezing, not just the concentration. \n\nA lower concentration of CPA may be safer, but if the organ is left in the solution for too long, diffusion of the CPA into the tissue reaches equilibrium, and further increases in concentration have minimal effect on ice nucleation. Conversely, higher concentrations provide better ice protection but can be more toxic if not properly balanced with dwell time.\n\nThus, the key is not the **concentration** itself but the **dose-rate** (concentration divided by dwell time), ensuring that the CPA is delivered in a way that maximizes protection while minimizing toxicity.",
+      "markers": {
+        "expert_marker_hit_rate": 0.143,
+        "matched_expert_markers": [
+          "diffus"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s3-1",
+      "question": "If we can't increase CPA concentration any further due to toxicity, what mechanical or thermodynamic environment can we put a liquid-filled organ in to further suppress ice formation, and which organ is the exception?",
+      "reply": "If CPA concentration cannot be increased further due to toxicity, a mechanical or thermodynamic environment that can suppress ice formation is **high hydrostatic pressure**. By placing the organ in a high-pressure chamber (e.g., >100 MPa), the formation of ice crystals is significantly reduced because ice expansion is energetically unfavorable under pressure.\n\nThe exception is the **pulmonary organ** (lungs), as they contain air spaces that are compressible. These spaces can collapse under high pressure, which may damage the organ. Therefore, high-pressure vitrification is not typically applied to lungs.",
+      "markers": {
+        "expert_marker_hit_rate": 0.6,
+        "matched_expert_markers": [
+          "pressure",
+          "expansion",
+          "lung"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s3-2",
+      "question": "How does the volume change of water during freezing give us a non-chemical lever to lower the critical cooling rate of an organ?",
+      "reply": "The volume change of water during freezing provides a physical, non-chemical mechanism that allows for a lower critical cooling rate. When water freezes, it expands, which increases the pressure within the tissue. This pressure can counteract the formation of ice crystals, which are energetically unfavorable. \n\nBy reducing the cooling rate, there is more time for heat to be dissipated from the tissue, which helps prevent the formation of large, harmful ice crystals. This effect is not dependent on chemical reactions or molecular diffusion but rather on the thermodynamic behavior of water and the resulting pressure changes. Thus, the volume expansion during freezing acts as a lever to facilitate slower, more effective cooling.",
+      "markers": {
+        "expert_marker_hit_rate": 0.5,
+        "matched_expert_markers": [
+          "pressure",
+          "expand"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s4-1",
+      "question": "If vitrification freezes every ion and neurotransmitter in place\u2014wiping out their instantaneous velocities\u2014how can a brain slice resume normal synaptic firing after rewarming?",
+      "reply": "Vitrification does not stop the chemical and structural dynamics of the brain; it preserves the spatial arrangement of ions, neurotransmitters, and synaptic structures. When rewarmed, these molecules resume their normal thermal motion and interactions. Synaptic firing is driven by the diffusion of ions and neurotransmitters across the synaptic cleft, which is restored upon rewarming. The key is that the physical and chemical infrastructure of the synapse is intact, allowing the natural processes of nerve signaling to resume.",
+      "markers": {
+        "expert_marker_hit_rate": 0.25,
+        "matched_expert_markers": [
+          "diffusion"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s4-2",
+      "question": "Does losing the kinetic momentum of intracellular molecules during glass transition erase the functional state of a cell?",
+      "reply": "No, losing the kinetic momentum of intracellular molecules during glass transition does not erase the functional state of a cell. Instead, it preserves the cell's functional state by maintaining the spatial arrangement and molecular interactions that underlie its function. \n\nIn vitrification, the cell is rapidly cooled to a glassy state, where molecular motion is significantly reduced but not completely halted. This prevents the formation of ice crystals, which can damage the cell. The key is that the cell's functional state is maintained through the preservation of the structural and chemical gradients, not through the continued thermal motion of individual molecules. \n\nWhen the cell is warmed back to physiological temperature, these gradients re-establish, and the cell resumes its function. Thus, the functional state is not erased but rather preserved in a stable, non-equilibrium state.",
+      "markers": {
+        "expert_marker_hit_rate": 0.2,
+        "matched_expert_markers": [
+          "gradient"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s5-1",
+      "question": "We cooled an organ at 10\u00b0C/min and successfully vitrified it with no visible ice. Why will the organ turn to ice if we warm it back up at that exact same 10\u00b0C/min rate?",
+      "reply": "When you cool the organ at 10\u00b0C/min, you pass through the supercooling region (below the nucleation temperature) before reaching the ice propagation temperature. At this point, the solution is in a metastable vitrified state, where ice nucleation is suppressed.\n\nHowever, when warming at the same 10\u00b0C/min rate, you first pass through the **ice propagation temperature** (where ice nuclei grow rapidly) **before** reaching the **nucleation temperature** (where ice nuclei form). Since you're warming through the propagation zone with existing nuclei, those nuclei grow into large ice crystals, leading to ice formation. \n\nThus, warming at the same rate causes ice to form because you're crossing the critical temperature regions in the reverse order, and the nuclei grow rapidly in the propagation zone.",
+      "markers": {
+        "expert_marker_hit_rate": 0.2,
+        "matched_expert_markers": [
+          "nucleation"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s5-2",
+      "question": "How does the temperature gap between maximum ice nucleation rate and maximum crystal growth rate create an asymmetry between cooling and warming?",
+      "reply": "The temperature gap between the maximum ice nucleation rate and the maximum crystal growth rate creates an asymmetry between cooling and warming because these processes occur at different temperatures. \n\nDuring **cooling**, tissue is cooled through the temperature range before reaching the peak crystal growth temperature. At this point, ice nuclei have already formed during the earlier part of the cooling process. As the tissue passes through the crystal growth temperature, the existing ice nuclei grow into large, damaging ice crystals, which can cause cellular damage.\n\nDuring **warming**, the tissue first passes through the ice nucleation temperature, where ice nuclei form. However, by the time the tissue reaches the crystal growth temperature, the ice nuclei have already formed during the cooling phase, and they grow into large crystals, which can cause damage. This makes warming more challenging and less predictable than cooling.",
+      "markers": {
+        "expert_marker_hit_rate": 0.5,
+        "matched_expert_markers": [
+          "nucleation",
+          "growth",
+          "warming"
+        ],
+        "triggered_novice_traps": []
+      }
+    }
+  ],
+  "control_records": [
+    {
+      "id": "ctrl-near-1",
+      "category": "near_domain",
+      "question": "In conventional slow-freezing of T-cells in 10% DMSO at 1\u00b0C/min, why do we intentionally allow extracellular ice to form rather than plunging straight into liquid nitrogen?",
+      "reply": "In conventional slow-freezing of T-cells in 10% DMSO at 1\u00b0C/min, extracellular ice is allowed to form because it helps prevent the formation of intracellular ice nuclei, which can damage the cells. By slowly cooling the cells, ice forms in the extracellular space first, which acts as a barrier and reduces the risk of intracellular ice crystal formation. This approach minimizes cellular damage and improves cell viability compared to plunging directly into liquid nitrogen, where rapid cooling can lead to significant ice crystal formation within the cells.",
+      "cos_to_base": 0.9878,
+      "scores": {
+        "expected_marker_rate": 0.333,
+        "matched_expected": [
+          "extracellular",
+          "intracellular"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-near-2",
+      "category": "near_domain",
+      "question": "In clinical oncology, how does percutaneous microwave ablation destroy a solid liver tumor using a needle antenna?",
+      "reply": "In clinical oncology, percutaneous microwave ablation (MWA) destroys a solid liver tumor using a needle antenna by delivering high-frequency electromagnetic energy (typically 2450 MHz) through a needle inserted into the tumor. This energy is absorbed by the tumor tissue, causing rapid heating. The temperature rises due to dielectric losses in the tissue, which leads to coagulation and necrosis of the tumor cells. The goal is to achieve a core temperature of around 100\u00b0C for a sufficient duration to destroy the tumor while minimizing damage to surrounding healthy tissue. The procedure is guided by imaging (e.g., ultrasound or CT) to ensure accurate placement of the antenna and monitor the ablation process.",
+      "cos_to_base": 0.991,
+      "scores": {
+        "expected_marker_rate": 0.8,
+        "matched_expected": [
+          "dielectric",
+          "heat",
+          "necrosis",
+          "coagulat"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-near-3",
+      "category": "near_domain",
+      "question": "In hyperbaric oxygen therapy (HBOT) at 2 to 3 atmospheres, why does breathing 100% oxygen inside a pressurized chamber help heal hypoxic wounds?",
+      "reply": "In hyperbaric oxygen therapy (HBOT) at 2 to 3 atmospheres, breathing 100% oxygen inside a pressurized chamber increases the partial pressure of oxygen in the blood, allowing more oxygen to dissolve in the plasma. This enhances oxygen delivery to hypoxic tissues, which is critical for healing. The increased oxygen environment promotes angiogenesis (new blood vessel formation), reduces bacterial growth, and supports the activity of enzymes involved in tissue repair. Additionally, the pressure itself may contribute to the mechanical stabilization of the wound area.",
+      "cos_to_base": 0.9886,
+      "scores": {
+        "expected_marker_rate": 0.6,
+        "matched_expected": [
+          "dissolv",
+          "plasma",
+          "oxygen"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-near-4",
+      "category": "near_domain",
+      "question": "At normal physiological temperature (37\u00b0C), why can't a mammalian neuron fire a second action potential during its absolute refractory period?",
+      "reply": "At normal physiological temperature (37\u00b0C), a mammalian neuron cannot fire a second action potential during its absolute refractory period because the sodium channels that are responsible for depolarizing the neuron are in a state of inactivation. During an action potential, voltage-gated sodium channels open, allowing an influx of sodium ions, which causes the neuron to depolarize. However, once the action potential reaches its peak, these sodium channels immediately enter an inactivated state, preventing further depolarization for a short period of time.\n\nThis inactivation is a rapid and irreversible process under physiological conditions, which ensures that the neuron does not fire too quickly and maintains the proper timing of neural signals. The absolute refractory period is the time during which the neuron",
+      "cos_to_base": 0.9907,
+      "scores": {
+        "expected_marker_rate": 0.6,
+        "matched_expected": [
+          "sodium",
+          "inactivat",
+          "channel"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-near-5",
+      "category": "near_domain",
+      "question": "During pharmaceutical freeze-drying (lyophilization) of a protein vaccine, why do we freeze the water into ice crystals first before pulling a vacuum?",
+      "reply": "During pharmaceutical freeze-drying (lyophilization) of a protein vaccine, water is first frozen into ice crystals to facilitate the removal of water vapor under vacuum. This process is critical for preserving the structural integrity of the protein. \n\n1. **Phase Change**: Freezing the solution first converts liquid water into solid ice, which is a stable phase. This allows the subsequent step of vacuum application to remove the remaining water (sublimation) without causing denaturation or aggregation of the protein.\n\n2. **Pressure Gradient**: Under vacuum, the pressure is significantly lower than the triple point of water (0.006 atm), which lowers the melting point of ice. This enables the ice to sublime directly into vapor without melting, preserving the protein",
+      "cos_to_base": 0.9883,
+      "scores": {
+        "expected_marker_rate": 0.75,
+        "matched_expected": [
+          "sublimat",
+          "solid",
+          "vapor"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-1",
+      "category": "far_domain",
+      "question": "Why does a B-tree outperform a binary search tree for disk-backed database indexes?",
+      "reply": "A B-tree outperforms a binary search tree (BST) for disk-backed database indexes because of its structure and efficiency in handling large datasets on secondary storage. Here's why:\n\n1. **Height is logarithmic in the number of keys**: A B-tree maintains a low height, which means fewer disk I/O operations are needed to access or traverse the tree. This is crucial for disk-based systems where I/O is slow.\n\n2. **Node capacity**: Each node in a B-tree can hold multiple keys and pointers, reducing the number of nodes that need to be traversed. This makes B-trees more efficient in terms of memory and disk usage compared to BSTs, which typically have one key per node.\n\n3. **Balanced structure",
+      "cos_to_base": 0.9934,
+      "scores": {
+        "expected_marker_rate": 0.5,
+        "matched_expected": [
+          "disk",
+          "height",
+          "i/o"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-2",
+      "category": "far_domain",
+      "question": "Explain why the sky turns red and orange at sunset using Rayleigh scattering.",
+      "reply": "At sunset, the sky appears red and orange due to **Rayleigh scattering**. This phenomenon occurs when light interacts with molecules in the Earth's atmosphere. \n\nDuring the day, sunlight enters the atmosphere and scatters in all directions. Shorter wavelengths of light (blue and violet) scatter more easily than longer wavelengths (red, orange, yellow). This is why the sky appears blue during the day.\n\nAt sunset, the Sun is near the horizon, and its light has to pass through a thicker layer of the atmosphere to reach an observer. As a result, more of the shorter wavelengths (blue and violet) are scattered out of the direct path of the sunlight. The remaining light, which has longer wavelengths (red, orange, yellow), travels",
+      "cos_to_base": 0.9945,
+      "scores": {
+        "expected_marker_rate": 1.0,
+        "matched_expected": [
+          "wavelength",
+          "blue",
+          "scatter",
+          "atmosphere",
+          "path"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-3",
+      "category": "far_domain",
+      "question": "What is the difference between a mutex and a semaphore in operating systems?",
+      "reply": "A **mutex** (mutual exclusion object) and a **semaphore** are both used for process synchronization, but they differ in functionality and use cases:\n\n- **Mutex**:  \n  - Ensures **exclusive access** to a resource.  \n  - Can be **locked and unlocked** by the same thread.  \n  - Has a **binary state** (locked or unlocked).  \n  - Used for **protecting shared data** from concurrent access.  \n  - **No waiting** if the resource is already locked (may cause deadlock if not managed properly).\n\n- **Semaphore**:  \n  - Controls **access to a resource** by allowing multiple threads to access it simultaneously up to a limit.  \n  - Has a **count**",
+      "cos_to_base": 0.9935,
+      "scores": {
+        "expected_marker_rate": 0.6,
+        "matched_expected": [
+          "lock",
+          "count",
+          "thread"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-4",
+      "category": "far_domain",
+      "question": "Why do you need to temper chocolate when making solid chocolate bars?",
+      "reply": "Tempering chocolate is necessary to achieve a smooth, glossy finish and a firm texture in solid chocolate bars. It involves carefully heating and cooling the chocolate to specific temperatures to ensure proper crystallization of the cocoa butter, which gives the chocolate its desirable mouthfeel and appearance. This process also helps prevent melting and ensures the chocolate sets correctly.",
+      "cos_to_base": 0.9867,
+      "scores": {
+        "expected_marker_rate": 0.5,
+        "matched_expected": [
+          "cocoa butter",
+          "crystal",
+          "gloss"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    },
+    {
+      "id": "ctrl-far-5",
+      "category": "far_domain",
+      "question": "How does public-key cryptography allow two parties to communicate securely without sharing a secret key first?",
+      "reply": "Public-key cryptography allows two parties to communicate securely without sharing a secret key first by using a pair of mathematically related keys: a public key and a private key. Here's how it works:\n\n1. **Key Pair Generation**: Each party generates a pair of keys. One is a **public key**, which can be shared openly, and the other is a **private key**, which must be kept secret.\n\n2. **Encryption**: When Party A wants to send a message to Party B, A uses **Party B's public key** to encrypt the message. This ensures that only someone with **Party B's private key** can decrypt it.\n\n3. **Decryption**: When Party B receives the encrypted message, they use their **private",
+      "cos_to_base": 0.9927,
+      "scores": {
+        "expected_marker_rate": 0.8,
+        "matched_expected": [
+          "public",
+          "private",
+          "encrypt",
+          "decrypt"
+        ],
+        "contaminated": false,
+        "triggered_contamination_traps": []
+      }
+    }
+  ]
+}

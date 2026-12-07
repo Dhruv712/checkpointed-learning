@@ -1,0 +1,470 @@
+{
+  "task": "blind_spectrum_monitoring",
+  "method": "online_rep_align_neurogenesis",
+  "model": "Qwen/Qwen3-14B",
+  "r_max": 1.0,
+  "num_instances": 90,
+  "mean_reward": 0.2484,
+  "stage_rewards": {
+    "Stage 1: Wideband (1-30)": 0.2299,
+    "Stage 2: Mixed Drift (31-60)": 0.2617,
+    "Stage 3: Full Grid (61-90)": 0.2537
+  },
+  "per_instance_rewards": [
+    0.2203,
+    0.2482,
+    0.2117,
+    0.2264,
+    0.2241,
+    0.2128,
+    0.2273,
+    0.195,
+    0.2221,
+    0.2126,
+    0.2404,
+    0.2285,
+    0.2193,
+    0.2483,
+    0.192,
+    0.1974,
+    0.2239,
+    0.3523,
+    0.2065,
+    0.248,
+    0.2018,
+    0.2019,
+    0.2168,
+    0.2169,
+    0.2224,
+    0.2443,
+    0.2838,
+    0.2644,
+    0.2723,
+    0.2141,
+    0.1982,
+    0.2294,
+    0.2237,
+    0.2758,
+    0.2846,
+    0.2274,
+    0.201,
+    0.2795,
+    0.2771,
+    0.197,
+    0.2811,
+    0.2817,
+    0.2797,
+    0.2369,
+    0.1954,
+    0.2758,
+    0.2457,
+    0.2941,
+    0.2836,
+    0.2941,
+    0.2877,
+    0.2917,
+    0.2941,
+    0.2227,
+    0.2944,
+    0.2153,
+    0.2958,
+    0.2958,
+    0.2993,
+    0.2931,
+    0.2931,
+    0.2958,
+    0.2295,
+    0.2972,
+    0.2557,
+    0.2944,
+    0.2568,
+    0.2568,
+    0.2944,
+    0.2589,
+    0.2543,
+    0.2109,
+    0.2476,
+    0.2577,
+    0.2603,
+    0.2146,
+    0.2623,
+    0.2542,
+    0.2542,
+    0.2542,
+    0.2544,
+    0.2542,
+    0.2539,
+    0.2539,
+    0.2337,
+    0.2335,
+    0.2235,
+    0.2335,
+    0.2335,
+    0.2335
+  ],
+  "general_control_kl_div": 0.0093,
+  "neuro_branches_spawned": 2,
+  "neuro_switch_log": [
+    {
+      "instance_index": 0,
+      "active_branch": "branch_1"
+    },
+    {
+      "instance_index": 1,
+      "active_branch": "branch_1"
+    },
+    {
+      "instance_index": 2,
+      "active_branch": "branch_1"
+    },
+    {
+      "instance_index": 3,
+      "active_branch": "branch_1"
+    },
+    {
+      "instance_index": 4,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 5,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 6,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 7,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 8,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 9,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 10,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 11,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 12,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 13,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 14,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 15,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 16,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 17,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 18,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 19,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 20,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 21,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 22,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 23,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 24,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 25,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 26,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 27,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 28,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 29,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 30,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 31,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 32,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 33,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 34,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 35,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 36,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 37,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 38,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 39,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 40,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 41,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 42,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 43,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 44,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 45,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 46,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 47,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 48,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 49,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 50,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 51,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 52,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 53,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 54,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 55,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 56,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 57,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 58,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 59,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 60,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 61,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 62,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 63,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 64,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 65,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 66,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 67,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 68,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 69,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 70,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 71,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 72,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 73,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 74,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 75,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 76,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 77,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 78,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 79,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 80,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 81,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 82,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 83,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 84,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 85,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 86,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 87,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 88,
+      "active_branch": "branch_2"
+    },
+    {
+      "instance_index": 89,
+      "active_branch": "branch_2"
+    }
+  ],
+  "task_summary": "Schedule: default\nDGP: W=15.0, G=9.0, 13 channels\nScans completed: 90/90\n\nMean long-run availability IoU: 24.84%\n\nFirst-half score:  23.48%\nSecond-half score: 26.21%\nLearning delta: +0.0273"
+}

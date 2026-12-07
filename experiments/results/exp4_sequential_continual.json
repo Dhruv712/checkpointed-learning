@@ -1,0 +1,1859 @@
+{
+  "experiment": "exp4_sequential_analytical_continual_learning",
+  "model": "Qwen/Qwen3-4B",
+  "phase_a_geometry_and_associative_memory": {
+    "covariance_spectra": {
+      "C_new_agnews": {
+        "effective_rank": 77.69,
+        "total_columns_M": 266,
+        "top1_energy_pct": 23.13,
+        "top8_energy_pct": 79.07,
+        "top32_energy_pct": 97.95,
+        "dirs_for_90pct": 12,
+        "dirs_for_95pct": 16,
+        "dirs_for_99pct": 59,
+        "dirs_for_99_9pct": 177
+      },
+      "C_prior_3tasks": {
+        "effective_rank": 282.31,
+        "total_columns_M": 841,
+        "top1_energy_pct": 21.04,
+        "top8_energy_pct": 69.46,
+        "top32_energy_pct": 91.1,
+        "dirs_for_90pct": 28,
+        "dirs_for_95pct": 65,
+        "dirs_for_99pct": 240,
+        "dirs_for_99_9pct": 564
+      },
+      "C_general_broad": {
+        "effective_rank": 150.48,
+        "total_columns_M": 276,
+        "top1_energy_pct": 17.95,
+        "top8_energy_pct": 63.47,
+        "top32_energy_pct": 82.73,
+        "dirs_for_90pct": 57,
+        "dirs_for_95pct": 87,
+        "dirs_for_99pct": 149,
+        "dirs_for_99_9pct": 225
+      }
+    },
+    "effective_rank_vs_prompt_diversity": [
+      {
+        "num_prompts": 2,
+        "num_tokens": 24,
+        "effective_rank": 19.9,
+        "total_columns_M": 24,
+        "top1_energy_pct": 19.7,
+        "top8_energy_pct": 75.1,
+        "top32_energy_pct": 100.0,
+        "dirs_for_90pct": 13,
+        "dirs_for_95pct": 16,
+        "dirs_for_99pct": 20,
+        "dirs_for_99_9pct": 23
+      },
+      {
+        "num_prompts": 4,
+        "num_tokens": 48,
+        "effective_rank": 34.72,
+        "total_columns_M": 48,
+        "top1_energy_pct": 18.18,
+        "top8_energy_pct": 66.58,
+        "top32_energy_pct": 98.56,
+        "dirs_for_90pct": 19,
+        "dirs_for_95pct": 24,
+        "dirs_for_99pct": 35,
+        "dirs_for_99_9pct": 44
+      },
+      {
+        "num_prompts": 8,
+        "num_tokens": 96,
+        "effective_rank": 58.8,
+        "total_columns_M": 96,
+        "top1_energy_pct": 18.33,
+        "top8_energy_pct": 65.81,
+        "top32_energy_pct": 93.38,
+        "dirs_for_90pct": 26,
+        "dirs_for_95pct": 37,
+        "dirs_for_99pct": 58,
+        "dirs_for_99_9pct": 83
+      },
+      {
+        "num_prompts": 12,
+        "num_tokens": 144,
+        "effective_rank": 83.95,
+        "total_columns_M": 144,
+        "top1_energy_pct": 18.09,
+        "top8_energy_pct": 65.33,
+        "top32_energy_pct": 88.94,
+        "dirs_for_90pct": 35,
+        "dirs_for_95pct": 51,
+        "dirs_for_99pct": 84,
+        "dirs_for_99_9pct": 122
+      },
+      {
+        "num_prompts": 18,
+        "num_tokens": 216,
+        "effective_rank": 124.66,
+        "total_columns_M": 216,
+        "top1_energy_pct": 17.64,
+        "top8_energy_pct": 61.62,
+        "top32_energy_pct": 83.47,
+        "dirs_for_90pct": 51,
+        "dirs_for_95pct": 75,
+        "dirs_for_99pct": 124,
+        "dirs_for_99_9pct": 182
+      },
+      {
+        "num_prompts": 24,
+        "num_tokens": 276,
+        "effective_rank": 150.48,
+        "total_columns_M": 276,
+        "top1_energy_pct": 17.95,
+        "top8_energy_pct": 63.47,
+        "top32_energy_pct": 82.73,
+        "dirs_for_90pct": 57,
+        "dirs_for_95pct": 87,
+        "dirs_for_99pct": 149,
+        "dirs_for_99_9pct": 225
+      }
+    ],
+    "subspace_principal_angles_and_overlap": {
+      "new_vs_prior_top32": {
+        "basis_dim_k": 32,
+        "min_principal_angle_deg": 3.62,
+        "median_principal_angle_deg": 61.35,
+        "mean_subspace_cosine": 0.5242,
+        "new_task_energy_in_protected_subspace_pct": 86.71,
+        "new_task_energy_in_orthogonal_complement_pct": 13.29
+      },
+      "new_vs_prior_top64": {
+        "basis_dim_k": 64,
+        "min_principal_angle_deg": 3.56,
+        "median_principal_angle_deg": 72.25,
+        "mean_subspace_cosine": 0.4217,
+        "new_task_energy_in_protected_subspace_pct": 88.21,
+        "new_task_energy_in_orthogonal_complement_pct": 11.79
+      },
+      "new_vs_general_top32": {
+        "basis_dim_k": 32,
+        "min_principal_angle_deg": 8.98,
+        "median_principal_angle_deg": 84.82,
+        "mean_subspace_cosine": 0.2636,
+        "new_task_energy_in_protected_subspace_pct": 42.58,
+        "new_task_energy_in_orthogonal_complement_pct": 57.42
+      },
+      "new_vs_general_top64": {
+        "basis_dim_k": 64,
+        "min_principal_angle_deg": 8.93,
+        "median_principal_angle_deg": 83.98,
+        "mean_subspace_cosine": 0.2009,
+        "new_task_energy_in_protected_subspace_pct": 43.88,
+        "new_task_energy_in_orthogonal_complement_pct": 56.12
+      },
+      "new_vs_combined_protected_top64": {
+        "basis_dim_k": 64,
+        "min_principal_angle_deg": 4.2,
+        "median_principal_angle_deg": 76.13,
+        "mean_subspace_cosine": 0.3758,
+        "new_task_energy_in_protected_subspace_pct": 87.26,
+        "new_task_energy_in_orthogonal_complement_pct": 12.74
+      }
+    },
+    "associative_memory_diagnostic": {
+      "gram_condition_number_unanchored": 2094.28,
+      "gram_condition_number_anchored": 2403.18,
+      "unanchored_retrieval": {
+        "dbpedia": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 33.2,
+            "amazon": 15.81,
+            "yahoo": 16.98,
+            "agnews": 18.04,
+            "yelp": 15.97
+          },
+          "retrieved_shift_rms_norm": 46.5255
+        },
+        "amazon": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 14.92,
+            "amazon": 28.99,
+            "yahoo": 14.64,
+            "agnews": 15.5,
+            "yelp": 25.95
+          },
+          "retrieved_shift_rms_norm": 46.9615
+        },
+        "yahoo": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 17.11,
+            "amazon": 16.53,
+            "yahoo": 32.83,
+            "agnews": 16.59,
+            "yelp": 16.94
+          },
+          "retrieved_shift_rms_norm": 44.1935
+        },
+        "agnews": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 17.65,
+            "amazon": 17.02,
+            "yahoo": 20.32,
+            "agnews": 28.02,
+            "yelp": 16.99
+          },
+          "retrieved_shift_rms_norm": 46.293
+        },
+        "yelp": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 14.91,
+            "amazon": 24.29,
+            "yahoo": 14.51,
+            "agnews": 14.41,
+            "yelp": 31.88
+          },
+          "retrieved_shift_rms_norm": 45.8671
+        },
+        "heldout_general_control": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 19.26,
+            "amazon": 18.57,
+            "yahoo": 22.38,
+            "agnews": 18.85,
+            "yelp": 20.93
+          },
+          "retrieved_shift_rms_norm": 37.8668
+        }
+      },
+      "anchored_retrieval": {
+        "dbpedia": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 29.3,
+            "amazon": 13.73,
+            "yahoo": 14.73,
+            "agnews": 15.75,
+            "yelp": 13.81,
+            "general_anchor": 12.67
+          },
+          "retrieved_shift_rms_norm": 46.1861
+        },
+        "amazon": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 13.06,
+            "amazon": 25.85,
+            "yahoo": 12.81,
+            "agnews": 13.61,
+            "yelp": 23.05,
+            "general_anchor": 11.63
+          },
+          "retrieved_shift_rms_norm": 46.7818
+        },
+        "yahoo": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 14.72,
+            "amazon": 14.13,
+            "yahoo": 28.64,
+            "agnews": 14.2,
+            "yelp": 14.45,
+            "general_anchor": 13.86
+          },
+          "retrieved_shift_rms_norm": 44.126
+        },
+        "agnews": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 15.35,
+            "amazon": 14.74,
+            "yahoo": 17.77,
+            "agnews": 24.54,
+            "yelp": 14.61,
+            "general_anchor": 13.0
+          },
+          "retrieved_shift_rms_norm": 46.3113
+        },
+        "yelp": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 13.0,
+            "amazon": 21.54,
+            "yahoo": 12.66,
+            "agnews": 12.57,
+            "yelp": 28.24,
+            "general_anchor": 11.99
+          },
+          "retrieved_shift_rms_norm": 45.3823
+        },
+        "heldout_general_control": {
+          "coefficient_mass_pct_by_source": {
+            "dbpedia": 13.34,
+            "amazon": 12.75,
+            "yahoo": 15.32,
+            "agnews": 12.62,
+            "yelp": 14.1,
+            "general_anchor": 31.87
+          },
+          "retrieved_shift_rms_norm": 9.584
+        }
+      }
+    }
+  },
+  "phase_bc_anchor_diversity": {
+    "after_task1_dbpedia_only": {
+      "task1_dbpedia_acc": 85.0,
+      "task2_agnews_acc": 50.0,
+      "macro_avg_acc": 67.5,
+      "heldout_general_kl_drift": 0.0317
+    },
+    "after_task2_agnews_conditions": {
+      "1_no_preservation_constraints": {
+        "task1_dbpedia_acc": 80.0,
+        "task2_agnews_acc": 70.0,
+        "macro_avg_acc": 75.0,
+        "heldout_general_kl_drift": 0.0484,
+        "task1_forgetting": 5.0,
+        "num_anchor_prompts": 0,
+        "num_anchor_tokens": 0
+      },
+      "2_prior_task_constraints_only": {
+        "task1_dbpedia_acc": 80.0,
+        "task2_agnews_acc": 65.0,
+        "macro_avg_acc": 72.5,
+        "heldout_general_kl_drift": 0.0388,
+        "task1_forgetting": 5.0,
+        "num_anchor_prompts": 0,
+        "num_anchor_tokens": 0
+      },
+      "3_small_generic_anchors_plus_prior": {
+        "task1_dbpedia_acc": 80.0,
+        "task2_agnews_acc": 65.0,
+        "macro_avg_acc": 72.5,
+        "heldout_general_kl_drift": 0.041,
+        "task1_forgetting": 5.0,
+        "num_anchor_prompts": 3,
+        "num_anchor_tokens": 36
+      },
+      "4_narrow_repetitive_cooking_anchors_plus_prior": {
+        "task1_dbpedia_acc": 80.0,
+        "task2_agnews_acc": 65.0,
+        "macro_avg_acc": 72.5,
+        "heldout_general_kl_drift": 0.0397,
+        "task1_forgetting": 5.0,
+        "num_anchor_prompts": 6,
+        "num_anchor_tokens": 72
+      },
+      "5_near_domain_negative_anchors_plus_prior": {
+        "task1_dbpedia_acc": 80.0,
+        "task2_agnews_acc": 65.0,
+        "macro_avg_acc": 72.5,
+        "heldout_general_kl_drift": 0.0384,
+        "task1_forgetting": 5.0,
+        "num_anchor_prompts": 6,
+        "num_anchor_tokens": 72
+      },
+      "6_broad_diverse_general_anchors_plus_prior": {
+        "task1_dbpedia_acc": 80.0,
+        "task2_agnews_acc": 65.0,
+        "macro_avg_acc": 72.5,
+        "heldout_general_kl_drift": 0.041,
+        "task1_forgetting": 5.0,
+        "num_anchor_prompts": 20,
+        "num_anchor_tokens": 240
+      }
+    }
+  },
+  "phase_d_sequential_cl5": {
+    "stream": "cl_5task",
+    "stage_order": [
+      "dbpedia",
+      "amazon",
+      "yahoo",
+      "agnews",
+      "yelp"
+    ],
+    "base_zeroshot": {
+      "stage_scores": {
+        "dbpedia": 80.0,
+        "amazon": 50.0,
+        "yahoo": 30.0,
+        "agnews": 30.0,
+        "yelp": 70.0
+      },
+      "macro_score": 52.0,
+      "general_control_kl_drift": 0.0,
+      "cumulative_weight_fro_norm": 0.0,
+      "cumulative_effective_rank": 0.0
+    },
+    "prompted_teacher": {
+      "stage_scores": {
+        "dbpedia": 90.0,
+        "amazon": 60.0,
+        "yahoo": 40.0,
+        "agnews": 60.0,
+        "yelp": 60.0
+      },
+      "macro_score": 62.0
+    },
+    "methods": {
+      "1_analytical_no_preservation": {
+        "final_macro_score_P": 48.0,
+        "acquisition_macro_D": 56.0,
+        "average_forgetting_F": 10.0,
+        "backward_transfer_BWT": -10.0,
+        "final_general_control_kl_drift": 0.1059,
+        "final_weight_fro_norm": 66.2629,
+        "final_effective_rank": 242.53,
+        "total_backward_passes": 0,
+        "wall_time_sec": 50.81,
+        "diagonal_acquisition_scores": [
+          90.0,
+          40.0,
+          40.0,
+          50.0,
+          60.0
+        ],
+        "final_stage_scores": [
+          100.0,
+          60.0,
+          10.0,
+          10.0,
+          60.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 60.0,
+              "yahoo": 40.0,
+              "agnews": 10.0,
+              "yelp": 70.0
+            },
+            "macro_score": 54.0,
+            "general_control_kl_drift": 0.0689,
+            "cumulative_weight_fro_norm": 60.2632,
+            "cumulative_effective_rank": 259.58,
+            "stage_index": 1,
+            "taught_stage": "dbpedia"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 40.0,
+              "yahoo": 30.0,
+              "agnews": 30.0,
+              "yelp": 60.0
+            },
+            "macro_score": 48.0,
+            "general_control_kl_drift": 0.0735,
+            "cumulative_weight_fro_norm": 67.728,
+            "cumulative_effective_rank": 239.16,
+            "stage_index": 2,
+            "taught_stage": "amazon"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 70.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 30.0,
+              "yelp": 40.0
+            },
+            "macro_score": 46.0,
+            "general_control_kl_drift": 0.0977,
+            "cumulative_weight_fro_norm": 61.9476,
+            "cumulative_effective_rank": 305.35,
+            "stage_index": 3,
+            "taught_stage": "yahoo"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 60.0,
+              "yahoo": 10.0,
+              "agnews": 50.0,
+              "yelp": 70.0
+            },
+            "macro_score": 54.0,
+            "general_control_kl_drift": 0.0647,
+            "cumulative_weight_fro_norm": 64.1027,
+            "cumulative_effective_rank": 248.29,
+            "stage_index": 4,
+            "taught_stage": "agnews"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 100.0,
+              "amazon": 60.0,
+              "yahoo": 10.0,
+              "agnews": 10.0,
+              "yelp": 60.0
+            },
+            "macro_score": 48.0,
+            "general_control_kl_drift": 0.1059,
+            "cumulative_weight_fro_norm": 66.2629,
+            "cumulative_effective_rank": 242.53,
+            "stage_index": 5,
+            "taught_stage": "yelp"
+          }
+        ]
+      },
+      "2_analytical_incremental_soft_preservation": {
+        "final_macro_score_P": 48.0,
+        "acquisition_macro_D": 54.0,
+        "average_forgetting_F": 7.5,
+        "backward_transfer_BWT": -7.5,
+        "final_general_control_kl_drift": 0.037,
+        "final_weight_fro_norm": 8.4692,
+        "final_effective_rank": 143.88,
+        "total_backward_passes": 0,
+        "wall_time_sec": 50.29,
+        "diagonal_acquisition_scores": [
+          90.0,
+          60.0,
+          20.0,
+          30.0,
+          70.0
+        ],
+        "final_stage_scores": [
+          70.0,
+          60.0,
+          10.0,
+          30.0,
+          70.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 20.0,
+              "yelp": 70.0
+            },
+            "macro_score": 54.0,
+            "general_control_kl_drift": 0.0043,
+            "cumulative_weight_fro_norm": 3.6581,
+            "cumulative_effective_rank": 42.44,
+            "stage_index": 1,
+            "taught_stage": "dbpedia"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 60.0,
+              "yahoo": 20.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 52.0,
+            "general_control_kl_drift": 0.0083,
+            "cumulative_weight_fro_norm": 5.1882,
+            "cumulative_effective_rank": 66.67,
+            "stage_index": 2,
+            "taught_stage": "amazon"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 60.0,
+              "yahoo": 20.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 52.0,
+            "general_control_kl_drift": 0.0183,
+            "cumulative_weight_fro_norm": 6.2175,
+            "cumulative_effective_rank": 119.48,
+            "stage_index": 3,
+            "taught_stage": "yahoo"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 70.0,
+              "amazon": 60.0,
+              "yahoo": 10.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 48.0,
+            "general_control_kl_drift": 0.027,
+            "cumulative_weight_fro_norm": 7.4668,
+            "cumulative_effective_rank": 134.58,
+            "stage_index": 4,
+            "taught_stage": "agnews"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 70.0,
+              "amazon": 60.0,
+              "yahoo": 10.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 48.0,
+            "general_control_kl_drift": 0.037,
+            "cumulative_weight_fro_norm": 8.4692,
+            "cumulative_effective_rank": 143.88,
+            "stage_index": 5,
+            "taught_stage": "yelp"
+          }
+        ]
+      },
+      "3_analytical_accumulated_joint_nonzero_targets": {
+        "final_macro_score_P": 60.0,
+        "acquisition_macro_D": 60.0,
+        "average_forgetting_F": 0.0,
+        "backward_transfer_BWT": -0.0,
+        "final_general_control_kl_drift": 0.0812,
+        "final_weight_fro_norm": 57.6009,
+        "final_effective_rank": 618.3,
+        "total_backward_passes": 0,
+        "wall_time_sec": 36.81,
+        "diagonal_acquisition_scores": [
+          80.0,
+          50.0,
+          40.0,
+          60.0,
+          70.0
+        ],
+        "final_stage_scores": [
+          70.0,
+          70.0,
+          30.0,
+          60.0,
+          70.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 20.0,
+              "yelp": 70.0
+            },
+            "macro_score": 52.0,
+            "general_control_kl_drift": 0.0247,
+            "cumulative_weight_fro_norm": 32.9498,
+            "cumulative_effective_rank": 237.74,
+            "stage_index": 1,
+            "taught_stage": "dbpedia"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 50.0,
+              "yahoo": 30.0,
+              "agnews": 30.0,
+              "yelp": 60.0
+            },
+            "macro_score": 52.0,
+            "general_control_kl_drift": 0.0361,
+            "cumulative_weight_fro_norm": 40.1195,
+            "cumulative_effective_rank": 332.58,
+            "stage_index": 2,
+            "taught_stage": "amazon"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 54.0,
+            "general_control_kl_drift": 0.0379,
+            "cumulative_weight_fro_norm": 48.723,
+            "cumulative_effective_rank": 489.6,
+            "stage_index": 3,
+            "taught_stage": "yahoo"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 60.0,
+              "yelp": 70.0
+            },
+            "macro_score": 62.0,
+            "general_control_kl_drift": 0.0658,
+            "cumulative_weight_fro_norm": 52.2896,
+            "cumulative_effective_rank": 532.91,
+            "stage_index": 4,
+            "taught_stage": "agnews"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 70.0,
+              "amazon": 70.0,
+              "yahoo": 30.0,
+              "agnews": 60.0,
+              "yelp": 70.0
+            },
+            "macro_score": 60.0,
+            "general_control_kl_drift": 0.0812,
+            "cumulative_weight_fro_norm": 57.6009,
+            "cumulative_effective_rank": 618.3,
+            "stage_index": 5,
+            "taught_stage": "yelp"
+          }
+        ]
+      },
+      "4_analytical_exact_nullspace_projection": {
+        "final_macro_score_P": 50.0,
+        "acquisition_macro_D": 58.0,
+        "average_forgetting_F": 10.0,
+        "backward_transfer_BWT": -10.0,
+        "final_general_control_kl_drift": 0.2727,
+        "final_weight_fro_norm": 81.0513,
+        "final_effective_rank": 840.78,
+        "total_backward_passes": 0,
+        "wall_time_sec": 50.02,
+        "diagonal_acquisition_scores": [
+          80.0,
+          50.0,
+          40.0,
+          50.0,
+          70.0
+        ],
+        "final_stage_scores": [
+          70.0,
+          50.0,
+          10.0,
+          50.0,
+          70.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 20.0,
+              "yelp": 70.0
+            },
+            "macro_score": 52.0,
+            "general_control_kl_drift": 0.03,
+            "cumulative_weight_fro_norm": 32.5982,
+            "cumulative_effective_rank": 239.73,
+            "stage_index": 1,
+            "taught_stage": "dbpedia"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 30.0,
+              "agnews": 30.0,
+              "yelp": 60.0
+            },
+            "macro_score": 50.0,
+            "general_control_kl_drift": 0.0353,
+            "cumulative_weight_fro_norm": 46.9002,
+            "cumulative_effective_rank": 419.34,
+            "stage_index": 2,
+            "taught_stage": "amazon"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 54.0,
+            "general_control_kl_drift": 0.1284,
+            "cumulative_weight_fro_norm": 60.3609,
+            "cumulative_effective_rank": 635.97,
+            "stage_index": 3,
+            "taught_stage": "yahoo"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 30.0,
+              "agnews": 50.0,
+              "yelp": 70.0
+            },
+            "macro_score": 56.0,
+            "general_control_kl_drift": 0.1431,
+            "cumulative_weight_fro_norm": 69.7511,
+            "cumulative_effective_rank": 760.39,
+            "stage_index": 4,
+            "taught_stage": "agnews"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 70.0,
+              "amazon": 50.0,
+              "yahoo": 10.0,
+              "agnews": 50.0,
+              "yelp": 70.0
+            },
+            "macro_score": 50.0,
+            "general_control_kl_drift": 0.2727,
+            "cumulative_weight_fro_norm": 81.0513,
+            "cumulative_effective_rank": 840.78,
+            "stage_index": 5,
+            "taught_stage": "yelp"
+          }
+        ]
+      },
+      "5_analytical_plus_short_calibration": {
+        "final_macro_score_P": 64.0,
+        "acquisition_macro_D": 64.0,
+        "average_forgetting_F": 0.0,
+        "backward_transfer_BWT": -0.0,
+        "final_general_control_kl_drift": 0.0802,
+        "final_weight_fro_norm": 7.6254,
+        "final_effective_rank": 48.13,
+        "total_backward_passes": 250,
+        "wall_time_sec": 84.01,
+        "diagonal_acquisition_scores": [
+          90.0,
+          60.0,
+          50.0,
+          50.0,
+          70.0
+        ],
+        "final_stage_scores": [
+          90.0,
+          60.0,
+          50.0,
+          50.0,
+          70.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 50.0,
+              "yahoo": 30.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 54.0,
+            "general_control_kl_drift": 0.0684,
+            "cumulative_weight_fro_norm": 4.5245,
+            "cumulative_effective_rank": 14.33,
+            "stage_index": 1,
+            "taught_stage": "dbpedia"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 60.0,
+              "yahoo": 30.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 56.0,
+            "general_control_kl_drift": 0.0741,
+            "cumulative_weight_fro_norm": 5.8194,
+            "cumulative_effective_rank": 23.05,
+            "stage_index": 2,
+            "taught_stage": "amazon"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 60.0,
+              "yahoo": 50.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 60.0,
+            "general_control_kl_drift": 0.0801,
+            "cumulative_weight_fro_norm": 6.4652,
+            "cumulative_effective_rank": 33.67,
+            "stage_index": 3,
+            "taught_stage": "yahoo"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 60.0,
+              "yahoo": 50.0,
+              "agnews": 50.0,
+              "yelp": 70.0
+            },
+            "macro_score": 64.0,
+            "general_control_kl_drift": 0.0782,
+            "cumulative_weight_fro_norm": 7.192,
+            "cumulative_effective_rank": 42.74,
+            "stage_index": 4,
+            "taught_stage": "agnews"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 60.0,
+              "yahoo": 50.0,
+              "agnews": 50.0,
+              "yelp": 70.0
+            },
+            "macro_score": 64.0,
+            "general_control_kl_drift": 0.0802,
+            "cumulative_weight_fro_norm": 7.6254,
+            "cumulative_effective_rank": 48.13,
+            "stage_index": 5,
+            "taught_stage": "yelp"
+          }
+        ]
+      },
+      "6_gd_rep_align_nullspace": {
+        "final_macro_score_P": 58.0,
+        "acquisition_macro_D": 54.0,
+        "average_forgetting_F": -5.0,
+        "backward_transfer_BWT": 5.0,
+        "final_general_control_kl_drift": 0.0401,
+        "final_weight_fro_norm": 6.4646,
+        "final_effective_rank": 27.09,
+        "total_backward_passes": 625,
+        "wall_time_sec": 76.64,
+        "diagonal_acquisition_scores": [
+          80.0,
+          50.0,
+          40.0,
+          30.0,
+          70.0
+        ],
+        "final_stage_scores": [
+          80.0,
+          60.0,
+          50.0,
+          30.0,
+          70.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 54.0,
+            "general_control_kl_drift": 0.0409,
+            "cumulative_weight_fro_norm": 2.3162,
+            "cumulative_effective_rank": 13.57,
+            "stage_index": 1,
+            "taught_stage": "dbpedia"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 50.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 56.0,
+            "general_control_kl_drift": 0.0435,
+            "cumulative_weight_fro_norm": 3.5114,
+            "cumulative_effective_rank": 18.22,
+            "stage_index": 2,
+            "taught_stage": "amazon"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 54.0,
+            "general_control_kl_drift": 0.0424,
+            "cumulative_weight_fro_norm": 4.2789,
+            "cumulative_effective_rank": 23.54,
+            "stage_index": 3,
+            "taught_stage": "yahoo"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 50.0,
+              "yahoo": 40.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 54.0,
+            "general_control_kl_drift": 0.042,
+            "cumulative_weight_fro_norm": 5.4858,
+            "cumulative_effective_rank": 25.76,
+            "stage_index": 4,
+            "taught_stage": "agnews"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 80.0,
+              "amazon": 60.0,
+              "yahoo": 50.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 58.0,
+            "general_control_kl_drift": 0.0401,
+            "cumulative_weight_fro_norm": 6.4646,
+            "cumulative_effective_rank": 27.09,
+            "stage_index": 5,
+            "taught_stage": "yelp"
+          }
+        ]
+      },
+      "7_gd_seq_sft": {
+        "final_macro_score_P": 64.0,
+        "acquisition_macro_D": 66.0,
+        "average_forgetting_F": 2.5,
+        "backward_transfer_BWT": -2.5,
+        "final_general_control_kl_drift": 0.1693,
+        "final_weight_fro_norm": 4.1751,
+        "final_effective_rank": 21.06,
+        "total_backward_passes": 625,
+        "wall_time_sec": 74.3,
+        "diagonal_acquisition_scores": [
+          90.0,
+          60.0,
+          60.0,
+          70.0,
+          50.0
+        ],
+        "final_stage_scores": [
+          90.0,
+          70.0,
+          40.0,
+          70.0,
+          50.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 60.0,
+              "yahoo": 40.0,
+              "agnews": 30.0,
+              "yelp": 70.0
+            },
+            "macro_score": 58.0,
+            "general_control_kl_drift": 0.1728,
+            "cumulative_weight_fro_norm": 2.468,
+            "cumulative_effective_rank": 5.79,
+            "stage_index": 1,
+            "taught_stage": "dbpedia"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 60.0,
+              "yahoo": 50.0,
+              "agnews": 30.0,
+              "yelp": 60.0
+            },
+            "macro_score": 58.0,
+            "general_control_kl_drift": 0.1724,
+            "cumulative_weight_fro_norm": 3.0007,
+            "cumulative_effective_rank": 9.7,
+            "stage_index": 2,
+            "taught_stage": "amazon"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 50.0,
+              "yahoo": 60.0,
+              "agnews": 30.0,
+              "yelp": 50.0
+            },
+            "macro_score": 56.0,
+            "general_control_kl_drift": 0.1745,
+            "cumulative_weight_fro_norm": 3.42,
+            "cumulative_effective_rank": 14.55,
+            "stage_index": 3,
+            "taught_stage": "yahoo"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 60.0,
+              "yahoo": 40.0,
+              "agnews": 70.0,
+              "yelp": 60.0
+            },
+            "macro_score": 64.0,
+            "general_control_kl_drift": 0.1722,
+            "cumulative_weight_fro_norm": 3.8498,
+            "cumulative_effective_rank": 17.32,
+            "stage_index": 4,
+            "taught_stage": "agnews"
+          },
+          {
+            "stage_scores": {
+              "dbpedia": 90.0,
+              "amazon": 70.0,
+              "yahoo": 40.0,
+              "agnews": 70.0,
+              "yelp": 50.0
+            },
+            "macro_score": 64.0,
+            "general_control_kl_drift": 0.1693,
+            "cumulative_weight_fro_norm": 4.1751,
+            "cumulative_effective_rank": 21.06,
+            "stage_index": 5,
+            "taught_stage": "yelp"
+          }
+        ]
+      }
+    }
+  },
+  "phase_d_sequential_cryo5": {
+    "stream": "cryo_5principle",
+    "stage_order": [
+      "s1_microwave_nodes",
+      "s2_cpa_loading_protocol",
+      "s3_high_pressure",
+      "s4_neural_momentum",
+      "s5_cooling_vs_warming"
+    ],
+    "base_zeroshot": {
+      "stage_scores": {
+        "s1_microwave_nodes": 0.0,
+        "s2_cpa_loading_protocol": 23.81,
+        "s3_high_pressure": 22.5,
+        "s4_neural_momentum": 0.0,
+        "s5_cooling_vs_warming": 25.0
+      },
+      "macro_score": 14.26,
+      "general_control_kl_drift": 0.0,
+      "cumulative_weight_fro_norm": 0.0,
+      "cumulative_effective_rank": 0.0
+    },
+    "prompted_teacher": {
+      "stage_scores": {
+        "s1_microwave_nodes": 50.0,
+        "s2_cpa_loading_protocol": 46.43,
+        "s3_high_pressure": 65.0,
+        "s4_neural_momentum": 22.5,
+        "s5_cooling_vs_warming": 81.67
+      },
+      "macro_score": 53.12
+    },
+    "methods": {
+      "1_analytical_no_preservation": {
+        "final_macro_score_P": 18.5,
+        "acquisition_macro_D": 22.17,
+        "average_forgetting_F": 4.59,
+        "backward_transfer_BWT": -4.59,
+        "final_general_control_kl_drift": 0.2666,
+        "final_weight_fro_norm": 74.3419,
+        "final_effective_rank": 623.08,
+        "total_backward_passes": 0,
+        "wall_time_sec": 207.84,
+        "diagonal_acquisition_scores": [
+          16.67,
+          16.67,
+          32.5,
+          0.0,
+          45.0
+        ],
+        "final_stage_scores": [
+          8.33,
+          16.67,
+          22.5,
+          0.0,
+          45.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 12.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 15.83,
+            "general_control_kl_drift": 0.2735,
+            "cumulative_weight_fro_norm": 51.4957,
+            "cumulative_effective_rank": 532.39,
+            "stage_index": 1,
+            "taught_stage": "s1_microwave_nodes"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 16.17,
+            "general_control_kl_drift": 0.192,
+            "cumulative_weight_fro_norm": 60.2764,
+            "cumulative_effective_rank": 618.53,
+            "stage_index": 2,
+            "taught_stage": "s2_cpa_loading_protocol"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 8.33,
+              "s3_high_pressure": 32.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 41.67
+            },
+            "macro_score": 18.17,
+            "general_control_kl_drift": 0.2046,
+            "cumulative_weight_fro_norm": 51.9365,
+            "cumulative_effective_rank": 531.84,
+            "stage_index": 3,
+            "taught_stage": "s3_high_pressure"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 17.6,
+            "general_control_kl_drift": 0.1217,
+            "cumulative_weight_fro_norm": 44.779,
+            "cumulative_effective_rank": 579.68,
+            "stage_index": 4,
+            "taught_stage": "s4_neural_momentum"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 45.0
+            },
+            "macro_score": 18.5,
+            "general_control_kl_drift": 0.2666,
+            "cumulative_weight_fro_norm": 74.3419,
+            "cumulative_effective_rank": 623.08,
+            "stage_index": 5,
+            "taught_stage": "s5_cooling_vs_warming"
+          }
+        ]
+      },
+      "2_analytical_incremental_soft_preservation": {
+        "final_macro_score_P": 16.17,
+        "acquisition_macro_D": 17.59,
+        "average_forgetting_F": 1.78,
+        "backward_transfer_BWT": -1.78,
+        "final_general_control_kl_drift": 0.0717,
+        "final_weight_fro_norm": 3.4277,
+        "final_effective_rank": 760.86,
+        "total_backward_passes": 0,
+        "wall_time_sec": 203.84,
+        "diagonal_acquisition_scores": [
+          8.33,
+          23.81,
+          22.5,
+          0.0,
+          33.33
+        ],
+        "final_stage_scores": [
+          8.33,
+          16.67,
+          22.5,
+          0.0,
+          33.33
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 12.5,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 17.0,
+            "general_control_kl_drift": 0.0107,
+            "cumulative_weight_fro_norm": 1.4551,
+            "cumulative_effective_rank": 254.7,
+            "stage_index": 1,
+            "taught_stage": "s1_microwave_nodes"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 0.0,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 12.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 13.93,
+            "general_control_kl_drift": 0.0209,
+            "cumulative_weight_fro_norm": 2.0456,
+            "cumulative_effective_rank": 474.71,
+            "stage_index": 2,
+            "taught_stage": "s2_cpa_loading_protocol"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 16.17,
+            "general_control_kl_drift": 0.0339,
+            "cumulative_weight_fro_norm": 2.5828,
+            "cumulative_effective_rank": 612.19,
+            "stage_index": 3,
+            "taught_stage": "s3_high_pressure"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 0.0,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 12.83,
+            "general_control_kl_drift": 0.0516,
+            "cumulative_weight_fro_norm": 2.8918,
+            "cumulative_effective_rank": 708.23,
+            "stage_index": 4,
+            "taught_stage": "s4_neural_momentum"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 16.17,
+            "general_control_kl_drift": 0.0717,
+            "cumulative_weight_fro_norm": 3.4277,
+            "cumulative_effective_rank": 760.86,
+            "stage_index": 5,
+            "taught_stage": "s5_cooling_vs_warming"
+          }
+        ]
+      },
+      "3_analytical_accumulated_joint_nonzero_targets": {
+        "final_macro_score_P": 22.83,
+        "acquisition_macro_D": 20.33,
+        "average_forgetting_F": -3.12,
+        "backward_transfer_BWT": 3.12,
+        "final_general_control_kl_drift": 0.2114,
+        "final_weight_fro_norm": 67.1771,
+        "final_effective_rank": 1037.17,
+        "total_backward_passes": 0,
+        "wall_time_sec": 205.81,
+        "diagonal_acquisition_scores": [
+          16.67,
+          16.67,
+          22.5,
+          12.5,
+          33.33
+        ],
+        "final_stage_scores": [
+          33.33,
+          25.0,
+          22.5,
+          0.0,
+          33.33
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 8.33,
+              "s3_high_pressure": 12.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 12.5,
+            "general_control_kl_drift": 0.2018,
+            "cumulative_weight_fro_norm": 40.3934,
+            "cumulative_effective_rank": 534.37,
+            "stage_index": 1,
+            "taught_stage": "s1_microwave_nodes"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 25.0,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 12.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 17.5,
+            "general_control_kl_drift": 0.1751,
+            "cumulative_weight_fro_norm": 50.4156,
+            "cumulative_effective_rank": 733.84,
+            "stage_index": 2,
+            "taught_stage": "s2_cpa_loading_protocol"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 41.67
+            },
+            "macro_score": 20.93,
+            "general_control_kl_drift": 0.1997,
+            "cumulative_weight_fro_norm": 50.5226,
+            "cumulative_effective_rank": 757.8,
+            "stage_index": 3,
+            "taught_stage": "s3_high_pressure"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 8.33,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 12.5,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 15.33,
+            "general_control_kl_drift": 0.1637,
+            "cumulative_weight_fro_norm": 50.3358,
+            "cumulative_effective_rank": 896.13,
+            "stage_index": 4,
+            "taught_stage": "s4_neural_momentum"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 33.33,
+              "s2_cpa_loading_protocol": 25.0,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 22.83,
+            "general_control_kl_drift": 0.2114,
+            "cumulative_weight_fro_norm": 67.1771,
+            "cumulative_effective_rank": 1037.17,
+            "stage_index": 5,
+            "taught_stage": "s5_cooling_vs_warming"
+          }
+        ]
+      },
+      "4_analytical_exact_nullspace_projection": {
+        "final_macro_score_P": 14.17,
+        "acquisition_macro_D": 18.43,
+        "average_forgetting_F": 5.32,
+        "backward_transfer_BWT": -5.32,
+        "final_general_control_kl_drift": 0.9452,
+        "final_weight_fro_norm": 97.7705,
+        "final_effective_rank": 1658.47,
+        "total_backward_passes": 0,
+        "wall_time_sec": 211.33,
+        "diagonal_acquisition_scores": [
+          8.33,
+          23.81,
+          22.5,
+          12.5,
+          25.0
+        ],
+        "final_stage_scores": [
+          16.67,
+          16.67,
+          12.5,
+          0.0,
+          25.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 8.33,
+              "s3_high_pressure": 12.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 12.5,
+            "general_control_kl_drift": 0.2132,
+            "cumulative_weight_fro_norm": 40.3207,
+            "cumulative_effective_rank": 534.09,
+            "stage_index": 1,
+            "taught_stage": "s1_microwave_nodes"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 25.0,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 12.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 35.0
+            },
+            "macro_score": 19.26,
+            "general_control_kl_drift": 0.4421,
+            "cumulative_weight_fro_norm": 61.4292,
+            "cumulative_effective_rank": 1025.65,
+            "stage_index": 2,
+            "taught_stage": "s2_cpa_loading_protocol"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 25.0,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 41.67
+            },
+            "macro_score": 21.17,
+            "general_control_kl_drift": 0.647,
+            "cumulative_weight_fro_norm": 73.7601,
+            "cumulative_effective_rank": 1329.81,
+            "stage_index": 3,
+            "taught_stage": "s3_high_pressure"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 33.33,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 32.5,
+              "s4_neural_momentum": 12.5,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 24.0,
+            "general_control_kl_drift": 0.7072,
+            "cumulative_weight_fro_norm": 81.7308,
+            "cumulative_effective_rank": 1541.73,
+            "stage_index": 4,
+            "taught_stage": "s4_neural_momentum"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 12.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 14.17,
+            "general_control_kl_drift": 0.9452,
+            "cumulative_weight_fro_norm": 97.7705,
+            "cumulative_effective_rank": 1658.47,
+            "stage_index": 5,
+            "taught_stage": "s5_cooling_vs_warming"
+          }
+        ]
+      },
+      "5_analytical_plus_short_calibration": {
+        "final_macro_score_P": 15.93,
+        "acquisition_macro_D": 15.93,
+        "average_forgetting_F": 0.0,
+        "backward_transfer_BWT": -0.0,
+        "final_general_control_kl_drift": 0.026,
+        "final_weight_fro_norm": 2.6949,
+        "final_effective_rank": 59.2,
+        "total_backward_passes": 60,
+        "wall_time_sec": 238.19,
+        "diagonal_acquisition_scores": [
+          8.33,
+          23.81,
+          22.5,
+          0.0,
+          25.0
+        ],
+        "final_stage_scores": [
+          8.33,
+          23.81,
+          22.5,
+          0.0,
+          25.0
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 12.5,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 18.43,
+            "general_control_kl_drift": 0.0092,
+            "cumulative_weight_fro_norm": 1.33,
+            "cumulative_effective_rank": 13.88,
+            "stage_index": 1,
+            "taught_stage": "s1_microwave_nodes"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 12.5,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 20.09,
+            "general_control_kl_drift": 0.0159,
+            "cumulative_weight_fro_norm": 1.794,
+            "cumulative_effective_rank": 26.11,
+            "stage_index": 2,
+            "taught_stage": "s2_cpa_loading_protocol"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 0.0,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 12.5,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 16.76,
+            "general_control_kl_drift": 0.0193,
+            "cumulative_weight_fro_norm": 2.1572,
+            "cumulative_effective_rank": 37.61,
+            "stage_index": 3,
+            "taught_stage": "s3_high_pressure"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 15.93,
+            "general_control_kl_drift": 0.0238,
+            "cumulative_weight_fro_norm": 2.3636,
+            "cumulative_effective_rank": 48.07,
+            "stage_index": 4,
+            "taught_stage": "s4_neural_momentum"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 15.93,
+            "general_control_kl_drift": 0.026,
+            "cumulative_weight_fro_norm": 2.6949,
+            "cumulative_effective_rank": 59.2,
+            "stage_index": 5,
+            "taught_stage": "s5_cooling_vs_warming"
+          }
+        ]
+      },
+      "6_gd_rep_align_nullspace": {
+        "final_macro_score_P": 19.5,
+        "acquisition_macro_D": 17.83,
+        "average_forgetting_F": -2.09,
+        "backward_transfer_BWT": 2.09,
+        "final_general_control_kl_drift": 0.0323,
+        "final_weight_fro_norm": 4.8938,
+        "final_effective_rank": 18.1,
+        "total_backward_passes": 150,
+        "wall_time_sec": 210.25,
+        "diagonal_acquisition_scores": [
+          25.0,
+          8.33,
+          22.5,
+          0.0,
+          33.33
+        ],
+        "final_stage_scores": [
+          25.0,
+          16.67,
+          22.5,
+          0.0,
+          33.33
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 25.0,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 19.5,
+            "general_control_kl_drift": 0.0228,
+            "cumulative_weight_fro_norm": 1.6906,
+            "cumulative_effective_rank": 9.83,
+            "stage_index": 1,
+            "taught_stage": "s1_microwave_nodes"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 25.0,
+              "s2_cpa_loading_protocol": 8.33,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 17.83,
+            "general_control_kl_drift": 0.0254,
+            "cumulative_weight_fro_norm": 2.425,
+            "cumulative_effective_rank": 13.9,
+            "stage_index": 2,
+            "taught_stage": "s2_cpa_loading_protocol"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 25.0,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 19.5,
+            "general_control_kl_drift": 0.028,
+            "cumulative_weight_fro_norm": 3.1525,
+            "cumulative_effective_rank": 16.12,
+            "stage_index": 3,
+            "taught_stage": "s3_high_pressure"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 25.0,
+              "s2_cpa_loading_protocol": 15.48,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 19.26,
+            "general_control_kl_drift": 0.031,
+            "cumulative_weight_fro_norm": 4.0475,
+            "cumulative_effective_rank": 17.28,
+            "stage_index": 4,
+            "taught_stage": "s4_neural_momentum"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 25.0,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 19.5,
+            "general_control_kl_drift": 0.0323,
+            "cumulative_weight_fro_norm": 4.8938,
+            "cumulative_effective_rank": 18.1,
+            "stage_index": 5,
+            "taught_stage": "s5_cooling_vs_warming"
+          }
+        ]
+      },
+      "7_gd_seq_sft": {
+        "final_macro_score_P": 20.33,
+        "acquisition_macro_D": 22.93,
+        "average_forgetting_F": 3.24,
+        "backward_transfer_BWT": -3.24,
+        "final_general_control_kl_drift": 0.3065,
+        "final_weight_fro_norm": 5.9619,
+        "final_effective_rank": 21.69,
+        "total_backward_passes": 150,
+        "wall_time_sec": 197.17,
+        "diagonal_acquisition_scores": [
+          25.0,
+          23.81,
+          10.0,
+          12.5,
+          43.33
+        ],
+        "final_stage_scores": [
+          16.67,
+          16.67,
+          0.0,
+          25.0,
+          43.33
+        ],
+        "stages": [
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 25.0,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 19.26,
+            "general_control_kl_drift": 0.125,
+            "cumulative_weight_fro_norm": 2.5394,
+            "cumulative_effective_rank": 8.15,
+            "stage_index": 1,
+            "taught_stage": "s1_microwave_nodes"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 33.33,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 22.5,
+              "s4_neural_momentum": 12.5,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 23.43,
+            "general_control_kl_drift": 0.2099,
+            "cumulative_weight_fro_norm": 4.0621,
+            "cumulative_effective_rank": 11.48,
+            "stage_index": 2,
+            "taught_stage": "s2_cpa_loading_protocol"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 8.33,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 10.0,
+              "s4_neural_momentum": 0.0,
+              "s5_cooling_vs_warming": 33.33
+            },
+            "macro_score": 15.09,
+            "general_control_kl_drift": 0.2451,
+            "cumulative_weight_fro_norm": 4.6814,
+            "cumulative_effective_rank": 15.95,
+            "stage_index": 3,
+            "taught_stage": "s3_high_pressure"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 23.81,
+              "s3_high_pressure": 10.0,
+              "s4_neural_momentum": 12.5,
+              "s5_cooling_vs_warming": 25.0
+            },
+            "macro_score": 17.6,
+            "general_control_kl_drift": 0.2717,
+            "cumulative_weight_fro_norm": 5.2959,
+            "cumulative_effective_rank": 19.01,
+            "stage_index": 4,
+            "taught_stage": "s4_neural_momentum"
+          },
+          {
+            "stage_scores": {
+              "s1_microwave_nodes": 16.67,
+              "s2_cpa_loading_protocol": 16.67,
+              "s3_high_pressure": 0.0,
+              "s4_neural_momentum": 25.0,
+              "s5_cooling_vs_warming": 43.33
+            },
+            "macro_score": 20.33,
+            "general_control_kl_drift": 0.3065,
+            "cumulative_weight_fro_norm": 5.9619,
+            "cumulative_effective_rank": 21.69,
+            "stage_index": 5,
+            "taught_stage": "s5_cooling_vs_warming"
+          }
+        ]
+      }
+    }
+  }
+}

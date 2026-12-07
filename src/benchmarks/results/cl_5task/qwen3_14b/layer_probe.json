@@ -1,0 +1,343 @@
+{
+  "benchmark": "cl_5task",
+  "model": "Qwen/Qwen3-14B",
+  "num_layers": 40,
+  "hidden_size": 5120,
+  "num_tasks": 5,
+  "num_probe_examples": 20,
+  "recommended_align_layers": [
+    18,
+    22,
+    27
+  ],
+  "recommended_router_layer": 22,
+  "recommended_cutoff_layer": 27,
+  "recommended_calibrated_top_layers": [
+    38,
+    39
+  ],
+  "empirical_peak_router_layer": 18,
+  "empirical_peak_routing_acc_pct": 95.0,
+  "layers": [
+    {
+      "layer": 0,
+      "mean_cosine_distance": 0.0011,
+      "relative_l2_shift": 0.048,
+      "within_task_top1_svd_var": 0.8843,
+      "within_task_loo_cosine": 0.8807,
+      "loo_task_routing_acc_pct": 75.0
+    },
+    {
+      "layer": 1,
+      "mean_cosine_distance": 0.0026,
+      "relative_l2_shift": 0.0713,
+      "within_task_top1_svd_var": 0.8371,
+      "within_task_loo_cosine": 0.8418,
+      "loo_task_routing_acc_pct": 75.0
+    },
+    {
+      "layer": 2,
+      "mean_cosine_distance": 0.0038,
+      "relative_l2_shift": 0.0868,
+      "within_task_top1_svd_var": 0.8226,
+      "within_task_loo_cosine": 0.8295,
+      "loo_task_routing_acc_pct": 85.0
+    },
+    {
+      "layer": 3,
+      "mean_cosine_distance": 0.0062,
+      "relative_l2_shift": 0.1109,
+      "within_task_top1_svd_var": 0.8223,
+      "within_task_loo_cosine": 0.8285,
+      "loo_task_routing_acc_pct": 85.0
+    },
+    {
+      "layer": 4,
+      "mean_cosine_distance": 0.0083,
+      "relative_l2_shift": 0.1292,
+      "within_task_top1_svd_var": 0.8337,
+      "within_task_loo_cosine": 0.8402,
+      "loo_task_routing_acc_pct": 80.0
+    },
+    {
+      "layer": 5,
+      "mean_cosine_distance": 0.0089,
+      "relative_l2_shift": 0.1344,
+      "within_task_top1_svd_var": 0.8458,
+      "within_task_loo_cosine": 0.8532,
+      "loo_task_routing_acc_pct": 85.0
+    },
+    {
+      "layer": 6,
+      "mean_cosine_distance": 0.0086,
+      "relative_l2_shift": 0.1316,
+      "within_task_top1_svd_var": 0.8477,
+      "within_task_loo_cosine": 0.8554,
+      "loo_task_routing_acc_pct": 85.0
+    },
+    {
+      "layer": 7,
+      "mean_cosine_distance": 0.0086,
+      "relative_l2_shift": 0.1319,
+      "within_task_top1_svd_var": 0.8451,
+      "within_task_loo_cosine": 0.8537,
+      "loo_task_routing_acc_pct": 85.0
+    },
+    {
+      "layer": 8,
+      "mean_cosine_distance": 0.0092,
+      "relative_l2_shift": 0.137,
+      "within_task_top1_svd_var": 0.8507,
+      "within_task_loo_cosine": 0.859,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 9,
+      "mean_cosine_distance": 0.0089,
+      "relative_l2_shift": 0.134,
+      "within_task_top1_svd_var": 0.8561,
+      "within_task_loo_cosine": 0.864,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 10,
+      "mean_cosine_distance": 0.0125,
+      "relative_l2_shift": 0.1579,
+      "within_task_top1_svd_var": 0.868,
+      "within_task_loo_cosine": 0.8765,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 11,
+      "mean_cosine_distance": 0.0174,
+      "relative_l2_shift": 0.1864,
+      "within_task_top1_svd_var": 0.8711,
+      "within_task_loo_cosine": 0.8791,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 12,
+      "mean_cosine_distance": 0.0212,
+      "relative_l2_shift": 0.2051,
+      "within_task_top1_svd_var": 0.8898,
+      "within_task_loo_cosine": 0.8975,
+      "loo_task_routing_acc_pct": 95.0
+    },
+    {
+      "layer": 13,
+      "mean_cosine_distance": 0.0257,
+      "relative_l2_shift": 0.2263,
+      "within_task_top1_svd_var": 0.8969,
+      "within_task_loo_cosine": 0.9052,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 14,
+      "mean_cosine_distance": 0.0308,
+      "relative_l2_shift": 0.2471,
+      "within_task_top1_svd_var": 0.9057,
+      "within_task_loo_cosine": 0.9136,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 15,
+      "mean_cosine_distance": 0.0373,
+      "relative_l2_shift": 0.2722,
+      "within_task_top1_svd_var": 0.9129,
+      "within_task_loo_cosine": 0.9203,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 16,
+      "mean_cosine_distance": 0.0439,
+      "relative_l2_shift": 0.2941,
+      "within_task_top1_svd_var": 0.9195,
+      "within_task_loo_cosine": 0.9264,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 17,
+      "mean_cosine_distance": 0.0538,
+      "relative_l2_shift": 0.3263,
+      "within_task_top1_svd_var": 0.9263,
+      "within_task_loo_cosine": 0.9326,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 18,
+      "mean_cosine_distance": 0.0693,
+      "relative_l2_shift": 0.3714,
+      "within_task_top1_svd_var": 0.9335,
+      "within_task_loo_cosine": 0.9393,
+      "loo_task_routing_acc_pct": 95.0
+    },
+    {
+      "layer": 19,
+      "mean_cosine_distance": 0.086,
+      "relative_l2_shift": 0.4177,
+      "within_task_top1_svd_var": 0.9325,
+      "within_task_loo_cosine": 0.9382,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 20,
+      "mean_cosine_distance": 0.0962,
+      "relative_l2_shift": 0.438,
+      "within_task_top1_svd_var": 0.9234,
+      "within_task_loo_cosine": 0.9296,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 21,
+      "mean_cosine_distance": 0.1028,
+      "relative_l2_shift": 0.4499,
+      "within_task_top1_svd_var": 0.926,
+      "within_task_loo_cosine": 0.9321,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 22,
+      "mean_cosine_distance": 0.1098,
+      "relative_l2_shift": 0.4636,
+      "within_task_top1_svd_var": 0.9211,
+      "within_task_loo_cosine": 0.9276,
+      "loo_task_routing_acc_pct": 95.0
+    },
+    {
+      "layer": 23,
+      "mean_cosine_distance": 0.1386,
+      "relative_l2_shift": 0.5192,
+      "within_task_top1_svd_var": 0.8995,
+      "within_task_loo_cosine": 0.907,
+      "loo_task_routing_acc_pct": 90.0
+    },
+    {
+      "layer": 24,
+      "mean_cosine_distance": 0.139,
+      "relative_l2_shift": 0.5311,
+      "within_task_top1_svd_var": 0.8613,
+      "within_task_loo_cosine": 0.8692,
+      "loo_task_routing_acc_pct": 85.0
+    },
+    {
+      "layer": 25,
+      "mean_cosine_distance": 0.153,
+      "relative_l2_shift": 0.5524,
+      "within_task_top1_svd_var": 0.829,
+      "within_task_loo_cosine": 0.8366,
+      "loo_task_routing_acc_pct": 70.0
+    },
+    {
+      "layer": 26,
+      "mean_cosine_distance": 0.1368,
+      "relative_l2_shift": 0.5169,
+      "within_task_top1_svd_var": 0.7862,
+      "within_task_loo_cosine": 0.7924,
+      "loo_task_routing_acc_pct": 75.0
+    },
+    {
+      "layer": 27,
+      "mean_cosine_distance": 0.1475,
+      "relative_l2_shift": 0.5443,
+      "within_task_top1_svd_var": 0.7594,
+      "within_task_loo_cosine": 0.764,
+      "loo_task_routing_acc_pct": 70.0
+    },
+    {
+      "layer": 28,
+      "mean_cosine_distance": 0.1331,
+      "relative_l2_shift": 0.5213,
+      "within_task_top1_svd_var": 0.7212,
+      "within_task_loo_cosine": 0.7223,
+      "loo_task_routing_acc_pct": 70.0
+    },
+    {
+      "layer": 29,
+      "mean_cosine_distance": 0.1216,
+      "relative_l2_shift": 0.4999,
+      "within_task_top1_svd_var": 0.7022,
+      "within_task_loo_cosine": 0.7001,
+      "loo_task_routing_acc_pct": 70.0
+    },
+    {
+      "layer": 30,
+      "mean_cosine_distance": 0.1094,
+      "relative_l2_shift": 0.4672,
+      "within_task_top1_svd_var": 0.6718,
+      "within_task_loo_cosine": 0.6642,
+      "loo_task_routing_acc_pct": 70.0
+    },
+    {
+      "layer": 31,
+      "mean_cosine_distance": 0.1026,
+      "relative_l2_shift": 0.4518,
+      "within_task_top1_svd_var": 0.645,
+      "within_task_loo_cosine": 0.6319,
+      "loo_task_routing_acc_pct": 75.0
+    },
+    {
+      "layer": 32,
+      "mean_cosine_distance": 0.0901,
+      "relative_l2_shift": 0.4228,
+      "within_task_top1_svd_var": 0.6245,
+      "within_task_loo_cosine": 0.6066,
+      "loo_task_routing_acc_pct": 70.0
+    },
+    {
+      "layer": 33,
+      "mean_cosine_distance": 0.08,
+      "relative_l2_shift": 0.399,
+      "within_task_top1_svd_var": 0.6076,
+      "within_task_loo_cosine": 0.5854,
+      "loo_task_routing_acc_pct": 70.0
+    },
+    {
+      "layer": 34,
+      "mean_cosine_distance": 0.0714,
+      "relative_l2_shift": 0.3748,
+      "within_task_top1_svd_var": 0.5914,
+      "within_task_loo_cosine": 0.5637,
+      "loo_task_routing_acc_pct": 70.0
+    },
+    {
+      "layer": 35,
+      "mean_cosine_distance": 0.0608,
+      "relative_l2_shift": 0.3461,
+      "within_task_top1_svd_var": 0.5916,
+      "within_task_loo_cosine": 0.5637,
+      "loo_task_routing_acc_pct": 70.0
+    },
+    {
+      "layer": 36,
+      "mean_cosine_distance": 0.0483,
+      "relative_l2_shift": 0.308,
+      "within_task_top1_svd_var": 0.5873,
+      "within_task_loo_cosine": 0.5593,
+      "loo_task_routing_acc_pct": 75.0
+    },
+    {
+      "layer": 37,
+      "mean_cosine_distance": 0.0379,
+      "relative_l2_shift": 0.2744,
+      "within_task_top1_svd_var": 0.5889,
+      "within_task_loo_cosine": 0.5604,
+      "loo_task_routing_acc_pct": 75.0
+    },
+    {
+      "layer": 38,
+      "mean_cosine_distance": 0.0272,
+      "relative_l2_shift": 0.233,
+      "within_task_top1_svd_var": 0.5998,
+      "within_task_loo_cosine": 0.5749,
+      "loo_task_routing_acc_pct": 75.0
+    },
+    {
+      "layer": 39,
+      "mean_cosine_distance": 0.0634,
+      "relative_l2_shift": 0.3455,
+      "within_task_top1_svd_var": 0.6638,
+      "within_task_loo_cosine": 0.6423,
+      "loo_task_routing_acc_pct": 75.0
+    }
+  ]
+}

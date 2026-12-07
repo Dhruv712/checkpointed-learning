@@ -1,0 +1,235 @@
+{
+  "campaign_phase": "Phase 0.B — Literature and Baseline Audit",
+  "date": "2026-11-26",
+  "audited_files": [
+    "11-26-overnight-spec.md",
+    "11-25-project-update.md",
+    "continual-learning/benchmarks/run_benchmarks.py",
+    "continual-learning/benchmarks/config.py",
+    "continual-learning/core/config.py",
+    "analytical-consolidation/math_solvers.py",
+    "analytical-consolidation/exp1_causal_sufficiency.py",
+    "analytical-consolidation/exp2_local_linearity.py",
+    "analytical-consolidation/exp3_analytical_consolidation.py",
+    "analytical-consolidation/exp4_sequential_continual.py",
+    "analytical-consolidation/exp5_functional_sensitivity.py",
+    "analytical-consolidation/exp6_meta_plasticity.py",
+    "analytical-consolidation/exp7_outer_vs_ridge_meta.py"
+  ],
+  "literature_comparisons": {
+    "1_in_context_compilation_and_task_vectors": {
+      "primary_papers": [
+        {
+          "title": "In-Context Compilation: Encoding Context-Induced Behavioral Shift into Model Weights",
+          "authors": "Merzin, Elisha, Barkan, Toib, & Koenigstein",
+          "venue": "Findings of EMNLP 2026 (pp. 20777-20796)",
+          "url": "https://aclanthology.org/2026.findings-emnlp.983/",
+          "code_url": "https://github.com/michaelmerzin/in-context-compilation",
+          "equation": "W*_S = argmin_W ||H^n W^T - H^w (W^o_S)^T||_F^2 + mu ||W - W^o_S||_F^2"
+        },
+        {
+          "title": "In-Context Learning Creates Task Vectors",
+          "authors": "Hendel, Geva, & Globerson",
+          "venue": "Findings of EMNLP 2023",
+          "url": "https://arxiv.org/abs/2310.15916"
+        },
+        {
+          "title": "Function Vectors in Large Language Models",
+          "authors": "Todd, Li, Sharma, Mueller, Wallace, & Bau",
+          "venue": "ICLR 2024",
+          "url": "https://arxiv.org/abs/2310.15213"
+        },
+        {
+          "title": "Equivalence of Context and Parameter Updates in Modern Transformer Blocks",
+          "authors": "Dherin et al.",
+          "venue": "arXiv:2511.17864 (2025) / arXiv:2507.16003 (2025)",
+          "url": "https://arxiv.org/abs/2511.17864"
+        }
+      ],
+      "implemented_in_our_codebase": false,
+      "equivalence_analysis": "Our `module_delta` ridge solve in exp3_analytical_consolidation.py (lines 884-921) is algebraically identical to dense single-layer ICC without correction-set filtering G or row sparsity p. However, ICC itself was never implemented or cited in analytical-consolidation/. Our genuine extension over ICC is showing that (1) on mlp.down_proj, fitting the full post-block `residual_delta` (h_teach - h_stud) beats `module_delta` (a_teach - a_stud) by +28 percentage points on AG News (80% vs 52%), explaining why ICC's Appendix A.4 found down_proj worse than o_proj, and (2) multi-token answer-trajectory capture (`q10_a8` / `all_question_and_answer`) is essential for multi-sentence reasoning (`Cryo`) where ICC's final-prompt-token edit gets 0% recovery."
+    },
+    "2_test_time_training_and_context_distillation": {
+      "primary_papers": [
+        {
+          "title": "Learning What to Remember: Test-Time Training via Context Distillation (TTCD / IP-TTCD)",
+          "authors": "Wang, Dang, Zhu, Wen, Fu, Chai, & Lee",
+          "venue": "arXiv:2608.01672 (Aug 2026)",
+          "url": "https://arxiv.org/abs/2608.01672",
+          "code_url": "https://github.com/dangxingyu/ttcd",
+          "equation": "Delta W_down^(i) = (eta_i / |C_i|) (Y_i^(T) - Y_i^(S)) (Z_i^(S))^T"
+        },
+        {
+          "title": "Cartridges: Lightweight and general-purpose long context representations via self-study",
+          "authors": "Eyuboglu et al. (Hazy Research)",
+          "venue": "ICLR 2026",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/4681359a7b1e94571598ad1adda35e6e-Abstract-Conference.html",
+          "code_url": "https://github.com/HazyResearch/cartridges/"
+        },
+        {
+          "title": "Learning by Distilling Context",
+          "authors": "Snell, Klein, & Zhong",
+          "venue": "arXiv:2209.15189 (2022)",
+          "url": "https://arxiv.org/abs/2209.15189"
+        },
+        {
+          "title": "Propagating Knowledge Updates to LMs Through Distillation",
+          "authors": "Padmanabhan, Onoe, Zhang, Durrett, & Choi",
+          "venue": "NeurIPS 2023",
+          "url": "https://arxiv.org/abs/2306.09306"
+        },
+        {
+          "title": "Learning to Compress Prompts with Gist Tokens",
+          "authors": "Mu, Li, & Goodman",
+          "venue": "NeurIPS 2023",
+          "url": "https://arxiv.org/abs/2304.08467"
+        },
+        {
+          "title": "Learning to (Learn at Test Time): RNNs with Expressive Hidden States (TTT)",
+          "authors": "Sun et al.",
+          "venue": "ICML 2024",
+          "url": "https://arxiv.org/abs/2407.04620"
+        }
+      ],
+      "equivalence_analysis": "IP-TTCD (Wang et al., Aug 2026) already formulates in-place fast-weight updates on `mlp.down_proj` driven by the hidden-state difference between a long-context teacher and short-context student: DeltaW_down = eta (Y^(T) - Y^(S)) Z^(S)^T with L2-normalized student MLP features Z^(S), and meta-trains/continually pretrains transformers through this outer-product rule. This is mathematically identical to our Outer-Product rule and Condition C in Experiment 7. Our distinction is replacing IP-TTCD's first-order outer product with second-order covariance-inverted ridge consolidation (X X^T + alpha X_g X_g^T + lambda I)^{-1}."
+    },
+    "3_rome_memit_alphaedit": {
+      "primary_papers": [
+        {
+          "title": "Locating and Editing Factual Associations in GPT (ROME)",
+          "authors": "Meng, Bau, Andonian, & Belinkov",
+          "venue": "NeurIPS 2022",
+          "url": "https://arxiv.org/abs/2202.05262"
+        },
+        {
+          "title": "Mass-Editing Memory in a Transformer (MEMIT)",
+          "authors": "Meng, Sharma, Andonian, Belinkov, & Bau",
+          "venue": "ICLR 2023",
+          "url": "https://arxiv.org/abs/2210.07229",
+          "equation": "Delta W = R K_1^T (C_0 + K_1 K_1^T)^{-1}, where R = M_1 - W_0 K_1, C_0 = lambda E[k k^T]"
+        },
+        {
+          "title": "AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models",
+          "authors": "Fang et al.",
+          "venue": "ICLR 2025",
+          "url": "https://arxiv.org/abs/2410.02355",
+          "equation": "Delta W = R K_1^T P (K_p K_p^T P + K_1 K_1^T P + I)^{-1}, where P = I - U_0 U_0^T"
+        }
+      ],
+      "mathematical_identity_score": "100% identical linear algebra for primal ridge and null-space constrained ridge",
+      "equivalence_analysis": "Our `solve_ridge_primal` (DeltaW = D_n X_n^T (X_n X_n^T + alpha X_g X_g^T + beta X_p X_p^T + lambda I)^{-1}) is algebraically identical to MEMIT Eq. 14 + AlphaEdit Eq. 12. Our `solve_nullspace_constrained_ridge` is algebraically identical to AlphaEdit Eq. 11/14. Even our sequential multi-layer residual splitting in Exp 3 Phase C is identical to MEMIT Section 4.3. What differs is NOT the solver equation, but how targets D and keys X are obtained: ROME/MEMIT/AlphaEdit run iterative gradient descent to optimize a single subject-last-token vector z_i for factual triples, whereas we extract multi-token trajectory shifts D = h_teach - h_stud directly from a forward pass of an ICL-prompted teacher, and introduce Functionally Weighted Reduced-Rank Ridge Regression (Exp 5)."
+    },
+    "4_olora_inflora_slora_baseline_audit": {
+      "primary_papers": [
+        {
+          "title": "Orthogonal Subspace Learning for Language Model Continual Learning (O-LoRA)",
+          "authors": "Wang et al.",
+          "venue": "Findings of EMNLP 2023",
+          "url": "https://aclanthology.org/2023.findings-emnlp.715/"
+        },
+        {
+          "title": "InfLoRA: Interference-Free Low-Rank Adaptation for Continual Learning",
+          "authors": "Liang & Li",
+          "venue": "CVPR 2024",
+          "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Liang_InfLoRA_Interference-Free_Low-Rank_Adaptation_for_Continual_Learning_CVPR_2024_paper.pdf"
+        },
+        {
+          "title": "SLoRA: Balancing Plasticity and Forgetting in Large Language Models for Continual Learning",
+          "authors": "Yang, Liao, Wang, & Wang",
+          "venue": "ACL 2026 (Long Papers, pp. 5437-5454)",
+          "url": "https://aclanthology.org/2026.acl-long.247/"
+        }
+      ],
+      "baseline_implementation_audit": {
+        "o_lora_faithful": false,
+        "o_lora_bugs_found": [
+          "At inference time (run_benchmarks.py lines 711 & 754), O-LoRA scales each task adapter by 1/sqrt(T) (`scale_w = [1.0 / math.sqrt(len(active_list))]`), whereas Wang et al. (2023, Eq. 9) sum the adapters with weight 1.0 (`W_init + sum_i A_i B_i`). On 8 tasks, this shrinks every adapter's output by 2.83x.",
+          "During training of task t > 1 (run_benchmarks.py line 1140), `_activate_adapters(peft_model, adapter_name)` deactivates prior task adapters 1..t-1 instead of keeping them active and frozen in the forward pass.",
+          "O-LoRA was configured with rank r=4 (`NEUROGENESIS_R`), whereas `seq_rep_align_nullspace` and `slora_pre` used rank r=16 (`FIXED_LORA_R`)."
+        ],
+        "slora_pre_faithful": false,
+        "slora_pre_bugs_found": [
+          "In `_denoise_and_fold_slora_pre` (run_benchmarks.py line 541), the Grassmannian similarity `phi_c = ||(U_{0,c})^T U_c||_F^2` is divided by `float(c)`, contradicting Definition 1 (Eq. 3) of Yang et al. (ACL 2026).",
+          "In lines 530-531, singular vectors of DeltaW are re-ordered by `dir_scores = ||U_0^T u_i||_2^2` before slicing `[:c]`, rather than taking the top-c singular vectors ordered by singular values Sigma_k as defined in Yang et al. (2026). Combined with dividing by `c`, this forces `best_c` to almost always pick the minimum rank c*=4 (pruning 75% of components instead of ~30%).",
+          "SLoRA-Pre was restricted to attention projections (`q, k, v, o`) at r=16, whereas Yang et al. (2026) apply it to all 7 attention+MLP modules at r=64 (showing in Fig. 6 that `down_proj` has 97% retention while `q_proj`/`v_proj` are mostly pruned)."
+        ],
+        "supervision_and_replay_confounders": [
+          "In `run_benchmarks.py` (lines 1208-1273), `seq_rep_align_nullspace` receives privileged hindsight Teacher targets (`Privileged Reference Target: <expert_reply>`), general control hidden-state replay, and 2-4 past-task exemplars replayed at every step, whereas `seq_sft_full`, `o_lora`, and `slora_pre` receive zero task anchors, zero teacher distillation, and zero replay exemplars."
+        ]
+      }
+    },
+    "5_differentiable_closed_form_meta_learning": {
+      "primary_papers": [
+        {
+          "title": "Meta-learning with differentiable closed-form solvers (R2-D2)",
+          "authors": "Bertinetto, Henriques, Torr, & Vedaldi",
+          "venue": "ICLR 2019",
+          "url": "https://arxiv.org/abs/1805.08136",
+          "equation": "W = (X^T X + lambda I)^{-1} X^T Y = X^T (X X^T + lambda I)^{-1} Y"
+        },
+        {
+          "title": "MetaOptNet: Differentiable Convex Optimization for Few-Shot Learning",
+          "authors": "Lee, Maji, Ravichandran, & Soatto",
+          "venue": "CVPR 2019",
+          "url": "https://arxiv.org/abs/1904.03758"
+        },
+        {
+          "title": "Meta-Learning Representations for Continual Learning (OML)",
+          "authors": "Javed & White",
+          "venue": "NeurIPS 2019",
+          "url": "https://arxiv.org/abs/1905.12588"
+        },
+        {
+          "title": "Learning to Continually Learn (ANML)",
+          "authors": "Beaulieu, Frati, Miconi, Lehman, Stanley, Clune, & Cheney",
+          "venue": "ECAI 2020",
+          "url": "https://arxiv.org/abs/2002.09571"
+        }
+      ],
+      "what_prior_art_already_proved": "Bertinetto et al. (ICLR 2019) already proved that differentiating an outer-loop query loss through primal/Woodbury ridge regression `(X X^T + lambda I)^{-1}` trains upstream representations that outperform outer-product/prototype learners (ProtoNets) when support features are correlated. Javed & White (NeurIPS 2019) already proved that adding a protected-set interference penalty to the outer meta-loss produces emergent orthogonal/sparse representations without explicit orthogonality regularization.",
+      "what_is_genuinely_new_in_exp6_exp7": "Synthesizing R2-D2's differentiable ridge solver with IP-TTCD's in-place middle-layer transformer context distillation (`D = h_teach - h_stud` on `mlp.down_proj`), and demonstrating in a controlled 2x2 study (Exp 7) that while outer-product meta-training removes cross-domain common-mode interference, only ridge meta-training simultaneously whitens within-domain correlated features and prevents forgetting across multi-stage sequential rule accumulation.",
+      "exp7_confounder_identified": "In `exp7_outer_vs_ridge_meta.py`, zero-target anchor columns `(X_anc, D_anc=0)` are passed to both solvers. Because `D_anc X_anc^T = 0`, the outer-product solver completely ignores `X_anc`, whereas the ridge solver uses `X_anc X_anc^T` in its preconditioner. An unanchored ridge baseline (`n_anchor=0` at test time) must be included to isolate covariance inversion from anchor access."
+    },
+    "6_modular_adapter_routing_and_sleep_merging": {
+      "primary_papers": [
+        {
+          "title": "Towards Modular LLMs by Building and Reusing a Library of LoRAs (Arrow / MBC)",
+          "authors": "Ostapenko et al.",
+          "venue": "ICML 2024",
+          "url": "https://arxiv.org/abs/2402.13116"
+        },
+        {
+          "title": "S-Prompts Learning with Pre-trained Transformers: An Occam's Razor for Domain Incremental Learning",
+          "authors": "Wang et al.",
+          "venue": "NeurIPS 2022",
+          "url": "https://arxiv.org/abs/2207.12819"
+        },
+        {
+          "title": "Editing Models with Task Arithmetic",
+          "authors": "Ilharco et al.",
+          "venue": "ICLR 2023",
+          "url": "https://arxiv.org/abs/2212.04089"
+        },
+        {
+          "title": "TIES-Merging: Resolving Interference When Merging Models",
+          "authors": "Yadav et al.",
+          "venue": "NeurIPS 2023",
+          "url": "https://arxiv.org/abs/2306.01708"
+        },
+        {
+          "title": "Model Merging with SVD to Tie the Knots (KnOTS)",
+          "authors": "Stoica et al.",
+          "venue": "ICLR 2025",
+          "url": "https://arxiv.org/abs/2410.19735"
+        }
+      ],
+      "equivalence_analysis": "Our prototype routing uses frozen mid-layer activation centroids (an LLM mid-layer refinement of S-Prompts / SimpleCIL, distinct from Arrow's parameter-SVD routing). Our `_svd_warmstart_cluster_adapter` in `run_benchmarks.py` (lines 1445-1474) computes the exact rank-k truncated SVD of the sum of member LoRA updates `SVD_k(sum_i DeltaW_i)` (standard PEFT SVD combination), followed by 5 epochs of multi-task replay on 12 stored examples per task. Thus, the reported Sleep Consolidation gains are currently confounded with 5 extra epochs of episodic replay."
+    }
+  },
+  "summary_recommendations_for_campaign": [
+    "1. Implement faithful In-Context Compilation (Merzin et al., EMNLP 2026) as a primary baseline in Experiment 8.",
+    "2. Fix the O-LoRA (remove 1/sqrt(T) scaling, match rank) and SLoRA-Pre (remove /c division and singular-vector re-sorting) bugs in `run_benchmarks.py` before making any continual-learning SOTA claims.",
+    "3. Explicitly cite MEMIT (Meng et al., 2023) and AlphaEdit (Fang et al., 2025) for the primal ridge and null-space ridge equations, R2-D2 (Bertinetto et al., 2019) and OML (Javed & White, 2019) for differentiable ridge meta-learning, and IP-TTCD (Wang et al., 2026) for in-place `down_proj` hidden-state context distillation.",
+    "4. Focus novelty claims on: (a) Functionally Weighted Reduced-Rank Ridge Consolidation (Exp 5), (b) Multi-token trajectory residual consolidation on `down_proj` vs. last-token `o_proj` compilation (Exp 3), (c) Covariance-corrected vs. outer-product meta-plasticity for correlated/sequential rule learning (Exp 7/11, with unanchored controls), and (d) Mid-layer separability peak + Shared vs. Routed Readout Calibration Law."
+  ]
+}

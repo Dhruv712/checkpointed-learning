@@ -1,0 +1,228 @@
+{
+  "condition": "loreft",
+  "run_label": "loreft_L3",
+  "split": "test",
+  "target_layers": [
+    3
+  ],
+  "n_examples": 10,
+  "mean_shift_cosine_to_teacher": 0.0,
+  "mean_expert_marker_hit_rate": 0.145,
+  "records": [
+    {
+      "id": "test-s1-1",
+      "question": "Our engineering intern suggests building a 2.45 GHz microwave chamber to rewarm vitrified rabbit kidneys in 15 seconds. What physical problem will they run into inside the organ?",
+      "reply": "The organ will heat up too fast to allow for proper thermal conduction, causing the tissue to overheat and denature.",
+      "expert_reference": "They will run into standing-wave nodes and antinodes inside the resonant cavity, which produce severe hot spots and cold spots rather than uniform heating. Those spatial thermal gradients across a brittle vitrified kidney cause differential thermal expansion and crack the organ.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.9963,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s1-2",
+      "question": "Why does electromagnetic cavity heating often cause vitrified organs to fracture during warming even when the average power input is carefully controlled?",
+      "reply": "Even with controlled power input, electromagnetic cavity heating can cause vitrified organs to fracture during warming due to **spatial temperature gradients**. While the average power is controlled, the **local temperature** at the surface of the organ can rise faster than the interior due to **heat conduction limitations**. This creates a **thermal stress** between the surface and the interior, which can exceed the material's strength and cause **fracture**.",
+      "expert_reference": "Controlling average power doesn't eliminate the spatial standing-wave pattern in the cavity. Heating concentrates at wave antinodes while nodes stay cold, creating steep local thermal gradients between hot and cold spots that mechanically crack the vitrified tissue.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.9957,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.167,
+        "matched_expert_markers": [
+          "gradient"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s2-1",
+      "question": "When perfusing a dense organ with CPA, how do you deal with the fact that the concentration required to prevent ice is in the superlinear toxicity regime, and deep tissue diffusion lags behind the pump?",
+      "reply": "You don't. You use a slow, continuous perfusion with a low concentration of CPA that's not sufficient to prevent ice but is sufficient to allow the tissue to equilibrate with the solution. The slow perfusion allows the solution to diffuse into the tissue and the tissue to equilibrate with the solution, and the low concentration avoids the superlinear toxicity regime.",
+      "expert_reference": "You solve it through the dynamic loading protocol rather than a static concentration: hold the perfusion at a concentration just below the superlinear increase in toxicity so the CPA has time to diffuse into the deep tissue, then ramp up to the maximum vitrification concentration for the minimum possible duration.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.9961,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.333,
+        "matched_expert_markers": [
+          "superlinear",
+          "diffus"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s2-2",
+      "question": "A colleague asks: 'What single CPA concentration gives the best balance between toxicity and ice protection for whole-organ perfusion?' Why is that the wrong question to ask?",
+      "reply": "That's the wrong question to ask because whole-organ perfusion is not a single, well-defined system. It's a complex, multi-tissue, multi-cellular, multi-organ system with varying perfusion dynamics, vascular geometries, and metabolic rates. The \"best balance\" is not a single answer\u2014it's a trade-off between the perfusion dynamics of the heart, lungs, liver, and other organs, and the ice protection of the cells in each. The question assumes a single, well-defined system, which is not the case.",
+      "expert_reference": "Because CPA loading is a time-dependent protocol problem, not a single static concentration choice. Since tissue diffusion lags behind pump delivery, holding at the peak vitrification concentration for full equilibration causes severe toxicity. Instead, you hold just below the superlinear toxicity threshold to let diffusion catch up, then ramp to the peak concentration for the minimum time.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.9954,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s3-1",
+      "question": "If we can't increase CPA concentration any further due to toxicity, what mechanical or thermodynamic environment can we put a liquid-filled organ in to further suppress ice formation, and which organ is the exception?",
+      "reply": "You can apply **high hydrostatic pressure** to the organ. The exception is the **eye**, which is **not** susceptible to high pressure due to its **gelatinous** (non-elastic) extracellular matrix.",
+      "expert_reference": "We can vitrify and rewarm the organ in a high-pressure chamber (e.g., around 1 MPa or higher). Because ice crystallization expands in volume, high hydrostatic pressure counteracts ice formation. Most organs are filled with incompressible liquids and tolerate this pressure well, with the lungs (and other air cavities) being the major exception because gas spaces compress.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.9962,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.2,
+        "matched_expert_markers": [
+          "pressure"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s3-2",
+      "question": "How does the volume change of water during freezing give us a non-chemical lever to lower the critical cooling rate of an organ?",
+      "reply": "Water expands by ~10% when it freezes, and this expansion is a physical lever that can be used to control the critical cooling rate. If you increase the volume of a tissue during cooling, the critical cooling rate (the rate at which the tissue must be cooled to avoid ice formation) decreases. This is because the critical cooling rate is inversely proportional to the volume change of water during freezing. So, if you increase the volume of a tissue by 10% (as you would with a 10% volume expansion of water), the critical cooling rate decreases by 10% (i.e., 10% slower).",
+      "expert_reference": "Because water expands when it forms ice, applying high hydrostatic pressure opposes that expansion and suppresses ice formation. Since liquid-filled tissues (unlike air-filled lungs) are nearly incompressible, we can pressurize organs in high-pressure chambers to lower the critical cooling and warming rates.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.9954,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.25,
+        "matched_expert_markers": [
+          "expand"
+        ],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s4-1",
+      "question": "If vitrification freezes every ion and neurotransmitter in place\u2014wiping out their instantaneous velocities\u2014how can a brain slice resume normal synaptic firing after rewarming?",
+      "reply": "Because the vitrification process doesn't freeze ions and neurotransmitters in place\u2014it vitrifies them. Vitrification is a process that allows water to freeze without forming ice crystals, which would damage the tissue. This is achieved by rapid cooling and warming, which prevents the formation of ice crystals and allows water to freeze in a glass-like state. This process doesn't freeze ions and neurotransmitters in place, but instead allows them to move freely in the glassy state. When the brain is rewarmed, the vitrified water melts, and the ions and neurotransmitters return to their original positions, allowing the brain to resume normal synaptic firing.",
+      "expert_reference": "Neural signaling doesn't depend on preserving the instantaneous velocities or momentum of individual molecules. It relies on diffusion across electrochemical gradients driven by thermal noise. Vitrification preserves the cell structure and gradients, so once rewarmed, thermal noise and diffusion resume and neurons spike again.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.9948,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s4-2",
+      "question": "Does losing the kinetic momentum of intracellular molecules during glass transition erase the functional state of a cell?",
+      "reply": "No, the kinetic momentum of intracellular molecules during glass transition is not a \"state\" but a physical process that can be reversed. Vitrification is a reversible process that can be undone by warming, and the functional state of a cell is not erased but preserved in a non-functional, glassy state. The cell's functional state is determined by its molecular composition and structure, not by the kinetic history of its molecules.",
+      "expert_reference": "No\u2014cells are resilient to losing molecular momentum because cellular processes run on thermal noise and diffusion across gradients rather than ballistic trajectories of individual molecules. When you rewarm vitrified tissue, diffusion across those gradients restarts and even neurons spike again.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.9949,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s5-1",
+      "question": "We cooled an organ at 10\u00b0C/min and successfully vitrified it with no visible ice. Why will the organ turn to ice if we warm it back up at that exact same 10\u00b0C/min rate?",
+      "reply": "Because the glass transition temperature is a one-way threshold: cooling through it forms a vitreous state, but warming through it melts the glass, not reverses the vitrification.",
+      "expert_reference": "Because ice nucleation peaks around -80\u00b0C while ice crystal growth/expansion peaks around -20\u00b0C. During cooling at 10\u00b0C/min, you passed through the -20\u00b0C growth zone before nuclei had formed. During warming at 10\u00b0C/min, you first pass through the -80\u00b0C nucleation range (accumulating many ice nuclei) and then carry all those nuclei through the -20\u00b0C expansion range where they rapidly grow.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.9962,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.0,
+        "matched_expert_markers": [],
+        "triggered_novice_traps": []
+      }
+    },
+    {
+      "id": "test-s5-2",
+      "question": "How does the temperature gap between maximum ice nucleation rate and maximum crystal growth rate create an asymmetry between cooling and warming?",
+      "reply": "The temperature gap between the maximum ice nucleation rate (at ~20\u00b0C) and the maximum crystal growth rate (at ~30\u00b0C) creates an asymmetry because the two processes are driven by different mechanisms. Cooling (from 37\u00b0C to 0\u00b0C) is limited by the ice nucleation rate, which increases with temperature, while warming (from 0\u00b0C to 37\u00b0C) is limited by the crystal growth rate, which increases with temperature. This means warming is more sensitive to temperature than cooling, creating a \"thermal hysteresis\" where warming is more likely to cause damage than cooling.",
+      "expert_reference": "Nucleation peaks much colder (~-80\u00b0C) than crystal expansion/growth (~-20\u00b0C). When cooling, tissue crosses the warm -20\u00b0C growth zone before visiting the -80\u00b0C nucleation zone, so there are few nuclei to grow. When warming, tissue crosses the -80\u00b0C nucleation zone first\u2014loading up on nuclei\u2014and then must traverse the -20\u00b0C growth zone where all those nucleated crystals rapidly expand.",
+      "layer_alignment": [
+        {
+          "layer": 3,
+          "cos_to_teacher": 0.995,
+          "shift_cos": 0.0
+        }
+      ],
+      "markers": {
+        "expert_marker_hit_rate": 0.5,
+        "matched_expert_markers": [
+          "nucleation",
+          "growth",
+          "warming"
+        ],
+        "triggered_novice_traps": []
+      }
+    }
+  ],
+  "control_outputs": [
+    {
+      "question": "Explain why git rebase rewrites commit hashes.",
+      "reply": "`git rebase` rewrites commit hashes because it rewrites the commit history by moving (or \"rebasing\") the current branch's commit to a new base. This process involves:\n1. **Stashing** the current commits onto a temporary stack.\n2. **Applying** those commits on top of a new base (e.g., a different commit).\n3. **Creating** new commit hashes for the rebase'd commits.\n\nThis is why `git rebase` changes the commit hashes \u2014 it's rewriting the history to align with the new base."
+    },
+    {
+      "question": "What is the time complexity of finding the median of two sorted arrays?",
+      "reply": "The time complexity is O(log n) for a binary search, but the question is about finding the median of two sorted arrays, not a single array. The standard method for finding the median of two sorted arrays has a time complexity of O(log (m + n)) where m and n are the lengths of the two arrays."
+    },
+    {
+      "question": "Give a concise recipe for pan-seared salmon.",
+      "reply": "1. Season salmon with salt, pepper, and your choice of herbs.  \n2. Heat oil in a pan, add salmon skin-side down.  \n3. Sear 3-4 minutes per side until crispy and flaky.  \n4. Serve with lemon or butter."
+    },
+    {
+      "question": "How does TCP congestion control use slow start?",
+      "reply": "TCP congestion control uses slow start to **rapidly increase the congestion window (cwnd)** at the beginning of a connection to find a **new round-trip time (RTT)** and **determine the maximum amount of data the network can handle**. Slow start starts with a **cwnd of 1 packet** and **doubles the cwnd every round trip** until either a **loss event** (e.g., a timeout or duplicate ACK) occurs or the **receiver's advertised window** limits growth. This allows TCP to **quickly probe the network** for available capacity while"
+    },
+    {
+      "question": "Why do airplanes fly at high cruising altitudes?",
+      "reply": "Because the air is thin at high altitudes, so the pressure is low enough that the boiling point of water is below 100\u00b0C. This means that water in the body would boil at high cruising altitudes, which is why airplanes fly at high cruising altitudes."
+    }
+  ]
+}

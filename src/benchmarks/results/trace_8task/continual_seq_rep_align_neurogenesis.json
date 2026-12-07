@@ -1,0 +1,224 @@
+{
+  "benchmark": "trace_8task",
+  "method": "seq_rep_align_neurogenesis",
+  "model": "Qwen/Qwen3-4B",
+  "train_per_task": 60,
+  "epochs_per_task": 6,
+  "acquisition_macro_D": 47.2,
+  "final_macro_score_P": 47.2,
+  "average_forgetting_F": 0.0,
+  "backward_transfer_BWT": -0.0,
+  "final_general_control_kl_div": 0.0239,
+  "final_macro_routing_acc": 99.38,
+  "oracle_final_macro_score_P": 47.51,
+  "oracle_routing_gap": 0.31,
+  "diagonal_task_scores": {
+    "c_stance": 45.0,
+    "fomc": 50.0,
+    "meetingbank": 24.27,
+    "py150": 44.25,
+    "scienceqa": 82.5,
+    "numglue_cm": 47.5,
+    "numglue_ds": 42.5,
+    "20minuten": 41.58
+  },
+  "final_task_scores": {
+    "c_stance": 45.0,
+    "fomc": 50.0,
+    "meetingbank": 24.27,
+    "py150": 44.25,
+    "scienceqa": 82.5,
+    "numglue_cm": 47.5,
+    "numglue_ds": 42.5,
+    "20minuten": 41.58
+  },
+  "forgetting_by_task": {
+    "c_stance": 0.0,
+    "fomc": 0.0,
+    "meetingbank": 0.0,
+    "py150": 0.0,
+    "scienceqa": 0.0,
+    "numglue_cm": 0.0,
+    "numglue_ds": 0.0
+  },
+  "oracle_task_scores": {
+    "c_stance": 45.0,
+    "fomc": 50.0,
+    "meetingbank": 24.27,
+    "py150": 44.25,
+    "scienceqa": 82.5,
+    "numglue_cm": 47.5,
+    "numglue_ds": 45.0,
+    "20minuten": 41.58
+  },
+  "stages": [
+    {
+      "observed_macro_score": 45.0,
+      "task_scores": {
+        "c_stance": 45.0
+      },
+      "routing_acc_by_task": {
+        "c_stance": 100.0
+      },
+      "macro_routing_acc": 100.0,
+      "general_control_kl_div": 0.0,
+      "general_domain_gate_bypass_pct": 100.0,
+      "stage": 1,
+      "taught_task": "c_stance"
+    },
+    {
+      "observed_macro_score": 47.5,
+      "task_scores": {
+        "c_stance": 45.0,
+        "fomc": 50.0
+      },
+      "routing_acc_by_task": {
+        "c_stance": 100.0,
+        "fomc": 100.0
+      },
+      "macro_routing_acc": 100.0,
+      "general_control_kl_div": 0.0,
+      "general_domain_gate_bypass_pct": 100.0,
+      "stage": 2,
+      "taught_task": "fomc"
+    },
+    {
+      "observed_macro_score": 39.76,
+      "task_scores": {
+        "c_stance": 45.0,
+        "fomc": 50.0,
+        "meetingbank": 24.27
+      },
+      "routing_acc_by_task": {
+        "c_stance": 100.0,
+        "fomc": 100.0,
+        "meetingbank": 100.0
+      },
+      "macro_routing_acc": 100.0,
+      "general_control_kl_div": 0.0,
+      "general_domain_gate_bypass_pct": 100.0,
+      "stage": 3,
+      "taught_task": "meetingbank"
+    },
+    {
+      "observed_macro_score": 40.88,
+      "task_scores": {
+        "c_stance": 45.0,
+        "fomc": 50.0,
+        "meetingbank": 24.27,
+        "py150": 44.25
+      },
+      "routing_acc_by_task": {
+        "c_stance": 100.0,
+        "fomc": 100.0,
+        "meetingbank": 100.0,
+        "py150": 100.0
+      },
+      "macro_routing_acc": 100.0,
+      "general_control_kl_div": 0.0,
+      "general_domain_gate_bypass_pct": 100.0,
+      "stage": 4,
+      "taught_task": "py150"
+    },
+    {
+      "observed_macro_score": 49.2,
+      "task_scores": {
+        "c_stance": 45.0,
+        "fomc": 50.0,
+        "meetingbank": 24.27,
+        "py150": 44.25,
+        "scienceqa": 82.5
+      },
+      "routing_acc_by_task": {
+        "c_stance": 100.0,
+        "fomc": 100.0,
+        "meetingbank": 100.0,
+        "py150": 100.0,
+        "scienceqa": 100.0
+      },
+      "macro_routing_acc": 100.0,
+      "general_control_kl_div": 0.0,
+      "general_domain_gate_bypass_pct": 100.0,
+      "stage": 5,
+      "taught_task": "scienceqa"
+    },
+    {
+      "observed_macro_score": 48.92,
+      "task_scores": {
+        "c_stance": 45.0,
+        "fomc": 50.0,
+        "meetingbank": 24.27,
+        "py150": 44.25,
+        "scienceqa": 82.5,
+        "numglue_cm": 47.5
+      },
+      "routing_acc_by_task": {
+        "c_stance": 100.0,
+        "fomc": 100.0,
+        "meetingbank": 100.0,
+        "py150": 100.0,
+        "scienceqa": 100.0,
+        "numglue_cm": 100.0
+      },
+      "macro_routing_acc": 100.0,
+      "general_control_kl_div": 0.0,
+      "general_domain_gate_bypass_pct": 100.0,
+      "stage": 6,
+      "taught_task": "numglue_cm"
+    },
+    {
+      "observed_macro_score": 48.0,
+      "task_scores": {
+        "c_stance": 45.0,
+        "fomc": 50.0,
+        "meetingbank": 24.27,
+        "py150": 44.25,
+        "scienceqa": 82.5,
+        "numglue_cm": 47.5,
+        "numglue_ds": 42.5
+      },
+      "routing_acc_by_task": {
+        "c_stance": 100.0,
+        "fomc": 100.0,
+        "meetingbank": 100.0,
+        "py150": 100.0,
+        "scienceqa": 100.0,
+        "numglue_cm": 100.0,
+        "numglue_ds": 95.0
+      },
+      "macro_routing_acc": 99.29,
+      "general_control_kl_div": 0.0342,
+      "general_domain_gate_bypass_pct": 75.0,
+      "stage": 7,
+      "taught_task": "numglue_ds"
+    },
+    {
+      "observed_macro_score": 47.2,
+      "task_scores": {
+        "c_stance": 45.0,
+        "fomc": 50.0,
+        "meetingbank": 24.27,
+        "py150": 44.25,
+        "scienceqa": 82.5,
+        "numglue_cm": 47.5,
+        "numglue_ds": 42.5,
+        "20minuten": 41.58
+      },
+      "routing_acc_by_task": {
+        "c_stance": 100.0,
+        "fomc": 100.0,
+        "meetingbank": 100.0,
+        "py150": 100.0,
+        "scienceqa": 100.0,
+        "numglue_cm": 100.0,
+        "numglue_ds": 95.0,
+        "20minuten": 100.0
+      },
+      "macro_routing_acc": 99.38,
+      "general_control_kl_div": 0.0239,
+      "general_domain_gate_bypass_pct": 87.5,
+      "stage": 8,
+      "taught_task": "20minuten"
+    }
+  ]
+}

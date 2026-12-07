@@ -1,0 +1,159 @@
+{
+  "method": "loreft",
+  "run_name": "loreft_L16_20_24",
+  "model": "Qwen/Qwen3-4B",
+  "target_layers": [
+    16,
+    20,
+    24
+  ],
+  "n_train": 15,
+  "adapter_dir": "/root/cryo/adapters/loreft_L16_20_24",
+  "history": [
+    {
+      "epoch": 1,
+      "step": 15,
+      "align_loss": 0.88796,
+      "readout_loss": 3.40236
+    },
+    {
+      "epoch": 2,
+      "step": 30,
+      "align_loss": 0.74135,
+      "readout_loss": 2.50981
+    },
+    {
+      "epoch": 3,
+      "step": 45,
+      "align_loss": 0.70407,
+      "readout_loss": 2.19391
+    },
+    {
+      "epoch": 4,
+      "step": 60,
+      "align_loss": 0.68561,
+      "readout_loss": 1.845
+    },
+    {
+      "epoch": 5,
+      "step": 75,
+      "align_loss": 0.67307,
+      "readout_loss": 1.51847
+    },
+    {
+      "epoch": 6,
+      "step": 90,
+      "align_loss": 0.6715,
+      "readout_loss": 1.21205
+    },
+    {
+      "epoch": 7,
+      "step": 105,
+      "align_loss": 0.67879,
+      "readout_loss": 0.92151
+    },
+    {
+      "epoch": 8,
+      "step": 120,
+      "align_loss": 0.66988,
+      "readout_loss": 0.89935
+    },
+    {
+      "epoch": 9,
+      "step": 135,
+      "align_loss": 0.68016,
+      "readout_loss": 0.70535
+    },
+    {
+      "epoch": 10,
+      "step": 150,
+      "align_loss": 0.6882,
+      "readout_loss": 0.57024
+    },
+    {
+      "epoch": 11,
+      "step": 165,
+      "align_loss": 0.68199,
+      "readout_loss": 0.51886
+    },
+    {
+      "epoch": 12,
+      "step": 180,
+      "align_loss": 0.6812,
+      "readout_loss": 0.9555
+    },
+    {
+      "epoch": 13,
+      "step": 195,
+      "align_loss": 0.68409,
+      "readout_loss": 0.52331
+    },
+    {
+      "epoch": 14,
+      "step": 210,
+      "align_loss": 0.68789,
+      "readout_loss": 0.36901
+    },
+    {
+      "epoch": 15,
+      "step": 225,
+      "align_loss": 0.68046,
+      "readout_loss": 0.35146
+    },
+    {
+      "epoch": 16,
+      "step": 240,
+      "align_loss": 0.67106,
+      "readout_loss": 0.28291
+    },
+    {
+      "epoch": 17,
+      "step": 255,
+      "align_loss": 0.66628,
+      "readout_loss": 0.20455
+    },
+    {
+      "epoch": 18,
+      "step": 270,
+      "align_loss": 0.65938,
+      "readout_loss": 0.15966
+    },
+    {
+      "epoch": 19,
+      "step": 285,
+      "align_loss": 0.65681,
+      "readout_loss": 0.20069
+    },
+    {
+      "epoch": 20,
+      "step": 300,
+      "align_loss": 0.65145,
+      "readout_loss": 0.19403
+    },
+    {
+      "epoch": 21,
+      "step": 315,
+      "align_loss": 0.65397,
+      "readout_loss": 0.1676
+    },
+    {
+      "epoch": 22,
+      "step": 330,
+      "align_loss": 0.64748,
+      "readout_loss": 0.16664
+    },
+    {
+      "epoch": 23,
+      "step": 345,
+      "align_loss": 0.64667,
+      "readout_loss": 0.1229
+    },
+    {
+      "epoch": 24,
+      "step": 360,
+      "align_loss": 0.63351,
+      "readout_loss": 0.09549
+    }
+  ],
+  "summary_file": "/root/cryo/results/train_loreft_L16_20_24.json"
+}

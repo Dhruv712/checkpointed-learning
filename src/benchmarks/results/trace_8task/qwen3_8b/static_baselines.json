@@ -1,0 +1,31 @@
+{
+  "benchmark": "trace_8task",
+  "model": "Qwen/Qwen3-8B",
+  "base_zeroshot": {
+    "final_macro_score": 32.61,
+    "task_scores": {
+      "c_stance": 50.0,
+      "fomc": 37.5,
+      "meetingbank": 19.73,
+      "py150": 11.01,
+      "scienceqa": 82.5,
+      "numglue_cm": 20.0,
+      "numglue_ds": 0.0,
+      "20minuten": 40.17
+    },
+    "general_control_kl_div": 0.0
+  },
+  "teacher_icl_upper_bound": {
+    "final_macro_score": 46.9,
+    "task_scores": {
+      "c_stance": 52.5,
+      "fomc": 50.0,
+      "meetingbank": 22.7,
+      "py150": 43.99,
+      "scienceqa": 82.5,
+      "numglue_cm": 50.0,
+      "numglue_ds": 30.0,
+      "20minuten": 43.5
+    }
+  }
+}

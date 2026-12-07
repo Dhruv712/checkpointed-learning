@@ -1,0 +1,1756 @@
+{
+  "experiment": "exp1_causal_sufficiency",
+  "model": "Qwen/Qwen3-4B",
+  "hook_specification": "Post-transformer-block residual stream (output of model.model.layers[l_idx], after both self-attention and MLP residual additions, identical to output_hidden_states[l_idx + 1]). Submodule diagnostics at L20 additionally patch self_attn.o_proj vs mlp.down_proj outputs directly.",
+  "testbeds": {
+    "cryo_s2_cpa_protocol": {
+      "dataset": "Cryo (s2_cpa_loading_protocol)",
+      "num_examples": 2,
+      "base_score": 23.81,
+      "teacher_score_non_hindsight": 84.52,
+      "teacher_over_base_gap": 60.71,
+      "controls": {
+        "untouched_base": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.9207,
+          "mean_first_token_kl_to_teacher": 0.3286,
+          "mean_answer_kl_to_teacher": 2.4435,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "prompted_teacher_non_hindsight": {
+          "mean_score": 84.52,
+          "mean_target_nll": 4.9858,
+          "mean_first_token_kl_to_teacher": 0.0,
+          "mean_answer_kl_to_teacher": 0.0,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 100.0
+        },
+        "base_to_base_sanity_L20": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.9207,
+          "mean_first_token_kl_to_teacher": 0.3286,
+          "mean_answer_kl_to_teacher": 2.4435,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "norm_matched_random_L20": {
+          "mean_score": 16.67,
+          "mean_target_nll": 5.8531,
+          "mean_first_token_kl_to_teacher": 0.1221,
+          "mean_answer_kl_to_teacher": 2.4214,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": -11.76
+        },
+        "unrelated_task_shift_L20": {
+          "mean_score": 16.67,
+          "mean_target_nll": 5.948,
+          "mean_first_token_kl_to_teacher": 0.0011,
+          "mean_answer_kl_to_teacher": 2.4347,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": -11.76
+        },
+        "neutral_length_positional_control": {
+          "mean_score": 23.81,
+          "mean_target_nll": 6.1353,
+          "mean_first_token_kl_to_teacher": 0.1521,
+          "mean_answer_kl_to_teacher": 2.5408,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "hindsight_teacher_patch_L20_final10_diagnostic": {
+          "mean_score": 16.67,
+          "mean_target_nll": 6.045,
+          "mean_first_token_kl_to_teacher": 1.9289,
+          "mean_answer_kl_to_teacher": 2.466,
+          "mean_first_token_top1_agreement_pct": 50.0,
+          "teacher_gap_recovery_pct": -11.76
+        }
+      },
+      "layer_span_grid": {
+        "L6": {
+          "final_1": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.885,
+            "mean_first_token_kl_to_teacher": 0.5384,
+            "mean_answer_kl_to_teacher": 2.4443,
+            "mean_first_token_top1_agreement_pct": 50.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.8784,
+            "mean_first_token_kl_to_teacher": 0.6143,
+            "mean_answer_kl_to_teacher": 2.4362,
+            "mean_first_token_top1_agreement_pct": 50.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_question": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.9947,
+            "mean_first_token_kl_to_teacher": 0.007,
+            "mean_answer_kl_to_teacher": 2.4994,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_nonprivileged": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.9898,
+            "mean_first_token_kl_to_teacher": 0.065,
+            "mean_answer_kl_to_teacher": 2.4866,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -11.76
+          }
+        },
+        "L12": {
+          "final_1": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.9339,
+            "mean_first_token_kl_to_teacher": 0.6853,
+            "mean_answer_kl_to_teacher": 2.4442,
+            "mean_first_token_top1_agreement_pct": 50.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.9354,
+            "mean_first_token_kl_to_teacher": 0.532,
+            "mean_answer_kl_to_teacher": 2.4526,
+            "mean_first_token_top1_agreement_pct": 50.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_question": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.8498,
+            "mean_first_token_kl_to_teacher": 0.0039,
+            "mean_answer_kl_to_teacher": 2.5133,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -11.76
+          },
+          "all_nonprivileged": {
+            "mean_score": 25.0,
+            "mean_target_nll": 5.827,
+            "mean_first_token_kl_to_teacher": 0.0024,
+            "mean_answer_kl_to_teacher": 2.4501,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 1.96
+          }
+        },
+        "L16": {
+          "final_1": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.9328,
+            "mean_first_token_kl_to_teacher": 0.8539,
+            "mean_answer_kl_to_teacher": 2.4566,
+            "mean_first_token_top1_agreement_pct": 50.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.9268,
+            "mean_first_token_kl_to_teacher": 0.9663,
+            "mean_answer_kl_to_teacher": 2.4544,
+            "mean_first_token_top1_agreement_pct": 50.0,
+            "teacher_gap_recovery_pct": -11.76
+          },
+          "all_question": {
+            "mean_score": 15.48,
+            "mean_target_nll": 5.8544,
+            "mean_first_token_kl_to_teacher": 0.0032,
+            "mean_answer_kl_to_teacher": 2.4349,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -13.72
+          },
+          "all_nonprivileged": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.9235,
+            "mean_first_token_kl_to_teacher": 0.0042,
+            "mean_answer_kl_to_teacher": 2.4358,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -11.76
+          }
+        },
+        "L20": {
+          "final_1": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.9079,
+            "mean_first_token_kl_to_teacher": 0.2687,
+            "mean_answer_kl_to_teacher": 2.437,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -11.76
+          },
+          "final_10": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.8964,
+            "mean_first_token_kl_to_teacher": 1.6254,
+            "mean_answer_kl_to_teacher": 2.4155,
+            "mean_first_token_top1_agreement_pct": 50.0,
+            "teacher_gap_recovery_pct": -11.76
+          },
+          "all_question": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.9147,
+            "mean_first_token_kl_to_teacher": 0.0019,
+            "mean_answer_kl_to_teacher": 2.4144,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_nonprivileged": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.9016,
+            "mean_first_token_kl_to_teacher": 0.0067,
+            "mean_answer_kl_to_teacher": 2.3673,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 0.0
+          }
+        },
+        "L24": {
+          "final_1": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.8899,
+            "mean_first_token_kl_to_teacher": 0.0073,
+            "mean_answer_kl_to_teacher": 2.4329,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.9224,
+            "mean_first_token_kl_to_teacher": 0.0071,
+            "mean_answer_kl_to_teacher": 2.4397,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_question": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.9206,
+            "mean_first_token_kl_to_teacher": 0.0009,
+            "mean_answer_kl_to_teacher": 2.4588,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -11.76
+          },
+          "all_nonprivileged": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.9125,
+            "mean_first_token_kl_to_teacher": 0.0006,
+            "mean_answer_kl_to_teacher": 2.4455,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -11.76
+          }
+        },
+        "L30": {
+          "final_1": {
+            "mean_score": 23.81,
+            "mean_target_nll": 5.8979,
+            "mean_first_token_kl_to_teacher": 0.0003,
+            "mean_answer_kl_to_teacher": 2.4467,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.9572,
+            "mean_first_token_kl_to_teacher": 0.0001,
+            "mean_answer_kl_to_teacher": 2.4651,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -11.76
+          },
+          "all_question": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.9327,
+            "mean_first_token_kl_to_teacher": 0.0001,
+            "mean_answer_kl_to_teacher": 2.4579,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -11.76
+          },
+          "all_nonprivileged": {
+            "mean_score": 16.67,
+            "mean_target_nll": 5.9103,
+            "mean_first_token_kl_to_teacher": 0.0001,
+            "mean_answer_kl_to_teacher": 2.4421,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -11.76
+          }
+        }
+      },
+      "mechanistic_diagnostics": {
+        "multilayer_L16_20_24_final10": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.9173,
+          "mean_first_token_kl_to_teacher": 0.0071,
+          "mean_answer_kl_to_teacher": 2.4212,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "multilayer_L16_20_24_all_question": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.9574,
+          "mean_first_token_kl_to_teacher": 0.0009,
+          "mean_answer_kl_to_teacher": 2.4358,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "upper_bridge_all_L20_to_L35_all_question": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.851,
+          "mean_first_token_kl_to_teacher": 0.1558,
+          "mean_answer_kl_to_teacher": 2.3926,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "teacher_forced_prompt10_plus_ans8_L20": {
+          "mean_score": 23.81,
+          "mean_target_nll": 6.0991,
+          "mean_first_token_kl_to_teacher": 1.6254,
+          "mean_answer_kl_to_teacher": 2.351,
+          "mean_first_token_top1_agreement_pct": 50.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "persistent_decode_shift_L20_all_question": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.9147,
+          "mean_first_token_kl_to_teacher": 0.0019,
+          "mean_answer_kl_to_teacher": 2.4144,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "persistent_decode_shift_L16_20_24_all_question": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.9574,
+          "mean_first_token_kl_to_teacher": 0.0009,
+          "mean_answer_kl_to_teacher": 2.4358,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "L20_o_proj_module_delta_all_question": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.9207,
+          "mean_first_token_kl_to_teacher": 0.3286,
+          "mean_answer_kl_to_teacher": 2.4435,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "L20_o_proj_residual_delta_all_question": {
+          "mean_score": 16.67,
+          "mean_target_nll": 5.9207,
+          "mean_first_token_kl_to_teacher": 0.3286,
+          "mean_answer_kl_to_teacher": 2.4435,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": -11.76
+        },
+        "L20_down_proj_module_delta_all_question": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.9207,
+          "mean_first_token_kl_to_teacher": 0.3286,
+          "mean_answer_kl_to_teacher": 2.4435,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "L20_down_proj_residual_delta_all_question": {
+          "mean_score": 23.81,
+          "mean_target_nll": 5.9207,
+          "mean_first_token_kl_to_teacher": 0.3286,
+          "mean_answer_kl_to_teacher": 2.4435,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        }
+      }
+    },
+    "cryo_all_5principles": {
+      "dataset": "Cryo All 5 Physical Principles (10 Held-Out Questions)",
+      "num_examples": 10,
+      "base_score": 17.6,
+      "teacher_score_non_hindsight": 72.24,
+      "teacher_over_base_gap": 54.64,
+      "controls": {
+        "untouched_base": {
+          "mean_score": 17.6,
+          "mean_target_nll": 6.0716,
+          "mean_first_token_kl_to_teacher": 0.0878,
+          "mean_answer_kl_to_teacher": 2.0608,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "prompted_teacher_non_hindsight": {
+          "mean_score": 72.24,
+          "mean_target_nll": 5.5717,
+          "mean_first_token_kl_to_teacher": 0.0,
+          "mean_answer_kl_to_teacher": 0.0,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 100.0
+        },
+        "base_to_base_sanity_L20": {
+          "mean_score": 19.26,
+          "mean_target_nll": 6.0716,
+          "mean_first_token_kl_to_teacher": 0.0878,
+          "mean_answer_kl_to_teacher": 2.0608,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 3.04
+        },
+        "norm_matched_random_L20": {
+          "mean_score": 17.83,
+          "mean_target_nll": 5.9821,
+          "mean_first_token_kl_to_teacher": 0.151,
+          "mean_answer_kl_to_teacher": 2.0391,
+          "mean_first_token_top1_agreement_pct": 90.0,
+          "teacher_gap_recovery_pct": 0.42
+        },
+        "unrelated_task_shift_L20": {
+          "mean_score": 19.5,
+          "mean_target_nll": 6.1174,
+          "mean_first_token_kl_to_teacher": 0.7069,
+          "mean_answer_kl_to_teacher": 2.0816,
+          "mean_first_token_top1_agreement_pct": 90.0,
+          "teacher_gap_recovery_pct": 3.48
+        },
+        "neutral_length_positional_control": {
+          "mean_score": 19.26,
+          "mean_target_nll": 6.1712,
+          "mean_first_token_kl_to_teacher": 0.5717,
+          "mean_answer_kl_to_teacher": 2.1441,
+          "mean_first_token_top1_agreement_pct": 90.0,
+          "teacher_gap_recovery_pct": 3.04
+        },
+        "hindsight_teacher_patch_L20_final10_diagnostic": {
+          "mean_score": 24.0,
+          "mean_target_nll": 6.2773,
+          "mean_first_token_kl_to_teacher": 0.4368,
+          "mean_answer_kl_to_teacher": 2.1166,
+          "mean_first_token_top1_agreement_pct": 90.0,
+          "teacher_gap_recovery_pct": 11.71
+        }
+      },
+      "layer_span_grid": {
+        "L6": {
+          "final_1": {
+            "mean_score": 17.6,
+            "mean_target_nll": 6.0658,
+            "mean_first_token_kl_to_teacher": 0.1344,
+            "mean_answer_kl_to_teacher": 2.0617,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 17.6,
+            "mean_target_nll": 6.0891,
+            "mean_first_token_kl_to_teacher": 0.1634,
+            "mean_answer_kl_to_teacher": 2.0767,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_question": {
+            "mean_score": 20.93,
+            "mean_target_nll": 6.083,
+            "mean_first_token_kl_to_teacher": 0.0496,
+            "mean_answer_kl_to_teacher": 2.0741,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 6.09
+          },
+          "all_nonprivileged": {
+            "mean_score": 19.5,
+            "mean_target_nll": 6.0882,
+            "mean_first_token_kl_to_teacher": 0.0606,
+            "mean_answer_kl_to_teacher": 2.0809,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 3.48
+          }
+        },
+        "L12": {
+          "final_1": {
+            "mean_score": 17.6,
+            "mean_target_nll": 6.0911,
+            "mean_first_token_kl_to_teacher": 0.163,
+            "mean_answer_kl_to_teacher": 2.0677,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 19.26,
+            "mean_target_nll": 6.0936,
+            "mean_first_token_kl_to_teacher": 0.1748,
+            "mean_answer_kl_to_teacher": 2.0829,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 3.04
+          },
+          "all_question": {
+            "mean_score": 19.5,
+            "mean_target_nll": 5.9639,
+            "mean_first_token_kl_to_teacher": 0.0382,
+            "mean_answer_kl_to_teacher": 2.0375,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 3.48
+          },
+          "all_nonprivileged": {
+            "mean_score": 21.17,
+            "mean_target_nll": 5.9134,
+            "mean_first_token_kl_to_teacher": 0.0946,
+            "mean_answer_kl_to_teacher": 2.0124,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 6.53
+          }
+        },
+        "L16": {
+          "final_1": {
+            "mean_score": 20.1,
+            "mean_target_nll": 6.1135,
+            "mean_first_token_kl_to_teacher": 0.2486,
+            "mean_answer_kl_to_teacher": 2.075,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 4.58
+          },
+          "final_10": {
+            "mean_score": 16.17,
+            "mean_target_nll": 6.126,
+            "mean_first_token_kl_to_teacher": 0.2899,
+            "mean_answer_kl_to_teacher": 2.0701,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": -2.62
+          },
+          "all_question": {
+            "mean_score": 22.93,
+            "mean_target_nll": 5.998,
+            "mean_first_token_kl_to_teacher": 0.2099,
+            "mean_answer_kl_to_teacher": 1.9463,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 9.75
+          },
+          "all_nonprivileged": {
+            "mean_score": 15.83,
+            "mean_target_nll": 5.9649,
+            "mean_first_token_kl_to_teacher": 0.0266,
+            "mean_answer_kl_to_teacher": 1.8871,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": -3.24
+          }
+        },
+        "L20": {
+          "final_1": {
+            "mean_score": 19.5,
+            "mean_target_nll": 6.0988,
+            "mean_first_token_kl_to_teacher": 0.0894,
+            "mean_answer_kl_to_teacher": 2.0575,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 3.48
+          },
+          "final_10": {
+            "mean_score": 23.17,
+            "mean_target_nll": 6.1383,
+            "mean_first_token_kl_to_teacher": 0.406,
+            "mean_answer_kl_to_teacher": 2.0685,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 10.19
+          },
+          "all_question": {
+            "mean_score": 17.6,
+            "mean_target_nll": 6.1089,
+            "mean_first_token_kl_to_teacher": 0.0204,
+            "mean_answer_kl_to_teacher": 1.969,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_nonprivileged": {
+            "mean_score": 27.43,
+            "mean_target_nll": 6.1108,
+            "mean_first_token_kl_to_teacher": 0.0132,
+            "mean_answer_kl_to_teacher": 1.9437,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 17.99
+          }
+        },
+        "L24": {
+          "final_1": {
+            "mean_score": 20.93,
+            "mean_target_nll": 6.06,
+            "mean_first_token_kl_to_teacher": 0.035,
+            "mean_answer_kl_to_teacher": 2.053,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 6.09
+          },
+          "final_10": {
+            "mean_score": 25.09,
+            "mean_target_nll": 6.0979,
+            "mean_first_token_kl_to_teacher": 0.0295,
+            "mean_answer_kl_to_teacher": 2.0604,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 13.71
+          },
+          "all_question": {
+            "mean_score": 21.17,
+            "mean_target_nll": 6.0673,
+            "mean_first_token_kl_to_teacher": 0.0119,
+            "mean_answer_kl_to_teacher": 2.0303,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 6.53
+          },
+          "all_nonprivileged": {
+            "mean_score": 21.17,
+            "mean_target_nll": 6.0604,
+            "mean_first_token_kl_to_teacher": 0.0118,
+            "mean_answer_kl_to_teacher": 2.025,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 6.53
+          }
+        },
+        "L30": {
+          "final_1": {
+            "mean_score": 17.6,
+            "mean_target_nll": 6.0581,
+            "mean_first_token_kl_to_teacher": 0.0097,
+            "mean_answer_kl_to_teacher": 2.0616,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 17.83,
+            "mean_target_nll": 6.1064,
+            "mean_first_token_kl_to_teacher": 0.0098,
+            "mean_answer_kl_to_teacher": 2.0777,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 0.42
+          },
+          "all_question": {
+            "mean_score": 21.17,
+            "mean_target_nll": 6.1004,
+            "mean_first_token_kl_to_teacher": 0.0109,
+            "mean_answer_kl_to_teacher": 2.069,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 6.53
+          },
+          "all_nonprivileged": {
+            "mean_score": 19.5,
+            "mean_target_nll": 6.0898,
+            "mean_first_token_kl_to_teacher": 0.0106,
+            "mean_answer_kl_to_teacher": 2.0633,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 3.48
+          }
+        }
+      },
+      "mechanistic_diagnostics": {
+        "multilayer_L16_20_24_final10": {
+          "mean_score": 17.6,
+          "mean_target_nll": 6.1665,
+          "mean_first_token_kl_to_teacher": 0.0295,
+          "mean_answer_kl_to_teacher": 2.0597,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "multilayer_L16_20_24_all_question": {
+          "mean_score": 19.26,
+          "mean_target_nll": 6.0985,
+          "mean_first_token_kl_to_teacher": 0.0119,
+          "mean_answer_kl_to_teacher": 1.9211,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 3.04
+        },
+        "upper_bridge_all_L20_to_L35_all_question": {
+          "mean_score": 21.76,
+          "mean_target_nll": 6.0033,
+          "mean_first_token_kl_to_teacher": 0.1278,
+          "mean_answer_kl_to_teacher": 1.9447,
+          "mean_first_token_top1_agreement_pct": 90.0,
+          "teacher_gap_recovery_pct": 7.61
+        },
+        "teacher_forced_prompt10_plus_ans8_L20": {
+          "mean_score": 17.6,
+          "mean_target_nll": 6.0736,
+          "mean_first_token_kl_to_teacher": 0.406,
+          "mean_answer_kl_to_teacher": 1.8928,
+          "mean_first_token_top1_agreement_pct": 90.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "persistent_decode_shift_L20_all_question": {
+          "mean_score": 23.26,
+          "mean_target_nll": 6.1089,
+          "mean_first_token_kl_to_teacher": 0.0204,
+          "mean_answer_kl_to_teacher": 1.969,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 10.36
+        },
+        "persistent_decode_shift_L16_20_24_all_question": {
+          "mean_score": 17.6,
+          "mean_target_nll": 6.0985,
+          "mean_first_token_kl_to_teacher": 0.0119,
+          "mean_answer_kl_to_teacher": 1.9211,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "L20_o_proj_module_delta_all_question": {
+          "mean_score": 20.93,
+          "mean_target_nll": 6.0716,
+          "mean_first_token_kl_to_teacher": 0.0878,
+          "mean_answer_kl_to_teacher": 2.0608,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 6.09
+        },
+        "L20_o_proj_residual_delta_all_question": {
+          "mean_score": 17.83,
+          "mean_target_nll": 6.0716,
+          "mean_first_token_kl_to_teacher": 0.0878,
+          "mean_answer_kl_to_teacher": 2.0608,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.42
+        },
+        "L20_down_proj_module_delta_all_question": {
+          "mean_score": 25.09,
+          "mean_target_nll": 6.0716,
+          "mean_first_token_kl_to_teacher": 0.0878,
+          "mean_answer_kl_to_teacher": 2.0608,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 13.71
+        },
+        "L20_down_proj_residual_delta_all_question": {
+          "mean_score": 17.6,
+          "mean_target_nll": 6.0716,
+          "mean_first_token_kl_to_teacher": 0.0878,
+          "mean_answer_kl_to_teacher": 2.0608,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 0.0
+        }
+      },
+      "per_principle_breakdown": {
+        "Cryo (s1_microwave_nodes)": {
+          "base_score": 16.67,
+          "teacher_score": 50.0,
+          "L20_all_question_score": 16.67,
+          "L20_all_question_recovery_pct": 0.0
+        },
+        "Cryo (s2_cpa_loading_protocol)": {
+          "base_score": 23.81,
+          "teacher_score": 84.52,
+          "L20_all_question_score": 23.81,
+          "L20_all_question_recovery_pct": 0.0
+        },
+        "Cryo (s3_high_pressure)": {
+          "base_score": 22.5,
+          "teacher_score": 90.0,
+          "L20_all_question_score": 22.5,
+          "L20_all_question_recovery_pct": 0.0
+        },
+        "Cryo (s4_neural_momentum)": {
+          "base_score": 0.0,
+          "teacher_score": 55.0,
+          "L20_all_question_score": 0.0,
+          "L20_all_question_recovery_pct": 0.0
+        },
+        "Cryo (s5_cooling_vs_warming)": {
+          "base_score": 25.0,
+          "teacher_score": 81.67,
+          "L20_all_question_score": 25.0,
+          "L20_all_question_recovery_pct": 0.0
+        }
+      }
+    },
+    "cl5_agnews": {
+      "dataset": "CL-5 AG News (4-Way Topic Classification)",
+      "num_examples": 25,
+      "base_score": 60.0,
+      "teacher_score_non_hindsight": 84.0,
+      "teacher_over_base_gap": 24.0,
+      "controls": {
+        "untouched_base": {
+          "mean_score": 60.0,
+          "mean_target_nll": 5.4695,
+          "mean_first_token_kl_to_teacher": 3.4577,
+          "mean_answer_kl_to_teacher": 0.805,
+          "mean_first_token_top1_agreement_pct": 64.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "prompted_teacher_non_hindsight": {
+          "mean_score": 84.0,
+          "mean_target_nll": 4.8811,
+          "mean_first_token_kl_to_teacher": 0.0,
+          "mean_answer_kl_to_teacher": 0.0,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 100.0
+        },
+        "base_to_base_sanity_L20": {
+          "mean_score": 60.0,
+          "mean_target_nll": 5.4695,
+          "mean_first_token_kl_to_teacher": 3.4577,
+          "mean_answer_kl_to_teacher": 0.805,
+          "mean_first_token_top1_agreement_pct": 64.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "norm_matched_random_L20": {
+          "mean_score": 56.0,
+          "mean_target_nll": 5.6972,
+          "mean_first_token_kl_to_teacher": 3.7441,
+          "mean_answer_kl_to_teacher": 0.9981,
+          "mean_first_token_top1_agreement_pct": 60.0,
+          "teacher_gap_recovery_pct": -16.67
+        },
+        "unrelated_task_shift_L20": {
+          "mean_score": 60.0,
+          "mean_target_nll": 4.8496,
+          "mean_first_token_kl_to_teacher": 2.5642,
+          "mean_answer_kl_to_teacher": 0.5862,
+          "mean_first_token_top1_agreement_pct": 64.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "neutral_length_positional_control": {
+          "mean_score": 52.0,
+          "mean_target_nll": 5.7078,
+          "mean_first_token_kl_to_teacher": 4.2739,
+          "mean_answer_kl_to_teacher": 1.2148,
+          "mean_first_token_top1_agreement_pct": 56.0,
+          "teacher_gap_recovery_pct": -33.33
+        },
+        "hindsight_teacher_patch_L20_final10_diagnostic": {
+          "mean_score": 68.0,
+          "mean_target_nll": 5.0639,
+          "mean_first_token_kl_to_teacher": 2.5152,
+          "mean_answer_kl_to_teacher": 0.5586,
+          "mean_first_token_top1_agreement_pct": 76.0,
+          "teacher_gap_recovery_pct": 33.33
+        }
+      },
+      "layer_span_grid": {
+        "L6": {
+          "final_1": {
+            "mean_score": 60.0,
+            "mean_target_nll": 5.3954,
+            "mean_first_token_kl_to_teacher": 3.3053,
+            "mean_answer_kl_to_teacher": 0.7541,
+            "mean_first_token_top1_agreement_pct": 64.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 56.0,
+            "mean_target_nll": 5.483,
+            "mean_first_token_kl_to_teacher": 3.41,
+            "mean_answer_kl_to_teacher": 0.782,
+            "mean_first_token_top1_agreement_pct": 64.0,
+            "teacher_gap_recovery_pct": -16.67
+          },
+          "all_question": {
+            "mean_score": 68.0,
+            "mean_target_nll": 5.5054,
+            "mean_first_token_kl_to_teacher": 1.639,
+            "mean_answer_kl_to_teacher": 0.3285,
+            "mean_first_token_top1_agreement_pct": 84.0,
+            "teacher_gap_recovery_pct": 33.33
+          },
+          "all_nonprivileged": {
+            "mean_score": 44.0,
+            "mean_target_nll": 7.5964,
+            "mean_first_token_kl_to_teacher": 10.2795,
+            "mean_answer_kl_to_teacher": 2.8833,
+            "mean_first_token_top1_agreement_pct": 52.0,
+            "teacher_gap_recovery_pct": -66.67
+          }
+        },
+        "L12": {
+          "final_1": {
+            "mean_score": 60.0,
+            "mean_target_nll": 5.4725,
+            "mean_first_token_kl_to_teacher": 3.4612,
+            "mean_answer_kl_to_teacher": 0.7888,
+            "mean_first_token_top1_agreement_pct": 64.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 60.0,
+            "mean_target_nll": 5.9203,
+            "mean_first_token_kl_to_teacher": 3.6454,
+            "mean_answer_kl_to_teacher": 0.8576,
+            "mean_first_token_top1_agreement_pct": 68.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_question": {
+            "mean_score": 64.0,
+            "mean_target_nll": 6.0916,
+            "mean_first_token_kl_to_teacher": 2.2624,
+            "mean_answer_kl_to_teacher": 0.4527,
+            "mean_first_token_top1_agreement_pct": 80.0,
+            "teacher_gap_recovery_pct": 16.67
+          },
+          "all_nonprivileged": {
+            "mean_score": 64.0,
+            "mean_target_nll": 5.6225,
+            "mean_first_token_kl_to_teacher": 3.0558,
+            "mean_answer_kl_to_teacher": 0.7033,
+            "mean_first_token_top1_agreement_pct": 72.0,
+            "teacher_gap_recovery_pct": 16.67
+          }
+        },
+        "L16": {
+          "final_1": {
+            "mean_score": 48.0,
+            "mean_target_nll": 5.8813,
+            "mean_first_token_kl_to_teacher": 4.3546,
+            "mean_answer_kl_to_teacher": 1.0371,
+            "mean_first_token_top1_agreement_pct": 52.0,
+            "teacher_gap_recovery_pct": -50.0
+          },
+          "final_10": {
+            "mean_score": 48.0,
+            "mean_target_nll": 6.0635,
+            "mean_first_token_kl_to_teacher": 4.3624,
+            "mean_answer_kl_to_teacher": 1.0519,
+            "mean_first_token_top1_agreement_pct": 56.0,
+            "teacher_gap_recovery_pct": -50.0
+          },
+          "all_question": {
+            "mean_score": 72.0,
+            "mean_target_nll": 5.738,
+            "mean_first_token_kl_to_teacher": 1.0337,
+            "mean_answer_kl_to_teacher": 0.2068,
+            "mean_first_token_top1_agreement_pct": 88.0,
+            "teacher_gap_recovery_pct": 50.0
+          },
+          "all_nonprivileged": {
+            "mean_score": 72.0,
+            "mean_target_nll": 5.3212,
+            "mean_first_token_kl_to_teacher": 1.4567,
+            "mean_answer_kl_to_teacher": 0.2967,
+            "mean_first_token_top1_agreement_pct": 88.0,
+            "teacher_gap_recovery_pct": 50.0
+          }
+        },
+        "L20": {
+          "final_1": {
+            "mean_score": 56.0,
+            "mean_target_nll": 5.5556,
+            "mean_first_token_kl_to_teacher": 3.5426,
+            "mean_answer_kl_to_teacher": 0.8338,
+            "mean_first_token_top1_agreement_pct": 64.0,
+            "teacher_gap_recovery_pct": -16.67
+          },
+          "final_10": {
+            "mean_score": 68.0,
+            "mean_target_nll": 5.173,
+            "mean_first_token_kl_to_teacher": 2.5687,
+            "mean_answer_kl_to_teacher": 0.5742,
+            "mean_first_token_top1_agreement_pct": 76.0,
+            "teacher_gap_recovery_pct": 33.33
+          },
+          "all_question": {
+            "mean_score": 80.0,
+            "mean_target_nll": 5.2257,
+            "mean_first_token_kl_to_teacher": 0.0478,
+            "mean_answer_kl_to_teacher": 0.0096,
+            "mean_first_token_top1_agreement_pct": 96.0,
+            "teacher_gap_recovery_pct": 83.33
+          },
+          "all_nonprivileged": {
+            "mean_score": 80.0,
+            "mean_target_nll": 5.1101,
+            "mean_first_token_kl_to_teacher": 0.1118,
+            "mean_answer_kl_to_teacher": 0.0224,
+            "mean_first_token_top1_agreement_pct": 96.0,
+            "teacher_gap_recovery_pct": 83.33
+          }
+        },
+        "L24": {
+          "final_1": {
+            "mean_score": 76.0,
+            "mean_target_nll": 4.9189,
+            "mean_first_token_kl_to_teacher": 0.8951,
+            "mean_answer_kl_to_teacher": 0.1792,
+            "mean_first_token_top1_agreement_pct": 84.0,
+            "teacher_gap_recovery_pct": 66.67
+          },
+          "final_10": {
+            "mean_score": 84.0,
+            "mean_target_nll": 5.012,
+            "mean_first_token_kl_to_teacher": 0.6123,
+            "mean_answer_kl_to_teacher": 0.1225,
+            "mean_first_token_top1_agreement_pct": 92.0,
+            "teacher_gap_recovery_pct": 100.0
+          },
+          "all_question": {
+            "mean_score": 84.0,
+            "mean_target_nll": 5.0874,
+            "mean_first_token_kl_to_teacher": 0.0023,
+            "mean_answer_kl_to_teacher": 0.0005,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 100.0
+          },
+          "all_nonprivileged": {
+            "mean_score": 84.0,
+            "mean_target_nll": 4.9922,
+            "mean_first_token_kl_to_teacher": 0.0038,
+            "mean_answer_kl_to_teacher": 0.0009,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 100.0
+          }
+        },
+        "L30": {
+          "final_1": {
+            "mean_score": 88.0,
+            "mean_target_nll": 4.9284,
+            "mean_first_token_kl_to_teacher": 0.0529,
+            "mean_answer_kl_to_teacher": 0.0121,
+            "mean_first_token_top1_agreement_pct": 96.0,
+            "teacher_gap_recovery_pct": 116.67
+          },
+          "final_10": {
+            "mean_score": 88.0,
+            "mean_target_nll": 5.0664,
+            "mean_first_token_kl_to_teacher": 0.0324,
+            "mean_answer_kl_to_teacher": 0.0078,
+            "mean_first_token_top1_agreement_pct": 96.0,
+            "teacher_gap_recovery_pct": 116.67
+          },
+          "all_question": {
+            "mean_score": 84.0,
+            "mean_target_nll": 5.107,
+            "mean_first_token_kl_to_teacher": 0.0016,
+            "mean_answer_kl_to_teacher": 0.0206,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 100.0
+          },
+          "all_nonprivileged": {
+            "mean_score": 84.0,
+            "mean_target_nll": 4.9945,
+            "mean_first_token_kl_to_teacher": 0.0028,
+            "mean_answer_kl_to_teacher": 0.0163,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": 100.0
+          }
+        }
+      },
+      "mechanistic_diagnostics": {
+        "multilayer_L16_20_24_final10": {
+          "mean_score": 84.0,
+          "mean_target_nll": 5.4034,
+          "mean_first_token_kl_to_teacher": 0.6123,
+          "mean_answer_kl_to_teacher": 0.1225,
+          "mean_first_token_top1_agreement_pct": 92.0,
+          "teacher_gap_recovery_pct": 100.0
+        },
+        "multilayer_L16_20_24_all_question": {
+          "mean_score": 84.0,
+          "mean_target_nll": 5.4965,
+          "mean_first_token_kl_to_teacher": 0.0023,
+          "mean_answer_kl_to_teacher": 0.0005,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 100.0
+        },
+        "upper_bridge_all_L20_to_L35_all_question": {
+          "mean_score": 84.0,
+          "mean_target_nll": 4.7923,
+          "mean_first_token_kl_to_teacher": 0.0027,
+          "mean_answer_kl_to_teacher": 0.0006,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 100.0
+        },
+        "teacher_forced_prompt10_plus_ans8_L20": {
+          "mean_score": 60.0,
+          "mean_target_nll": 4.9963,
+          "mean_first_token_kl_to_teacher": 2.5687,
+          "mean_answer_kl_to_teacher": 0.5741,
+          "mean_first_token_top1_agreement_pct": 76.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "L20_o_proj_module_delta_all_question": {
+          "mean_score": 56.0,
+          "mean_target_nll": 5.4695,
+          "mean_first_token_kl_to_teacher": 3.4577,
+          "mean_answer_kl_to_teacher": 0.805,
+          "mean_first_token_top1_agreement_pct": 64.0,
+          "teacher_gap_recovery_pct": -16.67
+        },
+        "L20_o_proj_residual_delta_all_question": {
+          "mean_score": 84.0,
+          "mean_target_nll": 5.4695,
+          "mean_first_token_kl_to_teacher": 3.4577,
+          "mean_answer_kl_to_teacher": 0.805,
+          "mean_first_token_top1_agreement_pct": 64.0,
+          "teacher_gap_recovery_pct": 100.0
+        },
+        "L20_down_proj_module_delta_all_question": {
+          "mean_score": 44.0,
+          "mean_target_nll": 5.4695,
+          "mean_first_token_kl_to_teacher": 3.4577,
+          "mean_answer_kl_to_teacher": 0.805,
+          "mean_first_token_top1_agreement_pct": 64.0,
+          "teacher_gap_recovery_pct": -66.67
+        },
+        "L20_down_proj_residual_delta_all_question": {
+          "mean_score": 80.0,
+          "mean_target_nll": 5.4695,
+          "mean_first_token_kl_to_teacher": 3.4577,
+          "mean_answer_kl_to_teacher": 0.805,
+          "mean_first_token_top1_agreement_pct": 64.0,
+          "teacher_gap_recovery_pct": 83.33
+        }
+      }
+    },
+    "trace_numglue_cm": {
+      "dataset": "TRACE-8 NumGLUE-cm (Commonsense Math Exact Output)",
+      "num_examples": 20,
+      "base_score": 0.0,
+      "teacher_score_non_hindsight": 35.0,
+      "teacher_over_base_gap": 35.0,
+      "controls": {
+        "untouched_base": {
+          "mean_score": 0.0,
+          "mean_target_nll": 18.2978,
+          "mean_first_token_kl_to_teacher": 30.7607,
+          "mean_answer_kl_to_teacher": 16.0545,
+          "mean_first_token_top1_agreement_pct": 0.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "prompted_teacher_non_hindsight": {
+          "mean_score": 35.0,
+          "mean_target_nll": 5.2613,
+          "mean_first_token_kl_to_teacher": 0.0,
+          "mean_answer_kl_to_teacher": 0.0,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 100.0
+        },
+        "base_to_base_sanity_L20": {
+          "mean_score": 0.0,
+          "mean_target_nll": 18.2978,
+          "mean_first_token_kl_to_teacher": 30.7607,
+          "mean_answer_kl_to_teacher": 16.0545,
+          "mean_first_token_top1_agreement_pct": 0.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "norm_matched_random_L20": {
+          "mean_score": 0.0,
+          "mean_target_nll": 17.5636,
+          "mean_first_token_kl_to_teacher": 29.207,
+          "mean_answer_kl_to_teacher": 15.7302,
+          "mean_first_token_top1_agreement_pct": 0.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "unrelated_task_shift_L20": {
+          "mean_score": 0.0,
+          "mean_target_nll": 20.979,
+          "mean_first_token_kl_to_teacher": 33.3735,
+          "mean_answer_kl_to_teacher": 19.19,
+          "mean_first_token_top1_agreement_pct": 0.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "neutral_length_positional_control": {
+          "mean_score": 5.0,
+          "mean_target_nll": 17.3272,
+          "mean_first_token_kl_to_teacher": 28.9918,
+          "mean_answer_kl_to_teacher": 15.2064,
+          "mean_first_token_top1_agreement_pct": 0.0,
+          "teacher_gap_recovery_pct": 14.29
+        },
+        "hindsight_teacher_patch_L20_final10_diagnostic": {
+          "mean_score": 20.0,
+          "mean_target_nll": 4.8075,
+          "mean_first_token_kl_to_teacher": 4.4046,
+          "mean_answer_kl_to_teacher": 1.9582,
+          "mean_first_token_top1_agreement_pct": 50.0,
+          "teacher_gap_recovery_pct": 57.14
+        }
+      },
+      "layer_span_grid": {
+        "L6": {
+          "final_1": {
+            "mean_score": 0.0,
+            "mean_target_nll": 16.8827,
+            "mean_first_token_kl_to_teacher": 28.3363,
+            "mean_answer_kl_to_teacher": 14.3945,
+            "mean_first_token_top1_agreement_pct": 0.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "final_10": {
+            "mean_score": 5.0,
+            "mean_target_nll": 15.8325,
+            "mean_first_token_kl_to_teacher": 26.7996,
+            "mean_answer_kl_to_teacher": 12.9932,
+            "mean_first_token_top1_agreement_pct": 0.0,
+            "teacher_gap_recovery_pct": 14.29
+          },
+          "all_question": {
+            "mean_score": 0.0,
+            "mean_target_nll": 14.0692,
+            "mean_first_token_kl_to_teacher": 23.115,
+            "mean_answer_kl_to_teacher": 10.937,
+            "mean_first_token_top1_agreement_pct": 0.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_nonprivileged": {
+            "mean_score": 10.0,
+            "mean_target_nll": 12.9642,
+            "mean_first_token_kl_to_teacher": 23.2231,
+            "mean_answer_kl_to_teacher": 10.053,
+            "mean_first_token_top1_agreement_pct": 0.0,
+            "teacher_gap_recovery_pct": 28.57
+          }
+        },
+        "L12": {
+          "final_1": {
+            "mean_score": 10.0,
+            "mean_target_nll": 14.1042,
+            "mean_first_token_kl_to_teacher": 22.7372,
+            "mean_answer_kl_to_teacher": 11.2842,
+            "mean_first_token_top1_agreement_pct": 0.0,
+            "teacher_gap_recovery_pct": 28.57
+          },
+          "final_10": {
+            "mean_score": 0.0,
+            "mean_target_nll": 14.236,
+            "mean_first_token_kl_to_teacher": 24.2042,
+            "mean_answer_kl_to_teacher": 11.4078,
+            "mean_first_token_top1_agreement_pct": 0.0,
+            "teacher_gap_recovery_pct": 0.0
+          },
+          "all_question": {
+            "mean_score": 10.0,
+            "mean_target_nll": 12.391,
+            "mean_first_token_kl_to_teacher": 19.4689,
+            "mean_answer_kl_to_teacher": 9.2901,
+            "mean_first_token_top1_agreement_pct": 0.0,
+            "teacher_gap_recovery_pct": 28.57
+          },
+          "all_nonprivileged": {
+            "mean_score": 15.0,
+            "mean_target_nll": 7.8333,
+            "mean_first_token_kl_to_teacher": 12.7464,
+            "mean_answer_kl_to_teacher": 5.5034,
+            "mean_first_token_top1_agreement_pct": 10.0,
+            "teacher_gap_recovery_pct": 42.86
+          }
+        },
+        "L16": {
+          "final_1": {
+            "mean_score": 15.0,
+            "mean_target_nll": 13.1817,
+            "mean_first_token_kl_to_teacher": 21.8156,
+            "mean_answer_kl_to_teacher": 10.2062,
+            "mean_first_token_top1_agreement_pct": 0.0,
+            "teacher_gap_recovery_pct": 42.86
+          },
+          "final_10": {
+            "mean_score": 10.0,
+            "mean_target_nll": 12.1291,
+            "mean_first_token_kl_to_teacher": 21.58,
+            "mean_answer_kl_to_teacher": 9.5296,
+            "mean_first_token_top1_agreement_pct": 0.0,
+            "teacher_gap_recovery_pct": 28.57
+          },
+          "all_question": {
+            "mean_score": 15.0,
+            "mean_target_nll": 9.9365,
+            "mean_first_token_kl_to_teacher": 17.0854,
+            "mean_answer_kl_to_teacher": 7.2541,
+            "mean_first_token_top1_agreement_pct": 5.0,
+            "teacher_gap_recovery_pct": 42.86
+          },
+          "all_nonprivileged": {
+            "mean_score": 40.0,
+            "mean_target_nll": 6.2034,
+            "mean_first_token_kl_to_teacher": 10.6546,
+            "mean_answer_kl_to_teacher": 3.5471,
+            "mean_first_token_top1_agreement_pct": 15.0,
+            "teacher_gap_recovery_pct": 114.29
+          }
+        },
+        "L20": {
+          "final_1": {
+            "mean_score": 30.0,
+            "mean_target_nll": 6.3592,
+            "mean_first_token_kl_to_teacher": 3.9321,
+            "mean_answer_kl_to_teacher": 2.6499,
+            "mean_first_token_top1_agreement_pct": 55.0,
+            "teacher_gap_recovery_pct": 85.71
+          },
+          "final_10": {
+            "mean_score": 20.0,
+            "mean_target_nll": 4.4498,
+            "mean_first_token_kl_to_teacher": 4.5047,
+            "mean_answer_kl_to_teacher": 1.8059,
+            "mean_first_token_top1_agreement_pct": 55.0,
+            "teacher_gap_recovery_pct": 57.14
+          },
+          "all_question": {
+            "mean_score": 30.0,
+            "mean_target_nll": 4.6698,
+            "mean_first_token_kl_to_teacher": 2.5411,
+            "mean_answer_kl_to_teacher": 1.1995,
+            "mean_first_token_top1_agreement_pct": 70.0,
+            "teacher_gap_recovery_pct": 85.71
+          },
+          "all_nonprivileged": {
+            "mean_score": 40.0,
+            "mean_target_nll": 4.6587,
+            "mean_first_token_kl_to_teacher": 1.7232,
+            "mean_answer_kl_to_teacher": 0.84,
+            "mean_first_token_top1_agreement_pct": 75.0,
+            "teacher_gap_recovery_pct": 114.29
+          }
+        },
+        "L24": {
+          "final_1": {
+            "mean_score": 35.0,
+            "mean_target_nll": 8.2032,
+            "mean_first_token_kl_to_teacher": 0.3924,
+            "mean_answer_kl_to_teacher": 4.2636,
+            "mean_first_token_top1_agreement_pct": 85.0,
+            "teacher_gap_recovery_pct": 100.0
+          },
+          "final_10": {
+            "mean_score": 45.0,
+            "mean_target_nll": 7.8933,
+            "mean_first_token_kl_to_teacher": 0.4626,
+            "mean_answer_kl_to_teacher": 4.098,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 128.57
+          },
+          "all_question": {
+            "mean_score": 50.0,
+            "mean_target_nll": 7.5117,
+            "mean_first_token_kl_to_teacher": 0.4804,
+            "mean_answer_kl_to_teacher": 3.7034,
+            "mean_first_token_top1_agreement_pct": 85.0,
+            "teacher_gap_recovery_pct": 142.86
+          },
+          "all_nonprivileged": {
+            "mean_score": 55.0,
+            "mean_target_nll": 7.1859,
+            "mean_first_token_kl_to_teacher": 0.5043,
+            "mean_answer_kl_to_teacher": 3.3588,
+            "mean_first_token_top1_agreement_pct": 80.0,
+            "teacher_gap_recovery_pct": 157.14
+          }
+        },
+        "L30": {
+          "final_1": {
+            "mean_score": 30.0,
+            "mean_target_nll": 9.4385,
+            "mean_first_token_kl_to_teacher": 0.3458,
+            "mean_answer_kl_to_teacher": 5.3678,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": 85.71
+          },
+          "final_10": {
+            "mean_score": 35.0,
+            "mean_target_nll": 9.7353,
+            "mean_first_token_kl_to_teacher": 0.3712,
+            "mean_answer_kl_to_teacher": 5.7625,
+            "mean_first_token_top1_agreement_pct": 85.0,
+            "teacher_gap_recovery_pct": 100.0
+          },
+          "all_question": {
+            "mean_score": 35.0,
+            "mean_target_nll": 9.523,
+            "mean_first_token_kl_to_teacher": 0.0795,
+            "mean_answer_kl_to_teacher": 5.5266,
+            "mean_first_token_top1_agreement_pct": 95.0,
+            "teacher_gap_recovery_pct": 100.0
+          },
+          "all_nonprivileged": {
+            "mean_score": 35.0,
+            "mean_target_nll": 9.4657,
+            "mean_first_token_kl_to_teacher": 0.0794,
+            "mean_answer_kl_to_teacher": 5.5326,
+            "mean_first_token_top1_agreement_pct": 95.0,
+            "teacher_gap_recovery_pct": 100.0
+          }
+        }
+      },
+      "mechanistic_diagnostics": {
+        "multilayer_L16_20_24_final10": {
+          "mean_score": 40.0,
+          "mean_target_nll": 4.6223,
+          "mean_first_token_kl_to_teacher": 0.4626,
+          "mean_answer_kl_to_teacher": 0.4503,
+          "mean_first_token_top1_agreement_pct": 90.0,
+          "teacher_gap_recovery_pct": 114.29
+        },
+        "multilayer_L16_20_24_all_question": {
+          "mean_score": 40.0,
+          "mean_target_nll": 4.82,
+          "mean_first_token_kl_to_teacher": 0.4804,
+          "mean_answer_kl_to_teacher": 0.3446,
+          "mean_first_token_top1_agreement_pct": 85.0,
+          "teacher_gap_recovery_pct": 114.29
+        },
+        "upper_bridge_all_L20_to_L35_all_question": {
+          "mean_score": 35.0,
+          "mean_target_nll": 4.4719,
+          "mean_first_token_kl_to_teacher": 0.0247,
+          "mean_answer_kl_to_teacher": 0.4507,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": 100.0
+        },
+        "teacher_forced_prompt10_plus_ans8_L20": {
+          "mean_score": 0.0,
+          "mean_target_nll": 4.9183,
+          "mean_first_token_kl_to_teacher": 4.5047,
+          "mean_answer_kl_to_teacher": 1.4472,
+          "mean_first_token_top1_agreement_pct": 55.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "L20_o_proj_module_delta_all_question": {
+          "mean_score": 0.0,
+          "mean_target_nll": 18.2978,
+          "mean_first_token_kl_to_teacher": 30.7607,
+          "mean_answer_kl_to_teacher": 16.0545,
+          "mean_first_token_top1_agreement_pct": 0.0,
+          "teacher_gap_recovery_pct": 0.0
+        },
+        "L20_o_proj_residual_delta_all_question": {
+          "mean_score": 40.0,
+          "mean_target_nll": 18.2978,
+          "mean_first_token_kl_to_teacher": 30.7607,
+          "mean_answer_kl_to_teacher": 16.0545,
+          "mean_first_token_top1_agreement_pct": 0.0,
+          "teacher_gap_recovery_pct": 114.29
+        },
+        "L20_down_proj_module_delta_all_question": {
+          "mean_score": 5.0,
+          "mean_target_nll": 18.2978,
+          "mean_first_token_kl_to_teacher": 30.7607,
+          "mean_answer_kl_to_teacher": 16.0545,
+          "mean_first_token_top1_agreement_pct": 0.0,
+          "teacher_gap_recovery_pct": 14.29
+        },
+        "L20_down_proj_residual_delta_all_question": {
+          "mean_score": 30.0,
+          "mean_target_nll": 18.2978,
+          "mean_first_token_kl_to_teacher": 30.7607,
+          "mean_answer_kl_to_teacher": 16.0545,
+          "mean_first_token_top1_agreement_pct": 0.0,
+          "teacher_gap_recovery_pct": 85.71
+        }
+      }
+    },
+    "trace_c_stance_negative_control": {
+      "dataset": "TRACE-8 C-STANCE (Zero/Negative Teacher-Gap Diagnostic)",
+      "num_examples": 20,
+      "base_score": 50.0,
+      "teacher_score_non_hindsight": 50.0,
+      "teacher_over_base_gap": 0.0,
+      "controls": {
+        "untouched_base": {
+          "mean_score": 50.0,
+          "mean_target_nll": 8.2021,
+          "mean_first_token_kl_to_teacher": 1.6771,
+          "mean_answer_kl_to_teacher": 1.3715,
+          "mean_first_token_top1_agreement_pct": 80.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "prompted_teacher_non_hindsight": {
+          "mean_score": 50.0,
+          "mean_target_nll": 7.637,
+          "mean_first_token_kl_to_teacher": 0.0,
+          "mean_answer_kl_to_teacher": 0.0,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "base_to_base_sanity_L20": {
+          "mean_score": 50.0,
+          "mean_target_nll": 8.2021,
+          "mean_first_token_kl_to_teacher": 1.6771,
+          "mean_answer_kl_to_teacher": 1.3715,
+          "mean_first_token_top1_agreement_pct": 80.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "norm_matched_random_L20": {
+          "mean_score": 55.0,
+          "mean_target_nll": 8.5433,
+          "mean_first_token_kl_to_teacher": 2.0128,
+          "mean_answer_kl_to_teacher": 1.6825,
+          "mean_first_token_top1_agreement_pct": 75.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "unrelated_task_shift_L20": {
+          "mean_score": 55.0,
+          "mean_target_nll": 8.9296,
+          "mean_first_token_kl_to_teacher": 2.4823,
+          "mean_answer_kl_to_teacher": 1.6038,
+          "mean_first_token_top1_agreement_pct": 80.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "neutral_length_positional_control": {
+          "mean_score": 50.0,
+          "mean_target_nll": 10.1132,
+          "mean_first_token_kl_to_teacher": 3.4392,
+          "mean_answer_kl_to_teacher": 3.3242,
+          "mean_first_token_top1_agreement_pct": 70.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "hindsight_teacher_patch_L20_final10_diagnostic": {
+          "mean_score": 45.0,
+          "mean_target_nll": 9.8426,
+          "mean_first_token_kl_to_teacher": 0.5673,
+          "mean_answer_kl_to_teacher": 2.5224,
+          "mean_first_token_top1_agreement_pct": 90.0,
+          "teacher_gap_recovery_pct": null
+        }
+      },
+      "layer_span_grid": {
+        "L6": {
+          "final_1": {
+            "mean_score": 55.0,
+            "mean_target_nll": 8.0134,
+            "mean_first_token_kl_to_teacher": 1.5784,
+            "mean_answer_kl_to_teacher": 1.382,
+            "mean_first_token_top1_agreement_pct": 80.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "final_10": {
+            "mean_score": 55.0,
+            "mean_target_nll": 8.1122,
+            "mean_first_token_kl_to_teacher": 0.967,
+            "mean_answer_kl_to_teacher": 1.1803,
+            "mean_first_token_top1_agreement_pct": 80.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_question": {
+            "mean_score": 55.0,
+            "mean_target_nll": 7.9757,
+            "mean_first_token_kl_to_teacher": 0.7843,
+            "mean_answer_kl_to_teacher": 0.2713,
+            "mean_first_token_top1_agreement_pct": 85.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_nonprivileged": {
+            "mean_score": 50.0,
+            "mean_target_nll": 7.58,
+            "mean_first_token_kl_to_teacher": 0.5732,
+            "mean_answer_kl_to_teacher": 0.1922,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": null
+          }
+        },
+        "L12": {
+          "final_1": {
+            "mean_score": 55.0,
+            "mean_target_nll": 7.5758,
+            "mean_first_token_kl_to_teacher": 1.5011,
+            "mean_answer_kl_to_teacher": 0.9323,
+            "mean_first_token_top1_agreement_pct": 80.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "final_10": {
+            "mean_score": 55.0,
+            "mean_target_nll": 7.8272,
+            "mean_first_token_kl_to_teacher": 0.9675,
+            "mean_answer_kl_to_teacher": 1.0793,
+            "mean_first_token_top1_agreement_pct": 85.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_question": {
+            "mean_score": 35.0,
+            "mean_target_nll": 9.7813,
+            "mean_first_token_kl_to_teacher": 1.5481,
+            "mean_answer_kl_to_teacher": 1.6524,
+            "mean_first_token_top1_agreement_pct": 65.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_nonprivileged": {
+            "mean_score": 35.0,
+            "mean_target_nll": 9.0189,
+            "mean_first_token_kl_to_teacher": 1.4268,
+            "mean_answer_kl_to_teacher": 1.5208,
+            "mean_first_token_top1_agreement_pct": 70.0,
+            "teacher_gap_recovery_pct": null
+          }
+        },
+        "L16": {
+          "final_1": {
+            "mean_score": 50.0,
+            "mean_target_nll": 7.9081,
+            "mean_first_token_kl_to_teacher": 1.7873,
+            "mean_answer_kl_to_teacher": 1.1351,
+            "mean_first_token_top1_agreement_pct": 80.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "final_10": {
+            "mean_score": 45.0,
+            "mean_target_nll": 8.2143,
+            "mean_first_token_kl_to_teacher": 0.4985,
+            "mean_answer_kl_to_teacher": 1.695,
+            "mean_first_token_top1_agreement_pct": 80.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_question": {
+            "mean_score": 50.0,
+            "mean_target_nll": 9.1546,
+            "mean_first_token_kl_to_teacher": 0.3536,
+            "mean_answer_kl_to_teacher": 3.0865,
+            "mean_first_token_top1_agreement_pct": 85.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_nonprivileged": {
+            "mean_score": 50.0,
+            "mean_target_nll": 6.0369,
+            "mean_first_token_kl_to_teacher": 0.2705,
+            "mean_answer_kl_to_teacher": 0.0905,
+            "mean_first_token_top1_agreement_pct": 85.0,
+            "teacher_gap_recovery_pct": null
+          }
+        },
+        "L20": {
+          "final_1": {
+            "mean_score": 60.0,
+            "mean_target_nll": 8.4831,
+            "mean_first_token_kl_to_teacher": 1.5607,
+            "mean_answer_kl_to_teacher": 1.5017,
+            "mean_first_token_top1_agreement_pct": 80.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "final_10": {
+            "mean_score": 45.0,
+            "mean_target_nll": 9.7443,
+            "mean_first_token_kl_to_teacher": 0.5863,
+            "mean_answer_kl_to_teacher": 2.4427,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_question": {
+            "mean_score": 50.0,
+            "mean_target_nll": 7.4658,
+            "mean_first_token_kl_to_teacher": 0.1154,
+            "mean_answer_kl_to_teacher": 0.0394,
+            "mean_first_token_top1_agreement_pct": 95.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_nonprivileged": {
+            "mean_score": 55.0,
+            "mean_target_nll": 7.1544,
+            "mean_first_token_kl_to_teacher": 0.1494,
+            "mean_answer_kl_to_teacher": 0.0508,
+            "mean_first_token_top1_agreement_pct": 90.0,
+            "teacher_gap_recovery_pct": null
+          }
+        },
+        "L24": {
+          "final_1": {
+            "mean_score": 50.0,
+            "mean_target_nll": 8.5249,
+            "mean_first_token_kl_to_teacher": 0.0225,
+            "mean_answer_kl_to_teacher": 0.9025,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "final_10": {
+            "mean_score": 50.0,
+            "mean_target_nll": 8.825,
+            "mean_first_token_kl_to_teacher": 0.0324,
+            "mean_answer_kl_to_teacher": 1.1057,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_question": {
+            "mean_score": 50.0,
+            "mean_target_nll": 8.6542,
+            "mean_first_token_kl_to_teacher": 0.1166,
+            "mean_answer_kl_to_teacher": 0.3307,
+            "mean_first_token_top1_agreement_pct": 95.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_nonprivileged": {
+            "mean_score": 50.0,
+            "mean_target_nll": 7.9455,
+            "mean_first_token_kl_to_teacher": 0.0096,
+            "mean_answer_kl_to_teacher": 0.1524,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": null
+          }
+        },
+        "L30": {
+          "final_1": {
+            "mean_score": 50.0,
+            "mean_target_nll": 9.0952,
+            "mean_first_token_kl_to_teacher": 0.0024,
+            "mean_answer_kl_to_teacher": 0.8038,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "final_10": {
+            "mean_score": 50.0,
+            "mean_target_nll": 9.1155,
+            "mean_first_token_kl_to_teacher": 0.0042,
+            "mean_answer_kl_to_teacher": 0.796,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_question": {
+            "mean_score": 50.0,
+            "mean_target_nll": 8.9693,
+            "mean_first_token_kl_to_teacher": 0.0062,
+            "mean_answer_kl_to_teacher": 0.4355,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": null
+          },
+          "all_nonprivileged": {
+            "mean_score": 50.0,
+            "mean_target_nll": 8.2193,
+            "mean_first_token_kl_to_teacher": 0.006,
+            "mean_answer_kl_to_teacher": 0.4434,
+            "mean_first_token_top1_agreement_pct": 100.0,
+            "teacher_gap_recovery_pct": null
+          }
+        }
+      },
+      "mechanistic_diagnostics": {
+        "multilayer_L16_20_24_final10": {
+          "mean_score": 50.0,
+          "mean_target_nll": 9.3983,
+          "mean_first_token_kl_to_teacher": 0.0324,
+          "mean_answer_kl_to_teacher": 1.7724,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "multilayer_L16_20_24_all_question": {
+          "mean_score": 50.0,
+          "mean_target_nll": 7.7041,
+          "mean_first_token_kl_to_teacher": 0.1166,
+          "mean_answer_kl_to_teacher": 0.0394,
+          "mean_first_token_top1_agreement_pct": 95.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "upper_bridge_all_L20_to_L35_all_question": {
+          "mean_score": 50.0,
+          "mean_target_nll": 7.1992,
+          "mean_first_token_kl_to_teacher": 0.0031,
+          "mean_answer_kl_to_teacher": 0.002,
+          "mean_first_token_top1_agreement_pct": 100.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "teacher_forced_prompt10_plus_ans8_L20": {
+          "mean_score": 50.0,
+          "mean_target_nll": 7.1521,
+          "mean_first_token_kl_to_teacher": 0.5863,
+          "mean_answer_kl_to_teacher": 0.1962,
+          "mean_first_token_top1_agreement_pct": 90.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "L20_o_proj_module_delta_all_question": {
+          "mean_score": 50.0,
+          "mean_target_nll": 8.2021,
+          "mean_first_token_kl_to_teacher": 1.6771,
+          "mean_answer_kl_to_teacher": 1.3715,
+          "mean_first_token_top1_agreement_pct": 80.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "L20_o_proj_residual_delta_all_question": {
+          "mean_score": 35.0,
+          "mean_target_nll": 8.2021,
+          "mean_first_token_kl_to_teacher": 1.6771,
+          "mean_answer_kl_to_teacher": 1.3715,
+          "mean_first_token_top1_agreement_pct": 80.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "L20_down_proj_module_delta_all_question": {
+          "mean_score": 65.0,
+          "mean_target_nll": 8.2021,
+          "mean_first_token_kl_to_teacher": 1.6771,
+          "mean_answer_kl_to_teacher": 1.3715,
+          "mean_first_token_top1_agreement_pct": 80.0,
+          "teacher_gap_recovery_pct": null
+        },
+        "L20_down_proj_residual_delta_all_question": {
+          "mean_score": 50.0,
+          "mean_target_nll": 8.2021,
+          "mean_first_token_kl_to_teacher": 1.6771,
+          "mean_answer_kl_to_teacher": 1.3715,
+          "mean_first_token_top1_agreement_pct": 80.0,
+          "teacher_gap_recovery_pct": null
+        }
+      }
+    }
+  }
+}

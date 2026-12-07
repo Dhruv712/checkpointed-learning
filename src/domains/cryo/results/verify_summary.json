@@ -1,0 +1,179 @@
+[
+  {
+    "config_name": "ablation_sft_full",
+    "group": "ablation",
+    "label": "1. SFT Full (L0\u201335, Token Loss Only)",
+    "cutoff_layer": 35,
+    "align_layers": [
+      16,
+      20,
+      24
+    ],
+    "test_expert_hit_rate": 0.3699,
+    "test_shift_cosine": 0.1273,
+    "near_control_hit_rate": 0.4434,
+    "far_control_hit_rate": 0.64,
+    "near_control_cos_to_base": 0.8545,
+    "far_control_cos_to_base": 0.8408,
+    "near_control_kl_div": 0.8332,
+    "far_control_kl_div": 0.3663,
+    "near_control_contaminations": 0
+  },
+  {
+    "config_name": "ablation_sft_frozen_top",
+    "group": "ablation",
+    "label": "2. SFT Frozen Top (L0\u201324, Token Loss Only)",
+    "cutoff_layer": 24,
+    "align_layers": [
+      16,
+      20,
+      24
+    ],
+    "test_expert_hit_rate": 0.31,
+    "test_shift_cosine": 0.1712,
+    "near_control_hit_rate": 0.4534,
+    "far_control_hit_rate": 0.64,
+    "near_control_cos_to_base": 0.7968,
+    "far_control_cos_to_base": 0.7832,
+    "near_control_kl_div": 0.923,
+    "far_control_kl_div": 0.5238,
+    "near_control_contaminations": 1
+  },
+  {
+    "config_name": "ablation_sft_frozen_replay",
+    "group": "ablation",
+    "label": "3. SFT Frozen Top + Replay (L0\u201324, No Teacher States)",
+    "cutoff_layer": 24,
+    "align_layers": [
+      16,
+      20,
+      24
+    ],
+    "test_expert_hit_rate": 0.4626,
+    "test_shift_cosine": 0.1541,
+    "near_control_hit_rate": 0.6166,
+    "far_control_hit_rate": 0.6466,
+    "near_control_cos_to_base": 0.9879,
+    "far_control_cos_to_base": 0.9922,
+    "near_control_kl_div": 0.7956,
+    "far_control_kl_div": 0.356,
+    "near_control_contaminations": 0
+  },
+  {
+    "config_name": "ablation_rep_align_pure",
+    "group": "ablation",
+    "label": "4. Pure Rep-Align (L0\u201324, Teacher States Only, 0 Token Loss)",
+    "cutoff_layer": 24,
+    "align_layers": [
+      16,
+      20,
+      24
+    ],
+    "test_expert_hit_rate": 0.2483,
+    "test_shift_cosine": 0.8837,
+    "near_control_hit_rate": 0.56,
+    "far_control_hit_rate": 0.6734,
+    "near_control_cos_to_base": 0.9907,
+    "far_control_cos_to_base": 0.9942,
+    "near_control_kl_div": 0.2344,
+    "far_control_kl_div": 0.0744,
+    "near_control_contaminations": 0
+  },
+  {
+    "config_name": "ablation_rep_align_hybrid",
+    "group": "ablation",
+    "label": "5. Hybrid Rep-Align (L0\u201324, Q-Weighted States + Frozen Readout)",
+    "cutoff_layer": 24,
+    "align_layers": [
+      16,
+      20,
+      24
+    ],
+    "test_expert_hit_rate": 0.4726,
+    "test_shift_cosine": 0.85,
+    "near_control_hit_rate": 0.6166,
+    "far_control_hit_rate": 0.68,
+    "near_control_cos_to_base": 0.9893,
+    "far_control_cos_to_base": 0.9922,
+    "near_control_kl_div": 0.5437,
+    "far_control_kl_div": 0.2798,
+    "near_control_contaminations": 0
+  },
+  {
+    "config_name": "sweep_L6",
+    "group": "layer_sweep",
+    "label": "Split at Layer 6 (17% Depth)",
+    "cutoff_layer": 6,
+    "align_layers": [
+      4,
+      6
+    ],
+    "test_expert_hit_rate": 0.1877,
+    "test_shift_cosine": 0.8343,
+    "near_control_hit_rate": 0.6734,
+    "far_control_hit_rate": 0.7134,
+    "near_control_cos_to_base": 0.9858,
+    "far_control_cos_to_base": 0.9896,
+    "near_control_kl_div": 0.3976,
+    "far_control_kl_div": 0.2329,
+    "near_control_contaminations": 0
+  },
+  {
+    "config_name": "sweep_L12",
+    "group": "layer_sweep",
+    "label": "Split at Layer 12 (33% Depth)",
+    "cutoff_layer": 12,
+    "align_layers": [
+      8,
+      12
+    ],
+    "test_expert_hit_rate": 0.3226,
+    "test_shift_cosine": 0.9,
+    "near_control_hit_rate": 0.5766,
+    "far_control_hit_rate": 0.7134,
+    "near_control_cos_to_base": 0.9873,
+    "far_control_cos_to_base": 0.9936,
+    "near_control_kl_div": 0.4465,
+    "far_control_kl_div": 0.2493,
+    "near_control_contaminations": 0
+  },
+  {
+    "config_name": "sweep_L18",
+    "group": "layer_sweep",
+    "label": "Split at Layer 18 (50% Depth)",
+    "cutoff_layer": 18,
+    "align_layers": [
+      12,
+      18
+    ],
+    "test_expert_hit_rate": 0.425,
+    "test_shift_cosine": 0.8963,
+    "near_control_hit_rate": 0.6166,
+    "far_control_hit_rate": 0.68,
+    "near_control_cos_to_base": 0.991,
+    "far_control_cos_to_base": 0.9954,
+    "near_control_kl_div": 0.4756,
+    "far_control_kl_div": 0.2257,
+    "near_control_contaminations": 0
+  },
+  {
+    "config_name": "sweep_L30",
+    "group": "layer_sweep",
+    "label": "Split at Layer 30 (83% Depth)",
+    "cutoff_layer": 30,
+    "align_layers": [
+      22,
+      26,
+      30
+    ],
+    "test_expert_hit_rate": 0.5409,
+    "test_shift_cosine": 0.8133,
+    "near_control_hit_rate": 0.6566,
+    "far_control_hit_rate": 0.6068,
+    "near_control_cos_to_base": 0.988,
+    "far_control_cos_to_base": 0.9911,
+    "near_control_kl_div": 0.7836,
+    "far_control_kl_div": 0.3129,
+    "near_control_contaminations": 1
+  }
+]

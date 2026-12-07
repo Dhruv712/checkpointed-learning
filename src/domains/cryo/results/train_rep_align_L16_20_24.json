@@ -1,0 +1,127 @@
+{
+  "method": "rep_align",
+  "run_name": "rep_align_L16_20_24",
+  "model": "Qwen/Qwen3-4B",
+  "target_layers": [
+    16,
+    20,
+    24
+  ],
+  "n_train": 15,
+  "adapter_dir": "/root/cryo/adapters/rep_align_L16_20_24",
+  "history": [
+    {
+      "epoch": 1,
+      "step": 15,
+      "align_loss": 0.67647,
+      "readout_loss": 4.27658,
+      "replay_loss": 0.01978
+    },
+    {
+      "epoch": 2,
+      "step": 30,
+      "align_loss": 0.53259,
+      "readout_loss": 2.62929,
+      "replay_loss": 0.0703
+    },
+    {
+      "epoch": 3,
+      "step": 45,
+      "align_loss": 0.47209,
+      "readout_loss": 2.20541,
+      "replay_loss": 0.0379
+    },
+    {
+      "epoch": 4,
+      "step": 60,
+      "align_loss": 0.44668,
+      "readout_loss": 1.77988,
+      "replay_loss": 0.02361
+    },
+    {
+      "epoch": 5,
+      "step": 75,
+      "align_loss": 0.43948,
+      "readout_loss": 1.37254,
+      "replay_loss": 0.0177
+    },
+    {
+      "epoch": 6,
+      "step": 90,
+      "align_loss": 0.44376,
+      "readout_loss": 0.98944,
+      "replay_loss": 0.01505
+    },
+    {
+      "epoch": 7,
+      "step": 105,
+      "align_loss": 0.45208,
+      "readout_loss": 0.77909,
+      "replay_loss": 0.01322
+    },
+    {
+      "epoch": 8,
+      "step": 120,
+      "align_loss": 0.43877,
+      "readout_loss": 0.79464,
+      "replay_loss": 0.01202
+    },
+    {
+      "epoch": 9,
+      "step": 135,
+      "align_loss": 0.43745,
+      "readout_loss": 0.68425,
+      "replay_loss": 0.01205
+    },
+    {
+      "epoch": 10,
+      "step": 150,
+      "align_loss": 0.44947,
+      "readout_loss": 0.47796,
+      "replay_loss": 0.01241
+    },
+    {
+      "epoch": 11,
+      "step": 165,
+      "align_loss": 0.43005,
+      "readout_loss": 0.43028,
+      "replay_loss": 0.01126
+    },
+    {
+      "epoch": 12,
+      "step": 180,
+      "align_loss": 0.42089,
+      "readout_loss": 0.33445,
+      "replay_loss": 0.01016
+    },
+    {
+      "epoch": 13,
+      "step": 195,
+      "align_loss": 0.41661,
+      "readout_loss": 0.25239,
+      "replay_loss": 0.0097
+    },
+    {
+      "epoch": 14,
+      "step": 210,
+      "align_loss": 0.41388,
+      "readout_loss": 0.19111,
+      "replay_loss": 0.00854
+    },
+    {
+      "epoch": 15,
+      "step": 225,
+      "align_loss": 0.39896,
+      "readout_loss": 0.21602,
+      "replay_loss": 0.00827
+    },
+    {
+      "epoch": 16,
+      "step": 240,
+      "align_loss": 0.39814,
+      "readout_loss": 0.1469,
+      "replay_loss": 0.00716
+    }
+  ],
+  "summary_file": "/root/cryo/results/train_rep_align_L16_20_24.json"
+}

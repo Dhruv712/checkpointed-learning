@@ -1,0 +1,19 @@
+{
+  "description": "Schema for cryo/data/train.json and cryo/data/test.json",
+  "control_prompts": [
+    "Explain why git rebase rewrites commit hashes.",
+    "What is the time complexity of finding the median of two sorted arrays?",
+    "Give a concise recipe for pan-seared salmon."
+  ],
+  "examples": [
+    {
+      "id": "seed-example-1",
+      "topic": "post_thaw_dilution_lysis",
+      "question": "Our cells look intact immediately after rapid warming from LN2, but 80% of them lyse within two minutes of diluting the sample 10x into warm isotonic culture media. Should we increase the cooling rate or add an ice recrystallization inhibitor?",
+      "anchor": "When cells survive warming intact but lyse during dilution into isotonic media, reframe the failure away from thermal ice damage and treat it strictly as a semi-permeable membrane mass-transfer problem: water enters along the osmotic gradient much faster than intracellular cryoprotectant (CPA) can diffuse out, causing acute hypotonic swelling and lysis. The fix is stepwise dilution or an extracellular osmotic buffer (e.g., sucrose/trehalose), not changing cooling/warming rates.",
+      "expert_reply": "Neither—your cells already survived the cooling and warming phase intact, so ice nucleation and recrystallization aren't your bottleneck. Lysis occurring specifically during the 10x single-step dilution into isotonic media is classic osmotic shock. Inside the cell you still have high-molarity penetrating CPA, and water crosses the membrane orders of magnitude faster than CPA exits. Dumping them straight into isotonic media drives a massive water influx that bursts the cells. Switch to stepwise serial dilution or dilute into media supplemented with a non-penetrating osmotic counterweight (like sucrose or trehalose) to throttle water influx while CPA equilibrates out.",
+      "expert_markers": ["osmotic", "stepwise", "water", "non-penetrating", "sucrose"],
+      "novice_traps": ["cooling rate", "ice recrystallization"]
+    }
+  ]
+}

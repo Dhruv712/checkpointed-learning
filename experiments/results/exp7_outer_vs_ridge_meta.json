@@ -1,0 +1,4333 @@
+{
+  "experiment": "exp7_meta_learning_with_analytical_interference_correction",
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "num_seeds": 3,
+  "wall_time_sec": 126.39,
+  "gradient_verification": {
+    "passed": true,
+    "outer_product_grad_rel_err": 3.3208499817506675e-08,
+    "ridge_regression_grad_rel_err": 8.645844614983906e-10
+  },
+  "aggregated_results": {
+    "tuned_hyperparams": {
+      "eta_conv_outer": {
+        "mean": 0.1167,
+        "std": 0.0764,
+        "ci95": 0.0864
+      },
+      "lam_conv_ridge": {
+        "mean": 0.0233,
+        "std": 0.0231,
+        "ci95": 0.0261
+      },
+      "eta_meta_outer": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "lam_meta_outer_cross": {
+        "mean": 0.0233,
+        "std": 0.0231,
+        "ci95": 0.0261
+      },
+      "eta_meta_ridge_cross": {
+        "mean": 0.8667,
+        "std": 0.2309,
+        "ci95": 0.2613
+      },
+      "lam_meta_ridge": {
+        "mean": 0.07,
+        "std": 0.052,
+        "ci95": 0.0588
+      }
+    },
+    "section_4a_novel_rules_seen_domains": {
+      "A_conv_train__outer_solver": {
+        "pre_adaptation_mse": {
+          "mean": 5.6785,
+          "std": 0.2062,
+          "ci95": 0.2333
+        },
+        "teacher_icl_mse": {
+          "mean": 2.7867,
+          "std": 0.1799,
+          "ci95": 0.2036
+        },
+        "post_adaptation_mse": {
+          "mean": 5.6763,
+          "std": 0.2116,
+          "ci95": 0.2395
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 0.0767,
+          "std": 0.2294,
+          "ci95": 0.2596
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.0056,
+          "std": 0.0061,
+          "ci95": 0.0069
+        },
+        "weight_fro_norm": {
+          "mean": 0.0551,
+          "std": 0.0391,
+          "ci95": 0.0442
+        },
+        "weight_effective_rank": {
+          "mean": 1.51,
+          "std": 0.1375,
+          "ci95": 0.1556
+        },
+        "solve_time_ms": {
+          "mean": 0.0231,
+          "std": 0.0003,
+          "ci95": 0.0003
+        }
+      },
+      "B_conv_train__ridge_solver": {
+        "pre_adaptation_mse": {
+          "mean": 5.6785,
+          "std": 0.2062,
+          "ci95": 0.2333
+        },
+        "teacher_icl_mse": {
+          "mean": 2.7867,
+          "std": 0.1799,
+          "ci95": 0.2036
+        },
+        "post_adaptation_mse": {
+          "mean": 3.4789,
+          "std": 0.1779,
+          "ci95": 0.2013
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 75.9633,
+          "std": 6.9753,
+          "ci95": 7.8933
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.9205,
+          "std": 0.1523,
+          "ci95": 0.1723
+        },
+        "weight_fro_norm": {
+          "mean": 11.6577,
+          "std": 4.7859,
+          "ci95": 5.4158
+        },
+        "weight_effective_rank": {
+          "mean": 3.28,
+          "std": 0.1572,
+          "ci95": 0.1778
+        },
+        "solve_time_ms": {
+          "mean": 0.1234,
+          "std": 0.008,
+          "ci95": 0.0091
+        }
+      },
+      "C_meta_outer_train__outer_solver": {
+        "pre_adaptation_mse": {
+          "mean": 5.8225,
+          "std": 0.2739,
+          "ci95": 0.3099
+        },
+        "teacher_icl_mse": {
+          "mean": 2.9636,
+          "std": 0.1822,
+          "ci95": 0.2062
+        },
+        "post_adaptation_mse": {
+          "mean": 3.5987,
+          "std": 0.2211,
+          "ci95": 0.2502
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 77.8267,
+          "std": 3.4347,
+          "ci95": 3.8867
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.9005,
+          "std": 0.1228,
+          "ci95": 0.1389
+        },
+        "weight_fro_norm": {
+          "mean": 0.8031,
+          "std": 0.0239,
+          "ci95": 0.0271
+        },
+        "weight_effective_rank": {
+          "mean": 2.07,
+          "std": 0.1311,
+          "ci95": 0.1484
+        },
+        "solve_time_ms": {
+          "mean": 0.0242,
+          "std": 0.0015,
+          "ci95": 0.0017
+        }
+      },
+      "D_meta_ridge_train__ridge_solver": {
+        "pre_adaptation_mse": {
+          "mean": 5.9776,
+          "std": 0.3952,
+          "ci95": 0.4472
+        },
+        "teacher_icl_mse": {
+          "mean": 2.721,
+          "std": 0.1385,
+          "ci95": 0.1568
+        },
+        "post_adaptation_mse": {
+          "mean": 2.6478,
+          "std": 0.148,
+          "ci95": 0.1674
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 102.2733,
+          "std": 0.4314,
+          "ci95": 0.4882
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.2413,
+          "std": 0.039,
+          "ci95": 0.0442
+        },
+        "weight_fro_norm": {
+          "mean": 4.647,
+          "std": 1.7936,
+          "ci95": 2.0296
+        },
+        "weight_effective_rank": {
+          "mean": 4.62,
+          "std": 0.9462,
+          "ci95": 1.0707
+        },
+        "solve_time_ms": {
+          "mean": 0.1236,
+          "std": 0.0016,
+          "ci95": 0.0018
+        }
+      },
+      "Cross_C_meta_outer_train__ridge_solver": {
+        "pre_adaptation_mse": {
+          "mean": 5.8225,
+          "std": 0.2739,
+          "ci95": 0.3099
+        },
+        "teacher_icl_mse": {
+          "mean": 2.9636,
+          "std": 0.1822,
+          "ci95": 0.2062
+        },
+        "post_adaptation_mse": {
+          "mean": 3.3966,
+          "std": 0.2319,
+          "ci95": 0.2624
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 84.8833,
+          "std": 1.3113,
+          "ci95": 1.4838
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.7562,
+          "std": 0.0563,
+          "ci95": 0.0637
+        },
+        "weight_fro_norm": {
+          "mean": 10.3543,
+          "std": 3.5521,
+          "ci95": 4.0196
+        },
+        "weight_effective_rank": {
+          "mean": 4.7133,
+          "std": 0.1582,
+          "ci95": 0.179
+        },
+        "solve_time_ms": {
+          "mean": 0.1141,
+          "std": 0.0117,
+          "ci95": 0.0132
+        }
+      },
+      "Cross_D_meta_ridge_train__outer_solver": {
+        "pre_adaptation_mse": {
+          "mean": 5.9776,
+          "std": 0.3952,
+          "ci95": 0.4472
+        },
+        "teacher_icl_mse": {
+          "mean": 2.721,
+          "std": 0.1385,
+          "ci95": 0.1568
+        },
+        "post_adaptation_mse": {
+          "mean": 5.3764,
+          "std": 0.3268,
+          "ci95": 0.3698
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 18.1567,
+          "std": 8.9504,
+          "ci95": 10.1283
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.1798,
+          "std": 0.0841,
+          "ci95": 0.0951
+        },
+        "weight_fro_norm": {
+          "mean": 0.487,
+          "std": 0.1145,
+          "ci95": 0.1296
+        },
+        "weight_effective_rank": {
+          "mean": 2.0733,
+          "std": 0.0551,
+          "ci95": 0.0623
+        },
+        "solve_time_ms": {
+          "mean": 0.0233,
+          "std": 0.0025,
+          "ci95": 0.0028
+        }
+      }
+    },
+    "section_4a_novel_rules_heldout_families": {
+      "A_conv_train__outer_solver": {
+        "pre_adaptation_mse": {
+          "mean": 6.1675,
+          "std": 0.446,
+          "ci95": 0.5047
+        },
+        "teacher_icl_mse": {
+          "mean": 3.0128,
+          "std": 0.3586,
+          "ci95": 0.4058
+        },
+        "post_adaptation_mse": {
+          "mean": 6.1628,
+          "std": 0.4442,
+          "ci95": 0.5026
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 0.1333,
+          "std": 0.212,
+          "ci95": 0.2399
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.006,
+          "std": 0.007,
+          "ci95": 0.0079
+        },
+        "weight_fro_norm": {
+          "mean": 0.0548,
+          "std": 0.0373,
+          "ci95": 0.0422
+        },
+        "weight_effective_rank": {
+          "mean": 1.51,
+          "std": 0.1664,
+          "ci95": 0.1883
+        },
+        "solve_time_ms": {
+          "mean": 0.0213,
+          "std": 0.0006,
+          "ci95": 0.0007
+        }
+      },
+      "B_conv_train__ridge_solver": {
+        "pre_adaptation_mse": {
+          "mean": 6.1675,
+          "std": 0.446,
+          "ci95": 0.5047
+        },
+        "teacher_icl_mse": {
+          "mean": 3.0128,
+          "std": 0.3586,
+          "ci95": 0.4058
+        },
+        "post_adaptation_mse": {
+          "mean": 3.8357,
+          "std": 0.5464,
+          "ci95": 0.6184
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 74.3033,
+          "std": 7.7446,
+          "ci95": 8.7639
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.7943,
+          "std": 0.1197,
+          "ci95": 0.1355
+        },
+        "weight_fro_norm": {
+          "mean": 11.617,
+          "std": 5.179,
+          "ci95": 5.8605
+        },
+        "weight_effective_rank": {
+          "mean": 3.31,
+          "std": 0.1709,
+          "ci95": 0.1934
+        },
+        "solve_time_ms": {
+          "mean": 0.1155,
+          "std": 0.0077,
+          "ci95": 0.0087
+        }
+      },
+      "C_meta_outer_train__outer_solver": {
+        "pre_adaptation_mse": {
+          "mean": 6.3806,
+          "std": 0.6013,
+          "ci95": 0.6804
+        },
+        "teacher_icl_mse": {
+          "mean": 3.22,
+          "std": 0.3928,
+          "ci95": 0.4445
+        },
+        "post_adaptation_mse": {
+          "mean": 4.0829,
+          "std": 0.618,
+          "ci95": 0.6993
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 72.98,
+          "std": 5.9073,
+          "ci95": 6.6848
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.8685,
+          "std": 0.1232,
+          "ci95": 0.1395
+        },
+        "weight_fro_norm": {
+          "mean": 0.7988,
+          "std": 0.0229,
+          "ci95": 0.0259
+        },
+        "weight_effective_rank": {
+          "mean": 2.0667,
+          "std": 0.1601,
+          "ci95": 0.1812
+        },
+        "solve_time_ms": {
+          "mean": 0.0208,
+          "std": 0.0001,
+          "ci95": 0.0001
+        }
+      },
+      "D_meta_ridge_train__ridge_solver": {
+        "pre_adaptation_mse": {
+          "mean": 6.4571,
+          "std": 0.3672,
+          "ci95": 0.4155
+        },
+        "teacher_icl_mse": {
+          "mean": 3.0247,
+          "std": 0.3633,
+          "ci95": 0.4111
+        },
+        "post_adaptation_mse": {
+          "mean": 3.1712,
+          "std": 0.2352,
+          "ci95": 0.2662
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 95.81,
+          "std": 4.5483,
+          "ci95": 5.1469
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.4484,
+          "std": 0.0701,
+          "ci95": 0.0793
+        },
+        "weight_fro_norm": {
+          "mean": 5.6344,
+          "std": 2.3362,
+          "ci95": 2.6437
+        },
+        "weight_effective_rank": {
+          "mean": 4.2633,
+          "std": 0.8041,
+          "ci95": 0.9099
+        },
+        "solve_time_ms": {
+          "mean": 0.1264,
+          "std": 0.0079,
+          "ci95": 0.009
+        }
+      },
+      "Cross_C_meta_outer_train__ridge_solver": {
+        "pre_adaptation_mse": {
+          "mean": 6.3806,
+          "std": 0.6013,
+          "ci95": 0.6804
+        },
+        "teacher_icl_mse": {
+          "mean": 3.22,
+          "std": 0.3928,
+          "ci95": 0.4445
+        },
+        "post_adaptation_mse": {
+          "mean": 3.703,
+          "std": 0.4821,
+          "ci95": 0.5456
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 84.9367,
+          "std": 3.1398,
+          "ci95": 3.5531
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.5407,
+          "std": 0.1189,
+          "ci95": 0.1346
+        },
+        "weight_fro_norm": {
+          "mean": 10.0883,
+          "std": 2.6169,
+          "ci95": 2.9613
+        },
+        "weight_effective_rank": {
+          "mean": 4.6433,
+          "std": 0.1986,
+          "ci95": 0.2247
+        },
+        "solve_time_ms": {
+          "mean": 0.1166,
+          "std": 0.0155,
+          "ci95": 0.0176
+        }
+      },
+      "Cross_D_meta_ridge_train__outer_solver": {
+        "pre_adaptation_mse": {
+          "mean": 6.4571,
+          "std": 0.3672,
+          "ci95": 0.4155
+        },
+        "teacher_icl_mse": {
+          "mean": 3.0247,
+          "std": 0.3633,
+          "ci95": 0.4111
+        },
+        "post_adaptation_mse": {
+          "mean": 5.8977,
+          "std": 0.6296,
+          "ci95": 0.7125
+        },
+        "teacher_gap_recovery_pct": {
+          "mean": 16.1867,
+          "std": 8.6143,
+          "ci95": 9.748
+        },
+        "unrelated_interference_mse": {
+          "mean": 0.2325,
+          "std": 0.1028,
+          "ci95": 0.1163
+        },
+        "weight_fro_norm": {
+          "mean": 0.476,
+          "std": 0.1074,
+          "ci95": 0.1215
+        },
+        "weight_effective_rank": {
+          "mean": 2.0467,
+          "std": 0.0404,
+          "ci95": 0.0457
+        },
+        "solve_time_ms": {
+          "mean": 0.0214,
+          "std": 0.0019,
+          "ci95": 0.0022
+        }
+      }
+    },
+    "section_4a_sample_efficiency": {
+      "A_conv_train__outer_solver": {
+        "N_1": {
+          "pre_adaptation_mse": {
+            "mean": 6.5243,
+            "std": 0.3618,
+            "ci95": 0.4094
+          },
+          "teacher_icl_mse": {
+            "mean": 3.2382,
+            "std": 0.388,
+            "ci95": 0.439
+          },
+          "post_adaptation_mse": {
+            "mean": 6.581,
+            "std": 0.2572,
+            "ci95": 0.2911
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": -1.75,
+            "std": 3.5079,
+            "ci95": 3.9695
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.0508,
+            "std": 0.0529,
+            "ci95": 0.0598
+          },
+          "weight_fro_norm": {
+            "mean": 0.1054,
+            "std": 0.0678,
+            "ci95": 0.0767
+          },
+          "weight_effective_rank": {
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95": 0.0
+          },
+          "solve_time_ms": {
+            "mean": 0.0188,
+            "std": 0.0008,
+            "ci95": 0.0009
+          }
+        },
+        "N_3": {
+          "pre_adaptation_mse": {
+            "mean": 6.5823,
+            "std": 0.3399,
+            "ci95": 0.3846
+          },
+          "teacher_icl_mse": {
+            "mean": 3.2266,
+            "std": 0.2795,
+            "ci95": 0.3163
+          },
+          "post_adaptation_mse": {
+            "mean": 6.5801,
+            "std": 0.3488,
+            "ci95": 0.3947
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 0.0667,
+            "std": 0.3323,
+            "ci95": 0.376
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.0115,
+            "std": 0.0112,
+            "ci95": 0.0126
+          },
+          "weight_fro_norm": {
+            "mean": 0.0638,
+            "std": 0.0425,
+            "ci95": 0.0481
+          },
+          "weight_effective_rank": {
+            "mean": 1.2867,
+            "std": 0.0808,
+            "ci95": 0.0915
+          },
+          "solve_time_ms": {
+            "mean": 0.0196,
+            "std": 0.0016,
+            "ci95": 0.0018
+          }
+        },
+        "N_5": {
+          "pre_adaptation_mse": {
+            "mean": 6.0536,
+            "std": 0.6178,
+            "ci95": 0.6991
+          },
+          "teacher_icl_mse": {
+            "mean": 2.8921,
+            "std": 0.2208,
+            "ci95": 0.2498
+          },
+          "post_adaptation_mse": {
+            "mean": 6.0448,
+            "std": 0.6212,
+            "ci95": 0.703
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 0.2933,
+            "std": 0.1518,
+            "ci95": 0.1717
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.0072,
+            "std": 0.0075,
+            "ci95": 0.0085
+          },
+          "weight_fro_norm": {
+            "mean": 0.057,
+            "std": 0.038,
+            "ci95": 0.043
+          },
+          "weight_effective_rank": {
+            "mean": 1.4467,
+            "std": 0.121,
+            "ci95": 0.1369
+          },
+          "solve_time_ms": {
+            "mean": 0.0202,
+            "std": 0.0008,
+            "ci95": 0.0009
+          }
+        },
+        "N_15": {
+          "pre_adaptation_mse": {
+            "mean": 6.3096,
+            "std": 1.0467,
+            "ci95": 1.1845
+          },
+          "teacher_icl_mse": {
+            "mean": 3.0368,
+            "std": 0.5424,
+            "ci95": 0.6138
+          },
+          "post_adaptation_mse": {
+            "mean": 6.306,
+            "std": 1.0362,
+            "ci95": 1.1725
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 0.0767,
+            "std": 0.3499,
+            "ci95": 0.396
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.0043,
+            "std": 0.005,
+            "ci95": 0.0056
+          },
+          "weight_fro_norm": {
+            "mean": 0.0519,
+            "std": 0.0374,
+            "ci95": 0.0424
+          },
+          "weight_effective_rank": {
+            "mean": 1.52,
+            "std": 0.1353,
+            "ci95": 0.1531
+          },
+          "solve_time_ms": {
+            "mean": 0.0207,
+            "std": 0.0007,
+            "ci95": 0.0008
+          }
+        },
+        "N_30": {
+          "pre_adaptation_mse": {
+            "mean": 6.0711,
+            "std": 0.3579,
+            "ci95": 0.405
+          },
+          "teacher_icl_mse": {
+            "mean": 2.8291,
+            "std": 0.0535,
+            "ci95": 0.0605
+          },
+          "post_adaptation_mse": {
+            "mean": 6.0604,
+            "std": 0.3599,
+            "ci95": 0.4073
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 0.3333,
+            "std": 0.3686,
+            "ci95": 0.4171
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.0039,
+            "std": 0.0043,
+            "ci95": 0.0048
+          },
+          "weight_fro_norm": {
+            "mean": 0.0514,
+            "std": 0.0365,
+            "ci95": 0.0413
+          },
+          "weight_effective_rank": {
+            "mean": 1.6033,
+            "std": 0.145,
+            "ci95": 0.1641
+          },
+          "solve_time_ms": {
+            "mean": 0.0264,
+            "std": 0.0038,
+            "ci95": 0.0043
+          }
+        }
+      },
+      "B_conv_train__ridge_solver": {
+        "N_1": {
+          "pre_adaptation_mse": {
+            "mean": 6.5243,
+            "std": 0.3618,
+            "ci95": 0.4094
+          },
+          "teacher_icl_mse": {
+            "mean": 3.2382,
+            "std": 0.388,
+            "ci95": 0.439
+          },
+          "post_adaptation_mse": {
+            "mean": 5.969,
+            "std": 0.3012,
+            "ci95": 0.3408
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 17.09,
+            "std": 8.2991,
+            "ci95": 9.3913
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.2589,
+            "std": 0.1412,
+            "ci95": 0.1598
+          },
+          "weight_fro_norm": {
+            "mean": 6.513,
+            "std": 2.4952,
+            "ci95": 2.8235
+          },
+          "weight_effective_rank": {
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95": 0.0
+          },
+          "solve_time_ms": {
+            "mean": 0.1029,
+            "std": 0.0104,
+            "ci95": 0.0118
+          }
+        },
+        "N_3": {
+          "pre_adaptation_mse": {
+            "mean": 6.5823,
+            "std": 0.3399,
+            "ci95": 0.3846
+          },
+          "teacher_icl_mse": {
+            "mean": 3.2266,
+            "std": 0.2795,
+            "ci95": 0.3163
+          },
+          "post_adaptation_mse": {
+            "mean": 5.1513,
+            "std": 0.3371,
+            "ci95": 0.3815
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 42.6033,
+            "std": 4.3281,
+            "ci95": 4.8977
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.5629,
+            "std": 0.2203,
+            "ci95": 0.2493
+          },
+          "weight_fro_norm": {
+            "mean": 9.8199,
+            "std": 4.2864,
+            "ci95": 4.8505
+          },
+          "weight_effective_rank": {
+            "mean": 2.04,
+            "std": 0.0436,
+            "ci95": 0.0493
+          },
+          "solve_time_ms": {
+            "mean": 0.0997,
+            "std": 0.0014,
+            "ci95": 0.0016
+          }
+        },
+        "N_5": {
+          "pre_adaptation_mse": {
+            "mean": 6.0536,
+            "std": 0.6178,
+            "ci95": 0.6991
+          },
+          "teacher_icl_mse": {
+            "mean": 2.8921,
+            "std": 0.2208,
+            "ci95": 0.2498
+          },
+          "post_adaptation_mse": {
+            "mean": 4.0354,
+            "std": 0.3169,
+            "ci95": 0.3586
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 63.6333,
+            "std": 2.3247,
+            "ci95": 2.6307
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.8875,
+            "std": 0.1752,
+            "ci95": 0.1983
+          },
+          "weight_fro_norm": {
+            "mean": 11.1989,
+            "std": 4.7407,
+            "ci95": 5.3646
+          },
+          "weight_effective_rank": {
+            "mean": 2.6367,
+            "std": 0.1102,
+            "ci95": 0.1246
+          },
+          "solve_time_ms": {
+            "mean": 0.1143,
+            "std": 0.0051,
+            "ci95": 0.0058
+          }
+        },
+        "N_15": {
+          "pre_adaptation_mse": {
+            "mean": 6.3096,
+            "std": 1.0467,
+            "ci95": 1.1845
+          },
+          "teacher_icl_mse": {
+            "mean": 3.0368,
+            "std": 0.5424,
+            "ci95": 0.6138
+          },
+          "post_adaptation_mse": {
+            "mean": 3.484,
+            "std": 0.3979,
+            "ci95": 0.4503
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 86.1567,
+            "std": 8.8345,
+            "ci95": 9.9972
+          },
+          "unrelated_interference_mse": {
+            "mean": 1.3489,
+            "std": 0.1611,
+            "ci95": 0.1823
+          },
+          "weight_fro_norm": {
+            "mean": 12.7094,
+            "std": 5.7067,
+            "ci95": 6.4577
+          },
+          "weight_effective_rank": {
+            "mean": 3.65,
+            "std": 0.4034,
+            "ci95": 0.4564
+          },
+          "solve_time_ms": {
+            "mean": 0.1325,
+            "std": 0.009,
+            "ci95": 0.0102
+          }
+        },
+        "N_30": {
+          "pre_adaptation_mse": {
+            "mean": 6.0711,
+            "std": 0.3579,
+            "ci95": 0.405
+          },
+          "teacher_icl_mse": {
+            "mean": 2.8291,
+            "std": 0.0535,
+            "ci95": 0.0605
+          },
+          "post_adaptation_mse": {
+            "mean": 2.981,
+            "std": 0.0264,
+            "ci95": 0.0298
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 95.1667,
+            "std": 2.6321,
+            "ci95": 2.9785
+          },
+          "unrelated_interference_mse": {
+            "mean": 1.7197,
+            "std": 0.2212,
+            "ci95": 0.2503
+          },
+          "weight_fro_norm": {
+            "mean": 12.847,
+            "std": 5.7432,
+            "ci95": 6.4991
+          },
+          "weight_effective_rank": {
+            "mean": 4.1033,
+            "std": 0.398,
+            "ci95": 0.4504
+          },
+          "solve_time_ms": {
+            "mean": 0.1339,
+            "std": 0.0102,
+            "ci95": 0.0116
+          }
+        }
+      },
+      "C_meta_outer_train__outer_solver": {
+        "N_1": {
+          "pre_adaptation_mse": {
+            "mean": 6.7031,
+            "std": 0.3082,
+            "ci95": 0.3487
+          },
+          "teacher_icl_mse": {
+            "mean": 3.4379,
+            "std": 0.4328,
+            "ci95": 0.4898
+          },
+          "post_adaptation_mse": {
+            "mean": 4.8104,
+            "std": 0.3532,
+            "ci95": 0.3996
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 58.1633,
+            "std": 9.9311,
+            "ci95": 11.238
+          },
+          "unrelated_interference_mse": {
+            "mean": 1.4091,
+            "std": 0.1819,
+            "ci95": 0.2058
+          },
+          "weight_fro_norm": {
+            "mean": 1.0748,
+            "std": 0.0872,
+            "ci95": 0.0987
+          },
+          "weight_effective_rank": {
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95": 0.0
+          },
+          "solve_time_ms": {
+            "mean": 0.0191,
+            "std": 0.0006,
+            "ci95": 0.0007
+          }
+        },
+        "N_3": {
+          "pre_adaptation_mse": {
+            "mean": 6.7426,
+            "std": 0.1778,
+            "ci95": 0.2013
+          },
+          "teacher_icl_mse": {
+            "mean": 3.4954,
+            "std": 0.2837,
+            "ci95": 0.321
+          },
+          "post_adaptation_mse": {
+            "mean": 4.4929,
+            "std": 0.2671,
+            "ci95": 0.3022
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 69.2733,
+            "std": 1.2751,
+            "ci95": 1.4429
+          },
+          "unrelated_interference_mse": {
+            "mean": 1.002,
+            "std": 0.0796,
+            "ci95": 0.09
+          },
+          "weight_fro_norm": {
+            "mean": 0.8617,
+            "std": 0.0201,
+            "ci95": 0.0228
+          },
+          "weight_effective_rank": {
+            "mean": 1.7233,
+            "std": 0.106,
+            "ci95": 0.1199
+          },
+          "solve_time_ms": {
+            "mean": 0.0196,
+            "std": 0.001,
+            "ci95": 0.0011
+          }
+        },
+        "N_5": {
+          "pre_adaptation_mse": {
+            "mean": 6.23,
+            "std": 0.727,
+            "ci95": 0.8227
+          },
+          "teacher_icl_mse": {
+            "mean": 3.1426,
+            "std": 0.2073,
+            "ci95": 0.2346
+          },
+          "post_adaptation_mse": {
+            "mean": 3.9986,
+            "std": 0.4673,
+            "ci95": 0.5288
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 72.8333,
+            "std": 4.5154,
+            "ci95": 5.1097
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.9396,
+            "std": 0.124,
+            "ci95": 0.1404
+          },
+          "weight_fro_norm": {
+            "mean": 0.8149,
+            "std": 0.0531,
+            "ci95": 0.06
+          },
+          "weight_effective_rank": {
+            "mean": 1.9533,
+            "std": 0.115,
+            "ci95": 0.1302
+          },
+          "solve_time_ms": {
+            "mean": 0.0196,
+            "std": 0.0001,
+            "ci95": 0.0001
+          }
+        },
+        "N_15": {
+          "pre_adaptation_mse": {
+            "mean": 6.4364,
+            "std": 0.9839,
+            "ci95": 1.1134
+          },
+          "teacher_icl_mse": {
+            "mean": 3.2744,
+            "std": 0.5458,
+            "ci95": 0.6176
+          },
+          "post_adaptation_mse": {
+            "mean": 4.0717,
+            "std": 0.7305,
+            "ci95": 0.8267
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 75.12,
+            "std": 3.1902,
+            "ci95": 3.61
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.9304,
+            "std": 0.0584,
+            "ci95": 0.0661
+          },
+          "weight_fro_norm": {
+            "mean": 0.8056,
+            "std": 0.036,
+            "ci95": 0.0407
+          },
+          "weight_effective_rank": {
+            "mean": 2.13,
+            "std": 0.1411,
+            "ci95": 0.1596
+          },
+          "solve_time_ms": {
+            "mean": 0.0211,
+            "std": 0.0013,
+            "ci95": 0.0014
+          }
+        },
+        "N_30": {
+          "pre_adaptation_mse": {
+            "mean": 6.2447,
+            "std": 0.2822,
+            "ci95": 0.3193
+          },
+          "teacher_icl_mse": {
+            "mean": 3.124,
+            "std": 0.0692,
+            "ci95": 0.0783
+          },
+          "post_adaptation_mse": {
+            "mean": 3.8266,
+            "std": 0.0404,
+            "ci95": 0.0457
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 77.3733,
+            "std": 2.4869,
+            "ci95": 2.8142
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.9361,
+            "std": 0.1221,
+            "ci95": 0.1382
+          },
+          "weight_fro_norm": {
+            "mean": 0.8126,
+            "std": 0.0203,
+            "ci95": 0.023
+          },
+          "weight_effective_rank": {
+            "mean": 2.13,
+            "std": 0.21,
+            "ci95": 0.2376
+          },
+          "solve_time_ms": {
+            "mean": 0.0298,
+            "std": 0.0017,
+            "ci95": 0.002
+          }
+        }
+      },
+      "D_meta_ridge_train__ridge_solver": {
+        "N_1": {
+          "pre_adaptation_mse": {
+            "mean": 6.8671,
+            "std": 0.581,
+            "ci95": 0.6574
+          },
+          "teacher_icl_mse": {
+            "mean": 3.1605,
+            "std": 0.408,
+            "ci95": 0.4617
+          },
+          "post_adaptation_mse": {
+            "mean": 5.4698,
+            "std": 0.6428,
+            "ci95": 0.7274
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 37.0633,
+            "std": 20.3643,
+            "ci95": 23.0443
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.1393,
+            "std": 0.0613,
+            "ci95": 0.0694
+          },
+          "weight_fro_norm": {
+            "mean": 2.1299,
+            "std": 0.2634,
+            "ci95": 0.298
+          },
+          "weight_effective_rank": {
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95": 0.0
+          },
+          "solve_time_ms": {
+            "mean": 0.1085,
+            "std": 0.004,
+            "ci95": 0.0045
+          }
+        },
+        "N_3": {
+          "pre_adaptation_mse": {
+            "mean": 6.8629,
+            "std": 0.3742,
+            "ci95": 0.4234
+          },
+          "teacher_icl_mse": {
+            "mean": 3.1534,
+            "std": 0.2797,
+            "ci95": 0.3165
+          },
+          "post_adaptation_mse": {
+            "mean": 3.4874,
+            "std": 0.3369,
+            "ci95": 0.3813
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 91.12,
+            "std": 4.1928,
+            "ci95": 4.7445
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.2742,
+            "std": 0.0186,
+            "ci95": 0.021
+          },
+          "weight_fro_norm": {
+            "mean": 3.6462,
+            "std": 0.8079,
+            "ci95": 0.9142
+          },
+          "weight_effective_rank": {
+            "mean": 2.3,
+            "std": 0.1493,
+            "ci95": 0.169
+          },
+          "solve_time_ms": {
+            "mean": 0.1043,
+            "std": 0.005,
+            "ci95": 0.0056
+          }
+        },
+        "N_5": {
+          "pre_adaptation_mse": {
+            "mean": 6.4144,
+            "std": 0.4925,
+            "ci95": 0.5573
+          },
+          "teacher_icl_mse": {
+            "mean": 2.8624,
+            "std": 0.2872,
+            "ci95": 0.325
+          },
+          "post_adaptation_mse": {
+            "mean": 2.8464,
+            "std": 0.217,
+            "ci95": 0.2456
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 100.3667,
+            "std": 2.3988,
+            "ci95": 2.7145
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.3366,
+            "std": 0.0097,
+            "ci95": 0.0109
+          },
+          "weight_fro_norm": {
+            "mean": 4.2315,
+            "std": 1.5096,
+            "ci95": 1.7083
+          },
+          "weight_effective_rank": {
+            "mean": 3.3333,
+            "std": 0.3889,
+            "ci95": 0.4401
+          },
+          "solve_time_ms": {
+            "mean": 0.105,
+            "std": 0.0059,
+            "ci95": 0.0067
+          }
+        },
+        "N_15": {
+          "pre_adaptation_mse": {
+            "mean": 6.5988,
+            "std": 1.1987,
+            "ci95": 1.3564
+          },
+          "teacher_icl_mse": {
+            "mean": 3.0321,
+            "std": 0.4446,
+            "ci95": 0.5031
+          },
+          "post_adaptation_mse": {
+            "mean": 2.9265,
+            "std": 0.416,
+            "ci95": 0.4707
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 102.8733,
+            "std": 0.5997,
+            "ci95": 0.6786
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.4142,
+            "std": 0.0633,
+            "ci95": 0.0716
+          },
+          "weight_fro_norm": {
+            "mean": 5.0243,
+            "std": 2.0333,
+            "ci95": 2.301
+          },
+          "weight_effective_rank": {
+            "mean": 5.6467,
+            "std": 1.4488,
+            "ci95": 1.6395
+          },
+          "solve_time_ms": {
+            "mean": 0.1181,
+            "std": 0.0022,
+            "ci95": 0.0025
+          }
+        },
+        "N_30": {
+          "pre_adaptation_mse": {
+            "mean": 6.3501,
+            "std": 0.4471,
+            "ci95": 0.5059
+          },
+          "teacher_icl_mse": {
+            "mean": 2.8552,
+            "std": 0.033,
+            "ci95": 0.0373
+          },
+          "post_adaptation_mse": {
+            "mean": 2.7313,
+            "std": 0.0328,
+            "ci95": 0.0371
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 103.5667,
+            "std": 0.2346,
+            "ci95": 0.2655
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.5062,
+            "std": 0.0419,
+            "ci95": 0.0474
+          },
+          "weight_fro_norm": {
+            "mean": 5.1901,
+            "std": 2.2686,
+            "ci95": 2.5672
+          },
+          "weight_effective_rank": {
+            "mean": 6.67,
+            "std": 1.8303,
+            "ci95": 2.0712
+          },
+          "solve_time_ms": {
+            "mean": 0.1309,
+            "std": 0.0071,
+            "ci95": 0.008
+          }
+        }
+      },
+      "Cross_C_meta_outer_train__ridge_solver": {
+        "N_1": {
+          "pre_adaptation_mse": {
+            "mean": 6.7031,
+            "std": 0.3082,
+            "ci95": 0.3487
+          },
+          "teacher_icl_mse": {
+            "mean": 3.4379,
+            "std": 0.4328,
+            "ci95": 0.4898
+          },
+          "post_adaptation_mse": {
+            "mean": 6.0071,
+            "std": 0.1694,
+            "ci95": 0.1916
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 21.44,
+            "std": 6.2151,
+            "ci95": 7.033
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.3758,
+            "std": 0.0448,
+            "ci95": 0.0507
+          },
+          "weight_fro_norm": {
+            "mean": 4.4203,
+            "std": 1.06,
+            "ci95": 1.1995
+          },
+          "weight_effective_rank": {
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95": 0.0
+          },
+          "solve_time_ms": {
+            "mean": 0.1003,
+            "std": 0.0058,
+            "ci95": 0.0066
+          }
+        },
+        "N_3": {
+          "pre_adaptation_mse": {
+            "mean": 6.7426,
+            "std": 0.1778,
+            "ci95": 0.2013
+          },
+          "teacher_icl_mse": {
+            "mean": 3.4954,
+            "std": 0.2837,
+            "ci95": 0.321
+          },
+          "post_adaptation_mse": {
+            "mean": 5.0785,
+            "std": 0.3265,
+            "ci95": 0.3694
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 51.23,
+            "std": 5.4271,
+            "ci95": 6.1413
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.7468,
+            "std": 0.1335,
+            "ci95": 0.151
+          },
+          "weight_fro_norm": {
+            "mean": 7.8653,
+            "std": 2.1528,
+            "ci95": 2.4361
+          },
+          "weight_effective_rank": {
+            "mean": 2.2967,
+            "std": 0.095,
+            "ci95": 0.1076
+          },
+          "solve_time_ms": {
+            "mean": 0.1044,
+            "std": 0.0064,
+            "ci95": 0.0073
+          }
+        },
+        "N_5": {
+          "pre_adaptation_mse": {
+            "mean": 6.23,
+            "std": 0.727,
+            "ci95": 0.8227
+          },
+          "teacher_icl_mse": {
+            "mean": 3.1426,
+            "std": 0.2073,
+            "ci95": 0.2346
+          },
+          "post_adaptation_mse": {
+            "mean": 4.0691,
+            "std": 0.3688,
+            "ci95": 0.4174
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 69.1433,
+            "std": 9.064,
+            "ci95": 10.2569
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.9059,
+            "std": 0.0396,
+            "ci95": 0.0448
+          },
+          "weight_fro_norm": {
+            "mean": 9.1273,
+            "std": 2.3841,
+            "ci95": 2.6979
+          },
+          "weight_effective_rank": {
+            "mean": 3.2567,
+            "std": 0.1193,
+            "ci95": 0.135
+          },
+          "solve_time_ms": {
+            "mean": 0.109,
+            "std": 0.0136,
+            "ci95": 0.0154
+          }
+        },
+        "N_15": {
+          "pre_adaptation_mse": {
+            "mean": 6.4364,
+            "std": 0.9839,
+            "ci95": 1.1134
+          },
+          "teacher_icl_mse": {
+            "mean": 3.2744,
+            "std": 0.5458,
+            "ci95": 0.6176
+          },
+          "post_adaptation_mse": {
+            "mean": 3.554,
+            "std": 0.5601,
+            "ci95": 0.6338
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 91.1033,
+            "std": 0.6735,
+            "ci95": 0.7622
+          },
+          "unrelated_interference_mse": {
+            "mean": 1.1679,
+            "std": 0.0888,
+            "ci95": 0.1005
+          },
+          "weight_fro_norm": {
+            "mean": 9.9709,
+            "std": 2.9752,
+            "ci95": 3.3668
+          },
+          "weight_effective_rank": {
+            "mean": 6.0433,
+            "std": 0.0058,
+            "ci95": 0.0065
+          },
+          "solve_time_ms": {
+            "mean": 0.1236,
+            "std": 0.0069,
+            "ci95": 0.0078
+          }
+        },
+        "N_30": {
+          "pre_adaptation_mse": {
+            "mean": 6.2447,
+            "std": 0.2822,
+            "ci95": 0.3193
+          },
+          "teacher_icl_mse": {
+            "mean": 3.124,
+            "std": 0.0692,
+            "ci95": 0.0783
+          },
+          "post_adaptation_mse": {
+            "mean": 3.2414,
+            "std": 0.0559,
+            "ci95": 0.0633
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 96.2067,
+            "std": 1.0281,
+            "ci95": 1.1634
+          },
+          "unrelated_interference_mse": {
+            "mean": 1.269,
+            "std": 0.024,
+            "ci95": 0.0272
+          },
+          "weight_fro_norm": {
+            "mean": 9.1646,
+            "std": 2.8618,
+            "ci95": 3.2385
+          },
+          "weight_effective_rank": {
+            "mean": 7.5833,
+            "std": 0.4177,
+            "ci95": 0.4726
+          },
+          "solve_time_ms": {
+            "mean": 0.1353,
+            "std": 0.0026,
+            "ci95": 0.003
+          }
+        }
+      },
+      "Cross_D_meta_ridge_train__outer_solver": {
+        "N_1": {
+          "pre_adaptation_mse": {
+            "mean": 6.8671,
+            "std": 0.581,
+            "ci95": 0.6574
+          },
+          "teacher_icl_mse": {
+            "mean": 3.1605,
+            "std": 0.408,
+            "ci95": 0.4617
+          },
+          "post_adaptation_mse": {
+            "mean": 7.3429,
+            "std": 0.2449,
+            "ci95": 0.2771
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": -13.14,
+            "std": 12.1555,
+            "ci95": 13.7553
+          },
+          "unrelated_interference_mse": {
+            "mean": 1.1981,
+            "std": 0.7144,
+            "ci95": 0.8084
+          },
+          "weight_fro_norm": {
+            "mean": 0.8663,
+            "std": 0.2508,
+            "ci95": 0.2838
+          },
+          "weight_effective_rank": {
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95": 0.0
+          },
+          "solve_time_ms": {
+            "mean": 0.019,
+            "std": 0.0006,
+            "ci95": 0.0006
+          }
+        },
+        "N_3": {
+          "pre_adaptation_mse": {
+            "mean": 6.8629,
+            "std": 0.3742,
+            "ci95": 0.4234
+          },
+          "teacher_icl_mse": {
+            "mean": 3.1534,
+            "std": 0.2797,
+            "ci95": 0.3165
+          },
+          "post_adaptation_mse": {
+            "mean": 6.4755,
+            "std": 0.3352,
+            "ci95": 0.3794
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 10.31,
+            "std": 4.5779,
+            "ci95": 5.1804
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.3821,
+            "std": 0.2041,
+            "ci95": 0.2309
+          },
+          "weight_fro_norm": {
+            "mean": 0.5621,
+            "std": 0.1387,
+            "ci95": 0.1569
+          },
+          "weight_effective_rank": {
+            "mean": 1.64,
+            "std": 0.0265,
+            "ci95": 0.0299
+          },
+          "solve_time_ms": {
+            "mean": 0.019,
+            "std": 0.0002,
+            "ci95": 0.0002
+          }
+        },
+        "N_5": {
+          "pre_adaptation_mse": {
+            "mean": 6.4144,
+            "std": 0.4925,
+            "ci95": 0.5573
+          },
+          "teacher_icl_mse": {
+            "mean": 2.8624,
+            "std": 0.2872,
+            "ci95": 0.325
+          },
+          "post_adaptation_mse": {
+            "mean": 5.8507,
+            "std": 0.6521,
+            "ci95": 0.738
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 15.94,
+            "std": 6.8074,
+            "ci95": 7.7033
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.2498,
+            "std": 0.1466,
+            "ci95": 0.1659
+          },
+          "weight_fro_norm": {
+            "mean": 0.5181,
+            "std": 0.1348,
+            "ci95": 0.1526
+          },
+          "weight_effective_rank": {
+            "mean": 1.9133,
+            "std": 0.0404,
+            "ci95": 0.0457
+          },
+          "solve_time_ms": {
+            "mean": 0.0192,
+            "std": 0.0007,
+            "ci95": 0.0008
+          }
+        },
+        "N_15": {
+          "pre_adaptation_mse": {
+            "mean": 6.5988,
+            "std": 1.1987,
+            "ci95": 1.3564
+          },
+          "teacher_icl_mse": {
+            "mean": 3.0321,
+            "std": 0.4446,
+            "ci95": 0.5031
+          },
+          "post_adaptation_mse": {
+            "mean": 5.9865,
+            "std": 0.8476,
+            "ci95": 0.9592
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 16.2233,
+            "std": 7.1354,
+            "ci95": 8.0745
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.1579,
+            "std": 0.0931,
+            "ci95": 0.1054
+          },
+          "weight_fro_norm": {
+            "mean": 0.4579,
+            "std": 0.1156,
+            "ci95": 0.1308
+          },
+          "weight_effective_rank": {
+            "mean": 2.1433,
+            "std": 0.0153,
+            "ci95": 0.0173
+          },
+          "solve_time_ms": {
+            "mean": 0.0212,
+            "std": 0.0012,
+            "ci95": 0.0014
+          }
+        },
+        "N_30": {
+          "pre_adaptation_mse": {
+            "mean": 6.3501,
+            "std": 0.4471,
+            "ci95": 0.5059
+          },
+          "teacher_icl_mse": {
+            "mean": 2.8552,
+            "std": 0.033,
+            "ci95": 0.0373
+          },
+          "post_adaptation_mse": {
+            "mean": 5.613,
+            "std": 0.0969,
+            "ci95": 0.1097
+          },
+          "teacher_gap_recovery_pct": {
+            "mean": 20.41,
+            "std": 8.0638,
+            "ci95": 9.125
+          },
+          "unrelated_interference_mse": {
+            "mean": 0.1262,
+            "std": 0.0829,
+            "ci95": 0.0938
+          },
+          "weight_fro_norm": {
+            "mean": 0.4618,
+            "std": 0.1287,
+            "ci95": 0.1457
+          },
+          "weight_effective_rank": {
+            "mean": 2.2333,
+            "std": 0.0153,
+            "ci95": 0.0173
+          },
+          "solve_time_ms": {
+            "mean": 0.0252,
+            "std": 0.0013,
+            "ci95": 0.0015
+          }
+        }
+      }
+    },
+    "section_4b_representation_geometry": {
+      "conventional_icl_transformer": {
+        "seen_domains": {
+          "global_effective_rank": {
+            "mean": 2.8233,
+            "std": 0.4423,
+            "ci95": 0.5005
+          },
+          "top1_common_mode_energy_pct": {
+            "mean": 98.8933,
+            "std": 0.5532,
+            "ci95": 0.626
+          },
+          "global_gram_condition_number": {
+            "mean": 1187.7567,
+            "std": 6.5817,
+            "ci95": 7.4479
+          },
+          "within_domain_top4_sv_ratio_isotropy": {
+            "mean": 6.2833,
+            "std": 1.5193,
+            "ci95": 1.7192
+          },
+          "within_domain_abs_cosine": {
+            "mean": 0.99,
+            "std": 0.0055,
+            "ci95": 0.0062
+          },
+          "between_domain_abs_cosine": {
+            "mean": 0.9885,
+            "std": 0.0056,
+            "ci95": 0.0063
+          },
+          "compatible_shift_input_cosine": {
+            "mean": 0.9948,
+            "std": 0.0025,
+            "ci95": 0.0028
+          },
+          "conflicting_shift_input_cosine": {
+            "mean": 0.9879,
+            "std": 0.0062,
+            "ci95": 0.007
+          },
+          "compatibility_contrast_ratio": {
+            "mean": 1.0073,
+            "std": 0.005,
+            "ci95": 0.0057
+          }
+        },
+        "heldout_domains": {
+          "global_effective_rank": {
+            "mean": 2.69,
+            "std": 0.4309,
+            "ci95": 0.4876
+          },
+          "top1_common_mode_energy_pct": {
+            "mean": 98.7733,
+            "std": 0.693,
+            "ci95": 0.7842
+          },
+          "global_gram_condition_number": {
+            "mean": 712.1767,
+            "std": 4.9884,
+            "ci95": 5.6449
+          },
+          "within_domain_top4_sv_ratio_isotropy": {
+            "mean": 6.83,
+            "std": 2.1701,
+            "ci95": 2.4557
+          },
+          "within_domain_abs_cosine": {
+            "mean": 0.9884,
+            "std": 0.007,
+            "ci95": 0.0079
+          },
+          "between_domain_abs_cosine": {
+            "mean": 0.9871,
+            "std": 0.0072,
+            "ci95": 0.0081
+          },
+          "compatible_shift_input_cosine": {
+            "mean": 0.9951,
+            "std": 0.0024,
+            "ci95": 0.0027
+          },
+          "conflicting_shift_input_cosine": {
+            "mean": 0.9874,
+            "std": 0.0084,
+            "ci95": 0.0095
+          },
+          "compatibility_contrast_ratio": {
+            "mean": 1.0077,
+            "std": 0.0074,
+            "ci95": 0.0083
+          }
+        }
+      },
+      "meta_outer_product_transformer": {
+        "seen_domains": {
+          "global_effective_rank": {
+            "mean": 9.72,
+            "std": 0.946,
+            "ci95": 1.0705
+          },
+          "top1_common_mode_energy_pct": {
+            "mean": 60.3733,
+            "std": 8.3146,
+            "ci95": 9.4088
+          },
+          "global_gram_condition_number": {
+            "mean": 725.4733,
+            "std": 99.7348,
+            "ci95": 112.8605
+          },
+          "within_domain_top4_sv_ratio_isotropy": {
+            "mean": 14.63,
+            "std": 4.3532,
+            "ci95": 4.9262
+          },
+          "within_domain_abs_cosine": {
+            "mean": 0.6397,
+            "std": 0.046,
+            "ci95": 0.0521
+          },
+          "between_domain_abs_cosine": {
+            "mean": 0.6231,
+            "std": 0.0494,
+            "ci95": 0.0559
+          },
+          "compatible_shift_input_cosine": {
+            "mean": 0.8051,
+            "std": 0.0297,
+            "ci95": 0.0336
+          },
+          "conflicting_shift_input_cosine": {
+            "mean": 0.6059,
+            "std": 0.076,
+            "ci95": 0.0859
+          },
+          "compatibility_contrast_ratio": {
+            "mean": 1.341,
+            "std": 0.1483,
+            "ci95": 0.1678
+          }
+        },
+        "heldout_domains": {
+          "global_effective_rank": {
+            "mean": 8.3933,
+            "std": 0.5193,
+            "ci95": 0.5876
+          },
+          "top1_common_mode_energy_pct": {
+            "mean": 63.01,
+            "std": 9.9117,
+            "ci95": 11.2162
+          },
+          "global_gram_condition_number": {
+            "mean": 454.6933,
+            "std": 71.3943,
+            "ci95": 80.7903
+          },
+          "within_domain_top4_sv_ratio_isotropy": {
+            "mean": 14.6567,
+            "std": 3.8703,
+            "ci95": 4.3796
+          },
+          "within_domain_abs_cosine": {
+            "mean": 0.6497,
+            "std": 0.0622,
+            "ci95": 0.0704
+          },
+          "between_domain_abs_cosine": {
+            "mean": 0.6416,
+            "std": 0.0529,
+            "ci95": 0.0599
+          },
+          "compatible_shift_input_cosine": {
+            "mean": 0.8171,
+            "std": 0.0458,
+            "ci95": 0.0518
+          },
+          "conflicting_shift_input_cosine": {
+            "mean": 0.5825,
+            "std": 0.0757,
+            "ci95": 0.0857
+          },
+          "compatibility_contrast_ratio": {
+            "mean": 1.413,
+            "std": 0.1232,
+            "ci95": 0.1394
+          }
+        }
+      },
+      "meta_ridge_regression_transformer": {
+        "seen_domains": {
+          "global_effective_rank": {
+            "mean": 11.3033,
+            "std": 0.5179,
+            "ci95": 0.5861
+          },
+          "top1_common_mode_energy_pct": {
+            "mean": 77.07,
+            "std": 4.3027,
+            "ci95": 4.8689
+          },
+          "global_gram_condition_number": {
+            "mean": 925.86,
+            "std": 51.6071,
+            "ci95": 58.3989
+          },
+          "within_domain_top4_sv_ratio_isotropy": {
+            "mean": 8.7767,
+            "std": 1.5384,
+            "ci95": 1.7408
+          },
+          "within_domain_abs_cosine": {
+            "mean": 0.8458,
+            "std": 0.0444,
+            "ci95": 0.0503
+          },
+          "between_domain_abs_cosine": {
+            "mean": 0.7328,
+            "std": 0.0641,
+            "ci95": 0.0725
+          },
+          "compatible_shift_input_cosine": {
+            "mean": 0.876,
+            "std": 0.0108,
+            "ci95": 0.0123
+          },
+          "conflicting_shift_input_cosine": {
+            "mean": 0.7399,
+            "std": 0.0715,
+            "ci95": 0.0809
+          },
+          "compatibility_contrast_ratio": {
+            "mean": 1.1903,
+            "std": 0.104,
+            "ci95": 0.1177
+          }
+        },
+        "heldout_domains": {
+          "global_effective_rank": {
+            "mean": 7.8333,
+            "std": 0.5372,
+            "ci95": 0.6078
+          },
+          "top1_common_mode_energy_pct": {
+            "mean": 84.9467,
+            "std": 5.1293,
+            "ci95": 5.8043
+          },
+          "global_gram_condition_number": {
+            "mean": 612.6267,
+            "std": 36.92,
+            "ci95": 41.7789
+          },
+          "within_domain_top4_sv_ratio_isotropy": {
+            "mean": 8.0233,
+            "std": 1.9941,
+            "ci95": 2.2565
+          },
+          "within_domain_abs_cosine": {
+            "mean": 0.8548,
+            "std": 0.0572,
+            "ci95": 0.0647
+          },
+          "between_domain_abs_cosine": {
+            "mean": 0.8327,
+            "std": 0.0535,
+            "ci95": 0.0605
+          },
+          "compatible_shift_input_cosine": {
+            "mean": 0.9164,
+            "std": 0.0103,
+            "ci95": 0.0117
+          },
+          "conflicting_shift_input_cosine": {
+            "mean": 0.8286,
+            "std": 0.091,
+            "ci95": 0.103
+          },
+          "compatibility_contrast_ratio": {
+            "mean": 1.1147,
+            "std": 0.1176,
+            "ci95": 0.1331
+          }
+        }
+      }
+    },
+    "section_4d_sequential_5rule_continual": {
+      "A_conv_train__outer_solver": {
+        "diagonal_acquisition_recovery_pct": {
+          "mean": -0.2467,
+          "std": 0.6199,
+          "ci95": 0.7014
+        },
+        "final_macro_recovery_pct": {
+          "mean": -0.1367,
+          "std": 0.3272,
+          "ci95": 0.3702
+        },
+        "average_forgetting_pct": {
+          "mean": -0.14,
+          "std": 0.41,
+          "ci95": 0.464
+        },
+        "stage_1_to_5_macro_recovery_curve": {
+          "mean": [
+            -0.5,
+            0.0,
+            -0.3,
+            -0.08,
+            -0.14
+          ],
+          "ci95": [
+            2.61,
+            1.03,
+            0.69,
+            0.46,
+            0.37
+          ]
+        },
+        "final_per_task_recovery_pct": {
+          "mean": [
+            -0.16,
+            0.04,
+            -0.05,
+            0.17,
+            -0.7
+          ],
+          "ci95": [
+            1.24,
+            0.38,
+            0.24,
+            0.09,
+            1.03
+          ]
+        }
+      },
+      "B_conv_train__ridge_solver": {
+        "diagonal_acquisition_recovery_pct": {
+          "mean": 34.76,
+          "std": 20.7596,
+          "ci95": 23.4917
+        },
+        "final_macro_recovery_pct": {
+          "mean": 25.1767,
+          "std": 17.6224,
+          "ci95": 19.9416
+        },
+        "average_forgetting_pct": {
+          "mean": 11.9733,
+          "std": 11.442,
+          "ci95": 12.9479
+        },
+        "stage_1_to_5_macro_recovery_curve": {
+          "mean": [
+            96.8,
+            57.84,
+            35.81,
+            29.75,
+            25.18
+          ],
+          "ci95": [
+            10.36,
+            33.56,
+            17.39,
+            18.51,
+            19.94
+          ]
+        },
+        "final_per_task_recovery_pct": {
+          "mean": [
+            28.95,
+            28.21,
+            25.75,
+            42.04,
+            0.95
+          ],
+          "ci95": [
+            16.82,
+            16.16,
+            26.56,
+            7.56,
+            48.35
+          ]
+        }
+      },
+      "C_meta_outer_train__outer_solver": {
+        "diagonal_acquisition_recovery_pct": {
+          "mean": 48.8733,
+          "std": 9.7629,
+          "ci95": 11.0477
+        },
+        "final_macro_recovery_pct": {
+          "mean": 30.2833,
+          "std": 3.6285,
+          "ci95": 4.106
+        },
+        "average_forgetting_pct": {
+          "mean": 23.2333,
+          "std": 10.988,
+          "ci95": 12.4341
+        },
+        "stage_1_to_5_macro_recovery_curve": {
+          "mean": [
+            88.01,
+            60.71,
+            41.94,
+            30.41,
+            30.28
+          ],
+          "ci95": [
+            38.12,
+            30.04,
+            6.12,
+            3.75,
+            4.11
+          ]
+        },
+        "final_per_task_recovery_pct": {
+          "mean": [
+            30.49,
+            28.78,
+            21.22,
+            30.78,
+            40.15
+          ],
+          "ci95": [
+            12.55,
+            5.04,
+            11.99,
+            11.9,
+            27.48
+          ]
+        }
+      },
+      "D_meta_ridge_train__ridge_solver": {
+        "diagonal_acquisition_recovery_pct": {
+          "mean": 101.9,
+          "std": 6.7329,
+          "ci95": 7.6189
+        },
+        "final_macro_recovery_pct": {
+          "mean": 99.0833,
+          "std": 17.4717,
+          "ci95": 19.771
+        },
+        "average_forgetting_pct": {
+          "mean": 3.52,
+          "std": 13.9162,
+          "ci95": 15.7477
+        },
+        "stage_1_to_5_macro_recovery_curve": {
+          "mean": [
+            116.05,
+            112.05,
+            107.02,
+            102.67,
+            99.08
+          ],
+          "ci95": [
+            28.41,
+            20.5,
+            21.77,
+            23.0,
+            19.77
+          ]
+        },
+        "final_per_task_recovery_pct": {
+          "mean": [
+            121.27,
+            98.83,
+            83.53,
+            95.27,
+            96.52
+          ],
+          "ci95": [
+            56.08,
+            21.66,
+            25.17,
+            7.43,
+            9.64
+          ]
+        }
+      },
+      "Cross_C_meta_outer_train__ridge_solver": {
+        "diagonal_acquisition_recovery_pct": {
+          "mean": 64.82,
+          "std": 4.8567,
+          "ci95": 5.4959
+        },
+        "final_macro_recovery_pct": {
+          "mean": 53.4667,
+          "std": 6.2514,
+          "ci95": 7.0742
+        },
+        "average_forgetting_pct": {
+          "mean": 14.19,
+          "std": 2.2063,
+          "ci95": 2.4966
+        },
+        "stage_1_to_5_macro_recovery_curve": {
+          "mean": [
+            91.8,
+            81.46,
+            62.42,
+            58.93,
+            53.47
+          ],
+          "ci95": [
+            14.8,
+            14.03,
+            13.66,
+            9.77,
+            7.07
+          ]
+        },
+        "final_per_task_recovery_pct": {
+          "mean": [
+            68.24,
+            59.46,
+            40.08,
+            76.15,
+            23.41
+          ],
+          "ci95": [
+            13.49,
+            12.8,
+            32.71,
+            1.4,
+            50.86
+          ]
+        }
+      },
+      "Cross_D_meta_ridge_train__outer_solver": {
+        "diagonal_acquisition_recovery_pct": {
+          "mean": 9.9433,
+          "std": 3.9333,
+          "ci95": 4.451
+        },
+        "final_macro_recovery_pct": {
+          "mean": 6.33,
+          "std": 2.7499,
+          "ci95": 3.1118
+        },
+        "average_forgetting_pct": {
+          "mean": 4.5133,
+          "std": 1.5019,
+          "ci95": 1.6995
+        },
+        "stage_1_to_5_macro_recovery_curve": {
+          "mean": [
+            20.41,
+            8.8,
+            7.04,
+            5.91,
+            6.33
+          ],
+          "ci95": [
+            6.05,
+            1.89,
+            4.48,
+            3.28,
+            3.11
+          ]
+        },
+        "final_per_task_recovery_pct": {
+          "mean": [
+            6.31,
+            5.96,
+            5.03,
+            5.03,
+            9.31
+          ],
+          "ci95": [
+            3.26,
+            4.87,
+            6.84,
+            3.36,
+            5.39
+          ]
+        }
+      }
+    }
+  },
+  "per_seed_raw": [
+    {
+      "tuned_hyperparams": {
+        "eta_conv_outer": 0.05,
+        "lam_conv_ridge": 0.01,
+        "eta_meta_outer": 1.0,
+        "lam_meta_outer_cross": 0.05,
+        "eta_meta_ridge_cross": 0.6,
+        "lam_meta_ridge": 0.01
+      },
+      "section_4a_novel_rules_seen_domains": {
+        "A_conv_train__outer_solver": {
+          "pre_adaptation_mse": 5.6835,
+          "teacher_icl_mse": 2.8522,
+          "post_adaptation_mse": 5.6858,
+          "teacher_gap_recovery_pct": -0.08,
+          "unrelated_interference_mse": 0.0014,
+          "weight_fro_norm": 0.0254,
+          "weight_effective_rank": 1.36,
+          "solve_time_ms": 0.0229
+        },
+        "B_conv_train__ridge_solver": {
+          "pre_adaptation_mse": 5.6835,
+          "teacher_icl_mse": 2.8522,
+          "post_adaptation_mse": 3.6824,
+          "teacher_gap_recovery_pct": 70.68,
+          "unrelated_interference_mse": 0.9469,
+          "weight_fro_norm": 15.1003,
+          "weight_effective_rank": 3.39,
+          "solve_time_ms": 0.1327
+        },
+        "C_meta_outer_train__outer_solver": {
+          "pre_adaptation_mse": 5.8013,
+          "teacher_icl_mse": 2.903,
+          "post_adaptation_mse": 3.6579,
+          "teacher_gap_recovery_pct": 73.95,
+          "unrelated_interference_mse": 0.7656,
+          "weight_fro_norm": 0.7978,
+          "weight_effective_rank": 2.19,
+          "solve_time_ms": 0.0258
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "pre_adaptation_mse": 5.6659,
+          "teacher_icl_mse": 2.6562,
+          "post_adaptation_mse": 2.5823,
+          "teacher_gap_recovery_pct": 102.46,
+          "unrelated_interference_mse": 0.2012,
+          "weight_fro_norm": 6.7153,
+          "weight_effective_rank": 5.71,
+          "solve_time_ms": 0.1255
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "pre_adaptation_mse": 5.8013,
+          "teacher_icl_mse": 2.903,
+          "post_adaptation_mse": 3.3392,
+          "teacher_gap_recovery_pct": 84.95,
+          "unrelated_interference_mse": 0.7017,
+          "weight_fro_norm": 6.479,
+          "weight_effective_rank": 4.85,
+          "solve_time_ms": 0.1273
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "pre_adaptation_mse": 5.6659,
+          "teacher_icl_mse": 2.6562,
+          "post_adaptation_mse": 5.4213,
+          "teacher_gap_recovery_pct": 8.13,
+          "unrelated_interference_mse": 0.086,
+          "weight_fro_norm": 0.3577,
+          "weight_effective_rank": 2.01,
+          "solve_time_ms": 0.0247
+        }
+      },
+      "section_4a_novel_rules_heldout_families": {
+        "A_conv_train__outer_solver": {
+          "pre_adaptation_mse": 6.6311,
+          "teacher_icl_mse": 3.4157,
+          "post_adaptation_mse": 6.6279,
+          "teacher_gap_recovery_pct": 0.1,
+          "unrelated_interference_mse": 0.0012,
+          "weight_fro_norm": 0.0262,
+          "weight_effective_rank": 1.32,
+          "solve_time_ms": 0.0208
+        },
+        "B_conv_train__ridge_solver": {
+          "pre_adaptation_mse": 6.6311,
+          "teacher_icl_mse": 3.4157,
+          "post_adaptation_mse": 4.4408,
+          "teacher_gap_recovery_pct": 68.12,
+          "unrelated_interference_mse": 0.9275,
+          "weight_fro_norm": 15.6438,
+          "weight_effective_rank": 3.33,
+          "solve_time_ms": 0.1186
+        },
+        "C_meta_outer_train__outer_solver": {
+          "pre_adaptation_mse": 7.0049,
+          "teacher_icl_mse": 3.6705,
+          "post_adaptation_mse": 4.7913,
+          "teacher_gap_recovery_pct": 66.39,
+          "unrelated_interference_mse": 0.7262,
+          "weight_fro_norm": 0.8252,
+          "weight_effective_rank": 2.23,
+          "solve_time_ms": 0.0208
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "pre_adaptation_mse": 6.8695,
+          "teacher_icl_mse": 3.4379,
+          "post_adaptation_mse": 3.4386,
+          "teacher_gap_recovery_pct": 99.98,
+          "unrelated_interference_mse": 0.45,
+          "weight_fro_norm": 8.3257,
+          "weight_effective_rank": 5.19,
+          "solve_time_ms": 0.124
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "pre_adaptation_mse": 7.0049,
+          "teacher_icl_mse": 3.6705,
+          "post_adaptation_mse": 4.254,
+          "teacher_gap_recovery_pct": 82.5,
+          "unrelated_interference_mse": 0.6638,
+          "weight_fro_norm": 7.3729,
+          "weight_effective_rank": 4.42,
+          "solve_time_ms": 0.1066
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "pre_adaptation_mse": 6.8695,
+          "teacher_icl_mse": 3.4379,
+          "post_adaptation_mse": 6.6191,
+          "teacher_gap_recovery_pct": 7.3,
+          "unrelated_interference_mse": 0.1139,
+          "weight_fro_norm": 0.3541,
+          "weight_effective_rank": 2.0,
+          "solve_time_ms": 0.0202
+        }
+      },
+      "section_4a_sample_efficiency": {
+        "A_conv_train__outer_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.5569,
+            "teacher_icl_mse": 3.1195,
+            "post_adaptation_mse": 6.5629,
+            "teacher_gap_recovery_pct": -0.17,
+            "unrelated_interference_mse": 0.0086,
+            "weight_fro_norm": 0.0448,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.0197
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.5578,
+            "teacher_icl_mse": 3.2551,
+            "post_adaptation_mse": 6.5624,
+            "teacher_gap_recovery_pct": -0.14,
+            "unrelated_interference_mse": 0.0029,
+            "weight_fro_norm": 0.0301,
+            "weight_effective_rank": 1.2,
+            "solve_time_ms": 0.0189
+          },
+          "N_5": {
+            "pre_adaptation_mse": 6.7644,
+            "teacher_icl_mse": 3.0807,
+            "post_adaptation_mse": 6.7598,
+            "teacher_gap_recovery_pct": 0.13,
+            "unrelated_interference_mse": 0.0015,
+            "weight_fro_norm": 0.0266,
+            "weight_effective_rank": 1.31,
+            "solve_time_ms": 0.0198
+          },
+          "N_15": {
+            "pre_adaptation_mse": 5.2007,
+            "teacher_icl_mse": 2.6432,
+            "post_adaptation_mse": 5.2059,
+            "teacher_gap_recovery_pct": -0.2,
+            "unrelated_interference_mse": 0.0008,
+            "weight_fro_norm": 0.0227,
+            "weight_effective_rank": 1.39,
+            "solve_time_ms": 0.0206
+          },
+          "N_30": {
+            "pre_adaptation_mse": 5.8268,
+            "teacher_icl_mse": 2.8317,
+            "post_adaptation_mse": 5.8254,
+            "teacher_gap_recovery_pct": 0.05,
+            "unrelated_interference_mse": 0.0006,
+            "weight_fro_norm": 0.0225,
+            "weight_effective_rank": 1.46,
+            "solve_time_ms": 0.0257
+          }
+        },
+        "B_conv_train__ridge_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.5569,
+            "teacher_icl_mse": 3.1195,
+            "post_adaptation_mse": 6.2293,
+            "teacher_gap_recovery_pct": 9.53,
+            "unrelated_interference_mse": 0.212,
+            "weight_fro_norm": 8.4555,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.1114
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.5578,
+            "teacher_icl_mse": 3.2551,
+            "post_adaptation_mse": 5.3158,
+            "teacher_gap_recovery_pct": 37.61,
+            "unrelated_interference_mse": 0.6255,
+            "weight_fro_norm": 13.2395,
+            "weight_effective_rank": 2.06,
+            "solve_time_ms": 0.1006
+          },
+          "N_5": {
+            "pre_adaptation_mse": 6.7644,
+            "teacher_icl_mse": 3.0807,
+            "post_adaptation_mse": 4.3684,
+            "teacher_gap_recovery_pct": 65.04,
+            "unrelated_interference_mse": 1.0889,
+            "weight_fro_norm": 15.2726,
+            "weight_effective_rank": 2.63,
+            "solve_time_ms": 0.1115
+          },
+          "N_15": {
+            "pre_adaptation_mse": 5.2007,
+            "teacher_icl_mse": 2.6432,
+            "post_adaptation_mse": 3.0408,
+            "teacher_gap_recovery_pct": 84.45,
+            "unrelated_interference_mse": 1.442,
+            "weight_fro_norm": 18.1346,
+            "weight_effective_rank": 3.59,
+            "solve_time_ms": 0.1298
+          },
+          "N_30": {
+            "pre_adaptation_mse": 5.8268,
+            "teacher_icl_mse": 2.8317,
+            "post_adaptation_mse": 2.9976,
+            "teacher_gap_recovery_pct": 94.46,
+            "unrelated_interference_mse": 1.7685,
+            "weight_fro_norm": 18.3401,
+            "weight_effective_rank": 4.16,
+            "solve_time_ms": 0.1356
+          }
+        },
+        "C_meta_outer_train__outer_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.6807,
+            "teacher_icl_mse": 3.3547,
+            "post_adaptation_mse": 5.0949,
+            "teacher_gap_recovery_pct": 47.68,
+            "unrelated_interference_mse": 1.2448,
+            "weight_fro_norm": 1.1143,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.0189
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.6893,
+            "teacher_icl_mse": 3.4333,
+            "post_adaptation_mse": 4.4756,
+            "teacher_gap_recovery_pct": 67.99,
+            "unrelated_interference_mse": 0.9102,
+            "weight_fro_norm": 0.878,
+            "weight_effective_rank": 1.82,
+            "solve_time_ms": 0.0206
+          },
+          "N_5": {
+            "pre_adaptation_mse": 7.0662,
+            "teacher_icl_mse": 3.3099,
+            "post_adaptation_mse": 4.5262,
+            "teacher_gap_recovery_pct": 67.62,
+            "unrelated_interference_mse": 0.8652,
+            "weight_fro_norm": 0.8496,
+            "weight_effective_rank": 2.07,
+            "solve_time_ms": 0.0195
+          },
+          "N_15": {
+            "pre_adaptation_mse": 5.3723,
+            "teacher_icl_mse": 2.7845,
+            "post_adaptation_mse": 3.3333,
+            "teacher_gap_recovery_pct": 78.79,
+            "unrelated_interference_mse": 0.9205,
+            "weight_fro_norm": 0.8328,
+            "weight_effective_rank": 2.28,
+            "solve_time_ms": 0.0205
+          },
+          "N_30": {
+            "pre_adaptation_mse": 5.9707,
+            "teacher_icl_mse": 3.0524,
+            "post_adaptation_mse": 3.782,
+            "teacher_gap_recovery_pct": 75.0,
+            "unrelated_interference_mse": 0.8011,
+            "weight_fro_norm": 0.7892,
+            "weight_effective_rank": 2.34,
+            "solve_time_ms": 0.0283
+          }
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.624,
+            "teacher_icl_mse": 3.0857,
+            "post_adaptation_mse": 6.1241,
+            "teacher_gap_recovery_pct": 14.13,
+            "unrelated_interference_mse": 0.0911,
+            "weight_fro_norm": 2.3399,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.1101
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.6675,
+            "teacher_icl_mse": 3.1465,
+            "post_adaptation_mse": 3.2887,
+            "teacher_gap_recovery_pct": 95.96,
+            "unrelated_interference_mse": 0.2554,
+            "weight_fro_norm": 4.5669,
+            "weight_effective_rank": 2.47,
+            "solve_time_ms": 0.1063
+          },
+          "N_5": {
+            "pre_adaptation_mse": 6.9596,
+            "teacher_icl_mse": 3.0844,
+            "post_adaptation_mse": 2.9658,
+            "teacher_gap_recovery_pct": 103.06,
+            "unrelated_interference_mse": 0.3468,
+            "weight_fro_norm": 5.964,
+            "weight_effective_rank": 3.78,
+            "solve_time_ms": 0.1038
+          },
+          "N_15": {
+            "pre_adaptation_mse": 5.282,
+            "teacher_icl_mse": 2.6378,
+            "post_adaptation_mse": 2.5796,
+            "teacher_gap_recovery_pct": 102.2,
+            "unrelated_interference_mse": 0.4395,
+            "weight_fro_norm": 7.3404,
+            "weight_effective_rank": 7.31,
+            "solve_time_ms": 0.1204
+          },
+          "N_30": {
+            "pre_adaptation_mse": 5.8956,
+            "teacher_icl_mse": 2.8697,
+            "post_adaptation_mse": 2.7538,
+            "teacher_gap_recovery_pct": 103.83,
+            "unrelated_interference_mse": 0.5524,
+            "weight_fro_norm": 7.79,
+            "weight_effective_rank": 8.78,
+            "solve_time_ms": 0.1382
+          }
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.6807,
+            "teacher_icl_mse": 3.3547,
+            "post_adaptation_mse": 5.8968,
+            "teacher_gap_recovery_pct": 23.57,
+            "unrelated_interference_mse": 0.3701,
+            "weight_fro_norm": 3.4911,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.094
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.6893,
+            "teacher_icl_mse": 3.4333,
+            "post_adaptation_mse": 4.8179,
+            "teacher_gap_recovery_pct": 57.48,
+            "unrelated_interference_mse": 0.5944,
+            "weight_fro_norm": 5.7037,
+            "weight_effective_rank": 2.39,
+            "solve_time_ms": 0.1032
+          },
+          "N_5": {
+            "pre_adaptation_mse": 7.0662,
+            "teacher_icl_mse": 3.3099,
+            "post_adaptation_mse": 4.3076,
+            "teacher_gap_recovery_pct": 73.44,
+            "unrelated_interference_mse": 0.919,
+            "weight_fro_norm": 6.7203,
+            "weight_effective_rank": 3.34,
+            "solve_time_ms": 0.0964
+          },
+          "N_15": {
+            "pre_adaptation_mse": 5.3723,
+            "teacher_icl_mse": 2.7845,
+            "post_adaptation_mse": 3.0303,
+            "teacher_gap_recovery_pct": 90.5,
+            "unrelated_interference_mse": 1.1387,
+            "weight_fro_norm": 6.8198,
+            "weight_effective_rank": 6.04,
+            "solve_time_ms": 0.1156
+          },
+          "N_30": {
+            "pre_adaptation_mse": 5.9707,
+            "teacher_icl_mse": 3.0524,
+            "post_adaptation_mse": 3.1971,
+            "teacher_gap_recovery_pct": 95.04,
+            "unrelated_interference_mse": 1.2558,
+            "weight_fro_norm": 5.9327,
+            "weight_effective_rank": 7.74,
+            "solve_time_ms": 0.1382
+          }
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.624,
+            "teacher_icl_mse": 3.0857,
+            "post_adaptation_mse": 7.0843,
+            "teacher_gap_recovery_pct": -13.01,
+            "unrelated_interference_mse": 0.3901,
+            "weight_fro_norm": 0.5819,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.019
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.6675,
+            "teacher_icl_mse": 3.1465,
+            "post_adaptation_mse": 6.4903,
+            "teacher_gap_recovery_pct": 5.03,
+            "unrelated_interference_mse": 0.1539,
+            "weight_fro_norm": 0.405,
+            "weight_effective_rank": 1.61,
+            "solve_time_ms": 0.0191
+          },
+          "N_5": {
+            "pre_adaptation_mse": 6.9596,
+            "teacher_icl_mse": 3.0844,
+            "post_adaptation_mse": 6.6016,
+            "teacher_gap_recovery_pct": 9.24,
+            "unrelated_interference_mse": 0.0873,
+            "weight_fro_norm": 0.3634,
+            "weight_effective_rank": 1.89,
+            "solve_time_ms": 0.0186
+          },
+          "N_15": {
+            "pre_adaptation_mse": 5.282,
+            "teacher_icl_mse": 2.6378,
+            "post_adaptation_mse": 5.0328,
+            "teacher_gap_recovery_pct": 9.42,
+            "unrelated_interference_mse": 0.0536,
+            "weight_fro_norm": 0.3247,
+            "weight_effective_rank": 2.13,
+            "solve_time_ms": 0.0198
+          },
+          "N_30": {
+            "pre_adaptation_mse": 5.8956,
+            "teacher_icl_mse": 2.8697,
+            "post_adaptation_mse": 5.5473,
+            "teacher_gap_recovery_pct": 11.51,
+            "unrelated_interference_mse": 0.0306,
+            "weight_fro_norm": 0.3134,
+            "weight_effective_rank": 2.25,
+            "solve_time_ms": 0.0253
+          }
+        }
+      },
+      "section_4b_representation_geometry": {
+        "conventional_icl_transformer": {
+          "seen_domains": {
+            "global_effective_rank": 2.32,
+            "top1_common_mode_energy_pct": 99.53,
+            "global_gram_condition_number": 1195.33,
+            "within_domain_top4_sv_ratio_isotropy": 4.87,
+            "within_domain_abs_cosine": 0.9963,
+            "between_domain_abs_cosine": 0.9949,
+            "compatible_shift_input_cosine": 0.997,
+            "conflicting_shift_input_cosine": 0.9951,
+            "compatibility_contrast_ratio": 1.002
+          },
+          "heldout_domains": {
+            "global_effective_rank": 2.2,
+            "top1_common_mode_energy_pct": 99.57,
+            "global_gram_condition_number": 717.91,
+            "within_domain_top4_sv_ratio_isotropy": 4.67,
+            "within_domain_abs_cosine": 0.9964,
+            "between_domain_abs_cosine": 0.9953,
+            "compatible_shift_input_cosine": 0.9977,
+            "conflicting_shift_input_cosine": 0.9957,
+            "compatibility_contrast_ratio": 1.002
+          }
+        },
+        "meta_outer_product_transformer": {
+          "seen_domains": {
+            "global_effective_rank": 10.64,
+            "top1_common_mode_energy_pct": 50.86,
+            "global_gram_condition_number": 611.36,
+            "within_domain_top4_sv_ratio_isotropy": 10.62,
+            "within_domain_abs_cosine": 0.5887,
+            "between_domain_abs_cosine": 0.5662,
+            "compatible_shift_input_cosine": 0.7796,
+            "conflicting_shift_input_cosine": 0.519,
+            "compatibility_contrast_ratio": 1.502
+          },
+          "heldout_domains": {
+            "global_effective_rank": 8.87,
+            "top1_common_mode_energy_pct": 51.67,
+            "global_gram_condition_number": 373.01,
+            "within_domain_top4_sv_ratio_isotropy": 10.76,
+            "within_domain_abs_cosine": 0.58,
+            "between_domain_abs_cosine": 0.582,
+            "compatible_shift_input_cosine": 0.7643,
+            "conflicting_shift_input_cosine": 0.5176,
+            "compatibility_contrast_ratio": 1.477
+          }
+        },
+        "meta_ridge_regression_transformer": {
+          "seen_domains": {
+            "global_effective_rank": 11.9,
+            "top1_common_mode_energy_pct": 72.56,
+            "global_gram_condition_number": 871.74,
+            "within_domain_top4_sv_ratio_isotropy": 7.03,
+            "within_domain_abs_cosine": 0.896,
+            "between_domain_abs_cosine": 0.6634,
+            "compatible_shift_input_cosine": 0.866,
+            "conflicting_shift_input_cosine": 0.6634,
+            "compatibility_contrast_ratio": 1.305
+          },
+          "heldout_domains": {
+            "global_effective_rank": 8.22,
+            "top1_common_mode_energy_pct": 89.7,
+            "global_gram_condition_number": 646.85,
+            "within_domain_top4_sv_ratio_isotropy": 6.18,
+            "within_domain_abs_cosine": 0.9077,
+            "between_domain_abs_cosine": 0.8813,
+            "compatible_shift_input_cosine": 0.928,
+            "conflicting_shift_input_cosine": 0.9156,
+            "compatibility_contrast_ratio": 1.014
+          }
+        }
+      },
+      "section_4d_sequential_5rule_continual": {
+        "A_conv_train__outer_solver": {
+          "diagonal_acquisition_recovery_pct": 0.22,
+          "final_macro_recovery_pct": -0.0,
+          "average_forgetting_pct": 0.27,
+          "stage_1_to_5_macro_recovery_curve": [
+            1.97,
+            1.04,
+            0.19,
+            0.28,
+            -0.0
+          ],
+          "final_per_task_recovery_pct": [
+            0.69,
+            0.33,
+            -0.23,
+            0.24,
+            -1.05
+          ]
+        },
+        "B_conv_train__ridge_solver": {
+          "diagonal_acquisition_recovery_pct": 13.12,
+          "final_macro_recovery_pct": 12.5,
+          "average_forgetting_pct": 0.77,
+          "stage_1_to_5_macro_recovery_curve": [
+            94.03,
+            79.95,
+            26.17,
+            12.94,
+            12.5
+          ],
+          "final_per_task_recovery_pct": [
+            12.95,
+            24.8,
+            27.53,
+            34.41,
+            -37.17
+          ]
+        },
+        "C_meta_outer_train__outer_solver": {
+          "diagonal_acquisition_recovery_pct": 58.77,
+          "final_macro_recovery_pct": 30.1,
+          "average_forgetting_pct": 35.83,
+          "stage_1_to_5_macro_recovery_curve": [
+            126.81,
+            88.83,
+            47.69,
+            28.15,
+            30.1
+          ],
+          "final_per_task_recovery_pct": [
+            20.27,
+            24.16,
+            18.45,
+            35.82,
+            51.82
+          ]
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "diagonal_acquisition_recovery_pct": 109.66,
+          "final_macro_recovery_pct": 118.16,
+          "average_forgetting_pct": -10.63,
+          "stage_1_to_5_macro_recovery_curve": [
+            144.98,
+            132.69,
+            128.74,
+            125.85,
+            118.16
+          ],
+          "final_per_task_recovery_pct": [
+            177.56,
+            119.71,
+            104.02,
+            102.85,
+            86.68
+          ]
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "diagonal_acquisition_recovery_pct": 59.22,
+          "final_macro_recovery_pct": 46.32,
+          "average_forgetting_pct": 16.13,
+          "stage_1_to_5_macro_recovery_curve": [
+            76.82,
+            81.19,
+            63.31,
+            51.39,
+            46.32
+          ],
+          "final_per_task_recovery_pct": [
+            54.53,
+            65.97,
+            45.08,
+            77.52,
+            -11.52
+          ]
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "diagonal_acquisition_recovery_pct": 6.85,
+          "final_macro_recovery_pct": 4.04,
+          "average_forgetting_pct": 3.51,
+          "stage_1_to_5_macro_recovery_curve": [
+            26.58,
+            8.37,
+            5.09,
+            4.51,
+            4.04
+          ],
+          "final_per_task_recovery_pct": [
+            9.59,
+            4.68,
+            -0.7,
+            2.74,
+            3.88
+          ]
+        }
+      }
+    },
+    {
+      "tuned_hyperparams": {
+        "eta_conv_outer": 0.2,
+        "lam_conv_ridge": 0.05,
+        "eta_meta_outer": 1.0,
+        "lam_meta_outer_cross": 0.01,
+        "eta_meta_ridge_cross": 1.0,
+        "lam_meta_ridge": 0.1
+      },
+      "section_4a_novel_rules_seen_domains": {
+        "A_conv_train__outer_solver": {
+          "pre_adaptation_mse": 5.4698,
+          "teacher_icl_mse": 2.5832,
+          "post_adaptation_mse": 5.4601,
+          "teacher_gap_recovery_pct": 0.34,
+          "unrelated_interference_mse": 0.0126,
+          "weight_fro_norm": 0.0994,
+          "weight_effective_rank": 1.54,
+          "solve_time_ms": 0.0229
+        },
+        "B_conv_train__ridge_solver": {
+          "pre_adaptation_mse": 5.4698,
+          "teacher_icl_mse": 2.5832,
+          "post_adaptation_mse": 3.3527,
+          "teacher_gap_recovery_pct": 73.34,
+          "unrelated_interference_mse": 0.7568,
+          "weight_fro_norm": 6.1926,
+          "weight_effective_rank": 3.1,
+          "solve_time_ms": 0.1194
+        },
+        "C_meta_outer_train__outer_solver": {
+          "pre_adaptation_mse": 5.5599,
+          "teacher_icl_mse": 2.8195,
+          "post_adaptation_mse": 3.3541,
+          "teacher_gap_recovery_pct": 80.49,
+          "unrelated_interference_mse": 1.0056,
+          "weight_fro_norm": 0.8292,
+          "weight_effective_rank": 2.09,
+          "solve_time_ms": 0.0228
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "pre_adaptation_mse": 5.8448,
+          "teacher_icl_mse": 2.6268,
+          "post_adaptation_mse": 2.5439,
+          "teacher_gap_recovery_pct": 102.58,
+          "unrelated_interference_mse": 0.2792,
+          "weight_fro_norm": 3.7047,
+          "weight_effective_rank": 4.14,
+          "solve_time_ms": 0.1225
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "pre_adaptation_mse": 5.5599,
+          "teacher_icl_mse": 2.8195,
+          "post_adaptation_mse": 3.1988,
+          "teacher_gap_recovery_pct": 86.16,
+          "unrelated_interference_mse": 0.7528,
+          "weight_fro_norm": 13.4555,
+          "weight_effective_rank": 4.75,
+          "solve_time_ms": 0.1053
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "pre_adaptation_mse": 5.8448,
+          "teacher_icl_mse": 2.6268,
+          "post_adaptation_mse": 5.0295,
+          "teacher_gap_recovery_pct": 25.34,
+          "unrelated_interference_mse": 0.2483,
+          "weight_fro_norm": 0.5755,
+          "weight_effective_rank": 2.1,
+          "solve_time_ms": 0.0204
+        }
+      },
+      "section_4a_novel_rules_heldout_families": {
+        "A_conv_train__outer_solver": {
+          "pre_adaptation_mse": 6.1298,
+          "teacher_icl_mse": 2.7287,
+          "post_adaptation_mse": 6.1175,
+          "teacher_gap_recovery_pct": 0.36,
+          "unrelated_interference_mse": 0.014,
+          "weight_fro_norm": 0.097,
+          "weight_effective_rank": 1.58,
+          "solve_time_ms": 0.022
+        },
+        "B_conv_train__ridge_solver": {
+          "pre_adaptation_mse": 6.1298,
+          "teacher_icl_mse": 2.7287,
+          "post_adaptation_mse": 3.6879,
+          "teacher_gap_recovery_pct": 71.8,
+          "unrelated_interference_mse": 0.6957,
+          "weight_fro_norm": 5.7747,
+          "weight_effective_rank": 3.13,
+          "solve_time_ms": 0.1067
+        },
+        "C_meta_outer_train__outer_solver": {
+          "pre_adaptation_mse": 6.3317,
+          "teacher_icl_mse": 2.9492,
+          "post_adaptation_mse": 3.8033,
+          "teacher_gap_recovery_pct": 74.75,
+          "unrelated_interference_mse": 0.9389,
+          "weight_fro_norm": 0.7867,
+          "weight_effective_rank": 2.06,
+          "solve_time_ms": 0.0208
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "pre_adaptation_mse": 6.336,
+          "teacher_icl_mse": 2.7556,
+          "post_adaptation_mse": 3.0791,
+          "teacher_gap_recovery_pct": 90.96,
+          "unrelated_interference_mse": 0.5177,
+          "weight_fro_norm": 4.4486,
+          "weight_effective_rank": 3.75,
+          "solve_time_ms": 0.12
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "pre_adaptation_mse": 6.3317,
+          "teacher_icl_mse": 2.9492,
+          "post_adaptation_mse": 3.4961,
+          "teacher_gap_recovery_pct": 83.83,
+          "unrelated_interference_mse": 0.5319,
+          "weight_fro_norm": 12.5942,
+          "weight_effective_rank": 4.8,
+          "solve_time_ms": 0.1088
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "pre_adaptation_mse": 6.336,
+          "teacher_icl_mse": 2.7556,
+          "post_adaptation_mse": 5.459,
+          "teacher_gap_recovery_pct": 24.5,
+          "unrelated_interference_mse": 0.2955,
+          "weight_fro_norm": 0.5566,
+          "weight_effective_rank": 2.07,
+          "solve_time_ms": 0.0203
+        }
+      },
+      "section_4a_sample_efficiency": {
+        "A_conv_train__outer_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.1474,
+            "teacher_icl_mse": 2.9235,
+            "post_adaptation_mse": 6.3333,
+            "teacher_gap_recovery_pct": -5.77,
+            "unrelated_interference_mse": 0.1101,
+            "weight_fro_norm": 0.1786,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.0181
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.2553,
+            "teacher_icl_mse": 2.934,
+            "post_adaptation_mse": 6.2405,
+            "teacher_gap_recovery_pct": 0.45,
+            "unrelated_interference_mse": 0.0241,
+            "weight_fro_norm": 0.1116,
+            "weight_effective_rank": 1.3,
+            "solve_time_ms": 0.0214
+          },
+          "N_5": {
+            "pre_adaptation_mse": 5.7508,
+            "teacher_icl_mse": 2.6493,
+            "post_adaptation_mse": 5.7376,
+            "teacher_gap_recovery_pct": 0.43,
+            "unrelated_interference_mse": 0.0157,
+            "weight_fro_norm": 0.0996,
+            "weight_effective_rank": 1.49,
+            "solve_time_ms": 0.0212
+          },
+          "N_15": {
+            "pre_adaptation_mse": 6.4475,
+            "teacher_icl_mse": 2.8116,
+            "post_adaptation_mse": 6.4488,
+            "teacher_gap_recovery_pct": -0.04,
+            "unrelated_interference_mse": 0.01,
+            "weight_fro_norm": 0.0941,
+            "weight_effective_rank": 1.51,
+            "solve_time_ms": 0.02
+          },
+          "N_30": {
+            "pre_adaptation_mse": 5.9046,
+            "teacher_icl_mse": 2.7744,
+            "post_adaptation_mse": 5.8811,
+            "teacher_gap_recovery_pct": 0.75,
+            "unrelated_interference_mse": 0.0087,
+            "weight_fro_norm": 0.0924,
+            "weight_effective_rank": 1.6,
+            "solve_time_ms": 0.0305
+          }
+        },
+        "B_conv_train__ridge_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.1474,
+            "teacher_icl_mse": 2.9235,
+            "post_adaptation_mse": 5.6391,
+            "teacher_gap_recovery_pct": 15.77,
+            "unrelated_interference_mse": 0.1471,
+            "weight_fro_norm": 3.699,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.0913
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.2553,
+            "teacher_icl_mse": 2.934,
+            "post_adaptation_mse": 4.7635,
+            "teacher_gap_recovery_pct": 44.92,
+            "unrelated_interference_mse": 0.3181,
+            "weight_fro_norm": 5.0113,
+            "weight_effective_rank": 1.99,
+            "solve_time_ms": 0.1004
+          },
+          "N_5": {
+            "pre_adaptation_mse": 5.7508,
+            "teacher_icl_mse": 2.6493,
+            "post_adaptation_mse": 3.7375,
+            "teacher_gap_recovery_pct": 64.91,
+            "unrelated_interference_mse": 0.7704,
+            "weight_fro_norm": 5.9954,
+            "weight_effective_rank": 2.53,
+            "solve_time_ms": 0.1202
+          },
+          "N_15": {
+            "pre_adaptation_mse": 6.4475,
+            "teacher_icl_mse": 2.8116,
+            "post_adaptation_mse": 3.6005,
+            "teacher_gap_recovery_pct": 78.3,
+            "unrelated_interference_mse": 1.1629,
+            "weight_fro_norm": 6.7577,
+            "weight_effective_rank": 3.28,
+            "solve_time_ms": 0.1426
+          },
+          "N_30": {
+            "pre_adaptation_mse": 5.9046,
+            "teacher_icl_mse": 2.7744,
+            "post_adaptation_mse": 2.9948,
+            "teacher_gap_recovery_pct": 92.96,
+            "unrelated_interference_mse": 1.4781,
+            "weight_fro_norm": 6.8827,
+            "weight_effective_rank": 3.68,
+            "solve_time_ms": 0.1229
+          }
+        },
+        "C_meta_outer_train__outer_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.4068,
+            "teacher_icl_mse": 3.0528,
+            "post_adaptation_mse": 4.4151,
+            "teacher_gap_recovery_pct": 59.38,
+            "unrelated_interference_mse": 1.6046,
+            "weight_fro_norm": 1.1353,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.0187
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.5975,
+            "teacher_icl_mse": 3.248,
+            "post_adaptation_mse": 4.2349,
+            "teacher_gap_recovery_pct": 70.54,
+            "unrelated_interference_mse": 1.0513,
+            "weight_fro_norm": 0.868,
+            "weight_effective_rank": 1.74,
+            "solve_time_ms": 0.0186
+          },
+          "N_5": {
+            "pre_adaptation_mse": 5.8764,
+            "teacher_icl_mse": 2.9107,
+            "post_adaptation_mse": 3.6368,
+            "teacher_gap_recovery_pct": 75.51,
+            "unrelated_interference_mse": 1.0828,
+            "weight_fro_norm": 0.8412,
+            "weight_effective_rank": 1.95,
+            "solve_time_ms": 0.0197
+          },
+          "N_15": {
+            "pre_adaptation_mse": 6.6238,
+            "teacher_icl_mse": 3.1761,
+            "post_adaptation_mse": 4.0877,
+            "teacher_gap_recovery_pct": 73.56,
+            "unrelated_interference_mse": 0.9931,
+            "weight_fro_norm": 0.8193,
+            "weight_effective_rank": 2.11,
+            "solve_time_ms": 0.0225
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.2289,
+            "teacher_icl_mse": 3.1292,
+            "post_adaptation_mse": 3.8373,
+            "teacher_gap_recovery_pct": 77.16,
+            "unrelated_interference_mse": 0.9684,
+            "weight_fro_norm": 0.8233,
+            "weight_effective_rank": 2.13,
+            "solve_time_ms": 0.0317
+          }
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.4471,
+            "teacher_icl_mse": 2.7951,
+            "post_adaptation_mse": 4.8391,
+            "teacher_gap_recovery_pct": 44.03,
+            "unrelated_interference_mse": 0.1186,
+            "weight_fro_norm": 2.2153,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.104
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.6268,
+            "teacher_icl_mse": 2.8772,
+            "post_adaptation_mse": 3.297,
+            "teacher_gap_recovery_pct": 88.8,
+            "unrelated_interference_mse": 0.2925,
+            "weight_fro_norm": 3.3155,
+            "weight_effective_rank": 2.24,
+            "solve_time_ms": 0.108
+          },
+          "N_5": {
+            "pre_adaptation_mse": 6.2821,
+            "teacher_icl_mse": 2.5381,
+            "post_adaptation_mse": 2.5959,
+            "teacher_gap_recovery_pct": 98.46,
+            "unrelated_interference_mse": 0.3276,
+            "weight_fro_norm": 3.5318,
+            "weight_effective_rank": 3.15,
+            "solve_time_ms": 0.1114
+          },
+          "N_15": {
+            "pre_adaptation_mse": 6.8881,
+            "teacher_icl_mse": 2.9444,
+            "post_adaptation_mse": 2.8123,
+            "teacher_gap_recovery_pct": 103.35,
+            "unrelated_interference_mse": 0.461,
+            "weight_fro_norm": 4.1996,
+            "weight_effective_rank": 4.66,
+            "solve_time_ms": 0.1179
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.3652,
+            "teacher_icl_mse": 2.8175,
+            "post_adaptation_mse": 2.6937,
+            "teacher_gap_recovery_pct": 103.49,
+            "unrelated_interference_mse": 0.4708,
+            "weight_fro_norm": 4.1674,
+            "weight_effective_rank": 5.51,
+            "solve_time_ms": 0.1241
+          }
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.4068,
+            "teacher_icl_mse": 3.0528,
+            "post_adaptation_mse": 5.9224,
+            "teacher_gap_recovery_pct": 14.44,
+            "unrelated_interference_mse": 0.4231,
+            "weight_fro_norm": 5.5749,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.1054
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.5975,
+            "teacher_icl_mse": 3.248,
+            "post_adaptation_mse": 4.9729,
+            "teacher_gap_recovery_pct": 48.5,
+            "unrelated_interference_mse": 0.8428,
+            "weight_fro_norm": 10.0091,
+            "weight_effective_rank": 2.3,
+            "solve_time_ms": 0.0987
+          },
+          "N_5": {
+            "pre_adaptation_mse": 5.8764,
+            "teacher_icl_mse": 2.9107,
+            "post_adaptation_mse": 3.6443,
+            "teacher_gap_recovery_pct": 75.26,
+            "unrelated_interference_mse": 0.9373,
+            "weight_fro_norm": 11.4879,
+            "weight_effective_rank": 3.31,
+            "solve_time_ms": 0.1071
+          },
+          "N_15": {
+            "pre_adaptation_mse": 6.6238,
+            "teacher_icl_mse": 3.1761,
+            "post_adaptation_mse": 3.4872,
+            "teacher_gap_recovery_pct": 90.98,
+            "unrelated_interference_mse": 1.2676,
+            "weight_fro_norm": 12.7317,
+            "weight_effective_rank": 6.05,
+            "solve_time_ms": 0.1282
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.2289,
+            "teacher_icl_mse": 3.1292,
+            "post_adaptation_mse": 3.2228,
+            "teacher_gap_recovery_pct": 96.98,
+            "unrelated_interference_mse": 1.2967,
+            "weight_fro_norm": 11.3774,
+            "weight_effective_rank": 7.9,
+            "solve_time_ms": 0.1331
+          }
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.4471,
+            "teacher_icl_mse": 2.7951,
+            "post_adaptation_mse": 7.3733,
+            "teacher_gap_recovery_pct": -25.36,
+            "unrelated_interference_mse": 1.7458,
+            "weight_fro_norm": 1.0557,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.0185
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.6268,
+            "teacher_icl_mse": 2.8772,
+            "post_adaptation_mse": 6.1331,
+            "teacher_gap_recovery_pct": 13.17,
+            "unrelated_interference_mse": 0.5472,
+            "weight_fro_norm": 0.6676,
+            "weight_effective_rank": 1.65,
+            "solve_time_ms": 0.019
+          },
+          "N_5": {
+            "pre_adaptation_mse": 6.2821,
+            "teacher_icl_mse": 2.5381,
+            "post_adaptation_mse": 5.4266,
+            "teacher_gap_recovery_pct": 22.85,
+            "unrelated_interference_mse": 0.2899,
+            "weight_fro_norm": 0.6107,
+            "weight_effective_rank": 1.96,
+            "solve_time_ms": 0.019
+          },
+          "N_15": {
+            "pre_adaptation_mse": 6.8881,
+            "teacher_icl_mse": 2.9444,
+            "post_adaptation_mse": 6.2727,
+            "teacher_gap_recovery_pct": 15.6,
+            "unrelated_interference_mse": 0.2328,
+            "weight_fro_norm": 0.5319,
+            "weight_effective_rank": 2.14,
+            "solve_time_ms": 0.0222
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.3652,
+            "teacher_icl_mse": 2.8175,
+            "post_adaptation_mse": 5.5673,
+            "teacher_gap_recovery_pct": 22.49,
+            "unrelated_interference_mse": 0.1778,
+            "weight_fro_norm": 0.5435,
+            "weight_effective_rank": 2.22,
+            "solve_time_ms": 0.0264
+          }
+        }
+      },
+      "section_4b_representation_geometry": {
+        "conventional_icl_transformer": {
+          "seen_domains": {
+            "global_effective_rank": 3.0,
+            "top1_common_mode_energy_pct": 98.62,
+            "global_gram_condition_number": 1184.52,
+            "within_domain_top4_sv_ratio_isotropy": 7.89,
+            "within_domain_abs_cosine": 0.9869,
+            "between_domain_abs_cosine": 0.9858,
+            "compatible_shift_input_cosine": 0.9953,
+            "conflicting_shift_input_cosine": 0.984,
+            "compatibility_contrast_ratio": 1.012
+          },
+          "heldout_domains": {
+            "global_effective_rank": 2.86,
+            "top1_common_mode_energy_pct": 98.31,
+            "global_gram_condition_number": 708.83,
+            "within_domain_top4_sv_ratio_isotropy": 9.01,
+            "within_domain_abs_cosine": 0.9836,
+            "between_domain_abs_cosine": 0.9823,
+            "compatible_shift_input_cosine": 0.9947,
+            "conflicting_shift_input_cosine": 0.9789,
+            "compatibility_contrast_ratio": 1.016
+          }
+        },
+        "meta_outer_product_transformer": {
+          "seen_domains": {
+            "global_effective_rank": 8.75,
+            "top1_common_mode_energy_pct": 64.01,
+            "global_gram_condition_number": 769.09,
+            "within_domain_top4_sv_ratio_isotropy": 19.26,
+            "within_domain_abs_cosine": 0.6522,
+            "between_domain_abs_cosine": 0.6484,
+            "compatible_shift_input_cosine": 0.7981,
+            "conflicting_shift_input_cosine": 0.6596,
+            "compatibility_contrast_ratio": 1.21
+          },
+          "heldout_domains": {
+            "global_effective_rank": 7.84,
+            "top1_common_mode_energy_pct": 67.34,
+            "global_gram_condition_number": 485.89,
+            "within_domain_top4_sv_ratio_isotropy": 18.5,
+            "within_domain_abs_cosine": 0.6698,
+            "between_domain_abs_cosine": 0.66,
+            "compatible_shift_input_cosine": 0.8411,
+            "conflicting_shift_input_cosine": 0.5641,
+            "compatibility_contrast_ratio": 1.491
+          }
+        },
+        "meta_ridge_regression_transformer": {
+          "seen_domains": {
+            "global_effective_rank": 10.97,
+            "top1_common_mode_energy_pct": 81.13,
+            "global_gram_condition_number": 974.52,
+            "within_domain_top4_sv_ratio_isotropy": 9.37,
+            "within_domain_abs_cosine": 0.8299,
+            "between_domain_abs_cosine": 0.7897,
+            "compatible_shift_input_cosine": 0.8875,
+            "conflicting_shift_input_cosine": 0.8051,
+            "compatibility_contrast_ratio": 1.102
+          },
+          "heldout_domains": {
+            "global_effective_rank": 7.22,
+            "top1_common_mode_energy_pct": 79.51,
+            "global_gram_condition_number": 573.5,
+            "within_domain_top4_sv_ratio_isotropy": 10.14,
+            "within_domain_abs_cosine": 0.7941,
+            "between_domain_abs_cosine": 0.7754,
+            "compatible_shift_input_cosine": 0.9132,
+            "conflicting_shift_input_cosine": 0.734,
+            "compatibility_contrast_ratio": 1.244
+          }
+        }
+      },
+      "section_4d_sequential_5rule_continual": {
+        "A_conv_train__outer_solver": {
+          "diagonal_acquisition_recovery_pct": -0.95,
+          "final_macro_recovery_pct": -0.51,
+          "average_forgetting_pct": -0.55,
+          "stage_1_to_5_macro_recovery_curve": [
+            -2.59,
+            -0.64,
+            -0.99,
+            -0.52,
+            -0.51
+          ],
+          "final_per_task_recovery_pct": [
+            -1.4,
+            0.12,
+            -0.1,
+            0.19,
+            -1.38
+          ]
+        },
+        "B_conv_train__ridge_solver": {
+          "diagonal_acquisition_recovery_pct": 36.65,
+          "final_macro_recovery_pct": 17.73,
+          "average_forgetting_pct": 23.64,
+          "stage_1_to_5_macro_recovery_curve": [
+            89.34,
+            69.44,
+            27.73,
+            30.7,
+            17.73
+          ],
+          "final_per_task_recovery_pct": [
+            31.56,
+            15.95,
+            1.44,
+            46.84,
+            -7.12
+          ]
+        },
+        "C_meta_outer_train__outer_solver": {
+          "diagonal_acquisition_recovery_pct": 39.25,
+          "final_macro_recovery_pct": 26.75,
+          "average_forgetting_pct": 15.62,
+          "stage_1_to_5_macro_recovery_curve": [
+            71.1,
+            57.2,
+            36.96,
+            34.21,
+            26.75
+          ],
+          "final_per_task_recovery_pct": [
+            42.29,
+            29.13,
+            12.28,
+            37.82,
+            12.24
+          ]
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "diagonal_acquisition_recovery_pct": 97.61,
+          "final_macro_recovery_pct": 83.86,
+          "average_forgetting_pct": 17.19,
+          "stage_1_to_5_macro_recovery_curve": [
+            103.2,
+            104.66,
+            92.1,
+            87.93,
+            83.86
+          ],
+          "final_per_task_recovery_pct": [
+            84.2,
+            82.13,
+            59.88,
+            91.49,
+            101.58
+          ]
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "diagonal_acquisition_recovery_pct": 67.88,
+          "final_macro_recovery_pct": 56.16,
+          "average_forgetting_pct": 14.65,
+          "stage_1_to_5_macro_recovery_curve": [
+            97.66,
+            94.0,
+            49.93,
+            57.05,
+            56.16
+          ],
+          "final_per_task_recovery_pct": [
+            76.17,
+            46.4,
+            9.0,
+            75.12,
+            74.12
+          ]
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "diagonal_acquisition_recovery_pct": 8.61,
+          "final_macro_recovery_pct": 5.57,
+          "average_forgetting_pct": 3.79,
+          "stage_1_to_5_macro_recovery_curve": [
+            17.59,
+            7.39,
+            4.44,
+            3.98,
+            5.57
+          ],
+          "final_per_task_recovery_pct": [
+            4.21,
+            2.45,
+            4.46,
+            3.97,
+            12.78
+          ]
+        }
+      }
+    },
+    {
+      "tuned_hyperparams": {
+        "eta_conv_outer": 0.1,
+        "lam_conv_ridge": 0.01,
+        "eta_meta_outer": 1.0,
+        "lam_meta_outer_cross": 0.01,
+        "eta_meta_ridge_cross": 1.0,
+        "lam_meta_ridge": 0.1
+      },
+      "section_4a_novel_rules_seen_domains": {
+        "A_conv_train__outer_solver": {
+          "pre_adaptation_mse": 5.8821,
+          "teacher_icl_mse": 2.9246,
+          "post_adaptation_mse": 5.883,
+          "teacher_gap_recovery_pct": -0.03,
+          "unrelated_interference_mse": 0.0027,
+          "weight_fro_norm": 0.0405,
+          "weight_effective_rank": 1.63,
+          "solve_time_ms": 0.0234
+        },
+        "B_conv_train__ridge_solver": {
+          "pre_adaptation_mse": 5.8821,
+          "teacher_icl_mse": 2.9246,
+          "post_adaptation_mse": 3.4016,
+          "teacher_gap_recovery_pct": 83.87,
+          "unrelated_interference_mse": 1.0579,
+          "weight_fro_norm": 13.6803,
+          "weight_effective_rank": 3.35,
+          "solve_time_ms": 0.1182
+        },
+        "C_meta_outer_train__outer_solver": {
+          "pre_adaptation_mse": 6.1064,
+          "teacher_icl_mse": 3.1684,
+          "post_adaptation_mse": 3.7842,
+          "teacher_gap_recovery_pct": 79.04,
+          "unrelated_interference_mse": 0.9304,
+          "weight_fro_norm": 0.7822,
+          "weight_effective_rank": 1.93,
+          "solve_time_ms": 0.0241
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "pre_adaptation_mse": 6.4221,
+          "teacher_icl_mse": 2.8801,
+          "post_adaptation_mse": 2.8172,
+          "teacher_gap_recovery_pct": 101.78,
+          "unrelated_interference_mse": 0.2434,
+          "weight_fro_norm": 3.5209,
+          "weight_effective_rank": 4.01,
+          "solve_time_ms": 0.1229
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "pre_adaptation_mse": 6.1064,
+          "teacher_icl_mse": 3.1684,
+          "post_adaptation_mse": 3.6518,
+          "teacher_gap_recovery_pct": 83.54,
+          "unrelated_interference_mse": 0.8141,
+          "weight_fro_norm": 11.1283,
+          "weight_effective_rank": 4.54,
+          "solve_time_ms": 0.1096
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "pre_adaptation_mse": 6.4221,
+          "teacher_icl_mse": 2.8801,
+          "post_adaptation_mse": 5.6784,
+          "teacher_gap_recovery_pct": 21.0,
+          "unrelated_interference_mse": 0.2051,
+          "weight_fro_norm": 0.5278,
+          "weight_effective_rank": 2.11,
+          "solve_time_ms": 0.0247
+        }
+      },
+      "section_4a_novel_rules_heldout_families": {
+        "A_conv_train__outer_solver": {
+          "pre_adaptation_mse": 5.7415,
+          "teacher_icl_mse": 2.894,
+          "post_adaptation_mse": 5.743,
+          "teacher_gap_recovery_pct": -0.06,
+          "unrelated_interference_mse": 0.0029,
+          "weight_fro_norm": 0.0411,
+          "weight_effective_rank": 1.63,
+          "solve_time_ms": 0.0212
+        },
+        "B_conv_train__ridge_solver": {
+          "pre_adaptation_mse": 5.7415,
+          "teacher_icl_mse": 2.894,
+          "post_adaptation_mse": 3.3783,
+          "teacher_gap_recovery_pct": 82.99,
+          "unrelated_interference_mse": 0.7596,
+          "weight_fro_norm": 13.4324,
+          "weight_effective_rank": 3.47,
+          "solve_time_ms": 0.1211
+        },
+        "C_meta_outer_train__outer_solver": {
+          "pre_adaptation_mse": 5.8053,
+          "teacher_icl_mse": 3.0403,
+          "post_adaptation_mse": 3.6541,
+          "teacher_gap_recovery_pct": 77.8,
+          "unrelated_interference_mse": 0.9404,
+          "weight_fro_norm": 0.7845,
+          "weight_effective_rank": 1.91,
+          "solve_time_ms": 0.0207
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "pre_adaptation_mse": 6.1657,
+          "teacher_icl_mse": 2.8806,
+          "post_adaptation_mse": 2.996,
+          "teacher_gap_recovery_pct": 96.49,
+          "unrelated_interference_mse": 0.3775,
+          "weight_fro_norm": 4.1289,
+          "weight_effective_rank": 3.85,
+          "solve_time_ms": 0.1353
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "pre_adaptation_mse": 5.8053,
+          "teacher_icl_mse": 3.0403,
+          "post_adaptation_mse": 3.3588,
+          "teacher_gap_recovery_pct": 88.48,
+          "unrelated_interference_mse": 0.4264,
+          "weight_fro_norm": 10.2977,
+          "weight_effective_rank": 4.71,
+          "solve_time_ms": 0.1345
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "pre_adaptation_mse": 6.1657,
+          "teacher_icl_mse": 2.8806,
+          "post_adaptation_mse": 5.615,
+          "teacher_gap_recovery_pct": 16.76,
+          "unrelated_interference_mse": 0.2881,
+          "weight_fro_norm": 0.5172,
+          "weight_effective_rank": 2.07,
+          "solve_time_ms": 0.0236
+        }
+      },
+      "section_4a_sample_efficiency": {
+        "A_conv_train__outer_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.8687,
+            "teacher_icl_mse": 3.6717,
+            "post_adaptation_mse": 6.8468,
+            "teacher_gap_recovery_pct": 0.69,
+            "unrelated_interference_mse": 0.0338,
+            "weight_fro_norm": 0.0929,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.0187
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.9337,
+            "teacher_icl_mse": 3.4908,
+            "post_adaptation_mse": 6.9374,
+            "teacher_gap_recovery_pct": -0.11,
+            "unrelated_interference_mse": 0.0074,
+            "weight_fro_norm": 0.0498,
+            "weight_effective_rank": 1.36,
+            "solve_time_ms": 0.0184
+          },
+          "N_5": {
+            "pre_adaptation_mse": 5.6457,
+            "teacher_icl_mse": 2.9464,
+            "post_adaptation_mse": 5.6371,
+            "teacher_gap_recovery_pct": 0.32,
+            "unrelated_interference_mse": 0.0044,
+            "weight_fro_norm": 0.0447,
+            "weight_effective_rank": 1.54,
+            "solve_time_ms": 0.0197
+          },
+          "N_15": {
+            "pre_adaptation_mse": 7.2805,
+            "teacher_icl_mse": 3.6555,
+            "post_adaptation_mse": 7.2634,
+            "teacher_gap_recovery_pct": 0.47,
+            "unrelated_interference_mse": 0.0022,
+            "weight_fro_norm": 0.0389,
+            "weight_effective_rank": 1.66,
+            "solve_time_ms": 0.0214
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.4819,
+            "teacher_icl_mse": 2.8813,
+            "post_adaptation_mse": 6.4748,
+            "teacher_gap_recovery_pct": 0.2,
+            "unrelated_interference_mse": 0.0023,
+            "weight_fro_norm": 0.0394,
+            "weight_effective_rank": 1.75,
+            "solve_time_ms": 0.0229
+          }
+        },
+        "B_conv_train__ridge_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 6.8687,
+            "teacher_icl_mse": 3.6717,
+            "post_adaptation_mse": 6.0385,
+            "teacher_gap_recovery_pct": 25.97,
+            "unrelated_interference_mse": 0.4176,
+            "weight_fro_norm": 7.3846,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.1059
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.9337,
+            "teacher_icl_mse": 3.4908,
+            "post_adaptation_mse": 5.3746,
+            "teacher_gap_recovery_pct": 45.28,
+            "unrelated_interference_mse": 0.7452,
+            "weight_fro_norm": 11.209,
+            "weight_effective_rank": 2.07,
+            "solve_time_ms": 0.098
+          },
+          "N_5": {
+            "pre_adaptation_mse": 5.6457,
+            "teacher_icl_mse": 2.9464,
+            "post_adaptation_mse": 4.0004,
+            "teacher_gap_recovery_pct": 60.95,
+            "unrelated_interference_mse": 0.8031,
+            "weight_fro_norm": 12.3287,
+            "weight_effective_rank": 2.75,
+            "solve_time_ms": 0.1112
+          },
+          "N_15": {
+            "pre_adaptation_mse": 7.2805,
+            "teacher_icl_mse": 3.6555,
+            "post_adaptation_mse": 3.8106,
+            "teacher_gap_recovery_pct": 95.72,
+            "unrelated_interference_mse": 1.4418,
+            "weight_fro_norm": 13.2358,
+            "weight_effective_rank": 4.08,
+            "solve_time_ms": 0.1252
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.4819,
+            "teacher_icl_mse": 2.8813,
+            "post_adaptation_mse": 2.9506,
+            "teacher_gap_recovery_pct": 98.08,
+            "unrelated_interference_mse": 1.9124,
+            "weight_fro_norm": 13.3182,
+            "weight_effective_rank": 4.47,
+            "solve_time_ms": 0.1431
+          }
+        },
+        "C_meta_outer_train__outer_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 7.0219,
+            "teacher_icl_mse": 3.9063,
+            "post_adaptation_mse": 4.9211,
+            "teacher_gap_recovery_pct": 67.43,
+            "unrelated_interference_mse": 1.378,
+            "weight_fro_norm": 0.9749,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.0198
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.941,
+            "teacher_icl_mse": 3.805,
+            "post_adaptation_mse": 4.7682,
+            "teacher_gap_recovery_pct": 69.29,
+            "unrelated_interference_mse": 1.0445,
+            "weight_fro_norm": 0.8392,
+            "weight_effective_rank": 1.61,
+            "solve_time_ms": 0.0195
+          },
+          "N_5": {
+            "pre_adaptation_mse": 5.7474,
+            "teacher_icl_mse": 3.2073,
+            "post_adaptation_mse": 3.8328,
+            "teacher_gap_recovery_pct": 75.37,
+            "unrelated_interference_mse": 0.8708,
+            "weight_fro_norm": 0.7538,
+            "weight_effective_rank": 1.84,
+            "solve_time_ms": 0.0197
+          },
+          "N_15": {
+            "pre_adaptation_mse": 7.3132,
+            "teacher_icl_mse": 3.8627,
+            "post_adaptation_mse": 4.7941,
+            "teacher_gap_recovery_pct": 73.01,
+            "unrelated_interference_mse": 0.8775,
+            "weight_fro_norm": 0.7648,
+            "weight_effective_rank": 2.0,
+            "solve_time_ms": 0.0202
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.5344,
+            "teacher_icl_mse": 3.1905,
+            "post_adaptation_mse": 3.8606,
+            "teacher_gap_recovery_pct": 79.96,
+            "unrelated_interference_mse": 1.0388,
+            "weight_fro_norm": 0.8254,
+            "weight_effective_rank": 1.92,
+            "solve_time_ms": 0.0294
+          }
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 7.5301,
+            "teacher_icl_mse": 3.6007,
+            "post_adaptation_mse": 5.4462,
+            "teacher_gap_recovery_pct": 53.03,
+            "unrelated_interference_mse": 0.2083,
+            "weight_fro_norm": 1.8344,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.1115
+          },
+          "N_3": {
+            "pre_adaptation_mse": 7.2943,
+            "teacher_icl_mse": 3.4365,
+            "post_adaptation_mse": 3.8764,
+            "teacher_gap_recovery_pct": 88.6,
+            "unrelated_interference_mse": 0.2746,
+            "weight_fro_norm": 3.0561,
+            "weight_effective_rank": 2.19,
+            "solve_time_ms": 0.0987
+          },
+          "N_5": {
+            "pre_adaptation_mse": 6.0016,
+            "teacher_icl_mse": 2.9647,
+            "post_adaptation_mse": 2.9775,
+            "teacher_gap_recovery_pct": 99.58,
+            "unrelated_interference_mse": 0.3354,
+            "weight_fro_norm": 3.1986,
+            "weight_effective_rank": 3.07,
+            "solve_time_ms": 0.0998
+          },
+          "N_15": {
+            "pre_adaptation_mse": 7.6264,
+            "teacher_icl_mse": 3.514,
+            "post_adaptation_mse": 3.3877,
+            "teacher_gap_recovery_pct": 103.07,
+            "unrelated_interference_mse": 0.3422,
+            "weight_fro_norm": 3.5328,
+            "weight_effective_rank": 4.97,
+            "solve_time_ms": 0.116
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.7894,
+            "teacher_icl_mse": 2.8785,
+            "post_adaptation_mse": 2.7464,
+            "teacher_gap_recovery_pct": 103.38,
+            "unrelated_interference_mse": 0.4953,
+            "weight_fro_norm": 3.6128,
+            "weight_effective_rank": 5.72,
+            "solve_time_ms": 0.1304
+          }
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 7.0219,
+            "teacher_icl_mse": 3.9063,
+            "post_adaptation_mse": 6.2021,
+            "teacher_gap_recovery_pct": 26.31,
+            "unrelated_interference_mse": 0.3341,
+            "weight_fro_norm": 4.195,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.1016
+          },
+          "N_3": {
+            "pre_adaptation_mse": 6.941,
+            "teacher_icl_mse": 3.805,
+            "post_adaptation_mse": 5.4447,
+            "teacher_gap_recovery_pct": 47.71,
+            "unrelated_interference_mse": 0.8032,
+            "weight_fro_norm": 7.8832,
+            "weight_effective_rank": 2.2,
+            "solve_time_ms": 0.1114
+          },
+          "N_5": {
+            "pre_adaptation_mse": 5.7474,
+            "teacher_icl_mse": 3.2073,
+            "post_adaptation_mse": 4.2555,
+            "teacher_gap_recovery_pct": 58.73,
+            "unrelated_interference_mse": 0.8614,
+            "weight_fro_norm": 9.1736,
+            "weight_effective_rank": 3.12,
+            "solve_time_ms": 0.1235
+          },
+          "N_15": {
+            "pre_adaptation_mse": 7.3132,
+            "teacher_icl_mse": 3.8627,
+            "post_adaptation_mse": 4.1445,
+            "teacher_gap_recovery_pct": 91.83,
+            "unrelated_interference_mse": 1.0974,
+            "weight_fro_norm": 10.3613,
+            "weight_effective_rank": 6.04,
+            "solve_time_ms": 0.1269
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.5344,
+            "teacher_icl_mse": 3.1905,
+            "post_adaptation_mse": 3.3042,
+            "teacher_gap_recovery_pct": 96.6,
+            "unrelated_interference_mse": 1.2545,
+            "weight_fro_norm": 10.1837,
+            "weight_effective_rank": 7.11,
+            "solve_time_ms": 0.1345
+          }
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "N_1": {
+            "pre_adaptation_mse": 7.5301,
+            "teacher_icl_mse": 3.6007,
+            "post_adaptation_mse": 7.5712,
+            "teacher_gap_recovery_pct": -1.05,
+            "unrelated_interference_mse": 1.4584,
+            "weight_fro_norm": 0.9614,
+            "weight_effective_rank": 1.0,
+            "solve_time_ms": 0.0196
+          },
+          "N_3": {
+            "pre_adaptation_mse": 7.2943,
+            "teacher_icl_mse": 3.4365,
+            "post_adaptation_mse": 6.8031,
+            "teacher_gap_recovery_pct": 12.73,
+            "unrelated_interference_mse": 0.4451,
+            "weight_fro_norm": 0.6136,
+            "weight_effective_rank": 1.66,
+            "solve_time_ms": 0.0188
+          },
+          "N_5": {
+            "pre_adaptation_mse": 6.0016,
+            "teacher_icl_mse": 2.9647,
+            "post_adaptation_mse": 5.5238,
+            "teacher_gap_recovery_pct": 15.73,
+            "unrelated_interference_mse": 0.3721,
+            "weight_fro_norm": 0.5801,
+            "weight_effective_rank": 1.89,
+            "solve_time_ms": 0.02
+          },
+          "N_15": {
+            "pre_adaptation_mse": 7.6264,
+            "teacher_icl_mse": 3.514,
+            "post_adaptation_mse": 6.6539,
+            "teacher_gap_recovery_pct": 23.65,
+            "unrelated_interference_mse": 0.1873,
+            "weight_fro_norm": 0.5172,
+            "weight_effective_rank": 2.16,
+            "solve_time_ms": 0.0215
+          },
+          "N_30": {
+            "pre_adaptation_mse": 6.7894,
+            "teacher_icl_mse": 2.8785,
+            "post_adaptation_mse": 5.7243,
+            "teacher_gap_recovery_pct": 27.23,
+            "unrelated_interference_mse": 0.1703,
+            "weight_fro_norm": 0.5284,
+            "weight_effective_rank": 2.23,
+            "solve_time_ms": 0.0238
+          }
+        }
+      },
+      "section_4b_representation_geometry": {
+        "conventional_icl_transformer": {
+          "seen_domains": {
+            "global_effective_rank": 3.15,
+            "top1_common_mode_energy_pct": 98.53,
+            "global_gram_condition_number": 1183.42,
+            "within_domain_top4_sv_ratio_isotropy": 6.09,
+            "within_domain_abs_cosine": 0.9867,
+            "between_domain_abs_cosine": 0.9847,
+            "compatible_shift_input_cosine": 0.9921,
+            "conflicting_shift_input_cosine": 0.9847,
+            "compatibility_contrast_ratio": 1.008
+          },
+          "heldout_domains": {
+            "global_effective_rank": 3.01,
+            "top1_common_mode_energy_pct": 98.44,
+            "global_gram_condition_number": 709.79,
+            "within_domain_top4_sv_ratio_isotropy": 6.81,
+            "within_domain_abs_cosine": 0.9851,
+            "between_domain_abs_cosine": 0.9836,
+            "compatible_shift_input_cosine": 0.993,
+            "conflicting_shift_input_cosine": 0.9876,
+            "compatibility_contrast_ratio": 1.005
+          }
+        },
+        "meta_outer_product_transformer": {
+          "seen_domains": {
+            "global_effective_rank": 9.77,
+            "top1_common_mode_energy_pct": 66.25,
+            "global_gram_condition_number": 795.97,
+            "within_domain_top4_sv_ratio_isotropy": 14.01,
+            "within_domain_abs_cosine": 0.6781,
+            "between_domain_abs_cosine": 0.6547,
+            "compatible_shift_input_cosine": 0.8377,
+            "conflicting_shift_input_cosine": 0.6391,
+            "compatibility_contrast_ratio": 1.311
+          },
+          "heldout_domains": {
+            "global_effective_rank": 8.47,
+            "top1_common_mode_energy_pct": 70.02,
+            "global_gram_condition_number": 505.18,
+            "within_domain_top4_sv_ratio_isotropy": 14.71,
+            "within_domain_abs_cosine": 0.6994,
+            "between_domain_abs_cosine": 0.6829,
+            "compatible_shift_input_cosine": 0.8458,
+            "conflicting_shift_input_cosine": 0.6657,
+            "compatibility_contrast_ratio": 1.271
+          }
+        },
+        "meta_ridge_regression_transformer": {
+          "seen_domains": {
+            "global_effective_rank": 11.04,
+            "top1_common_mode_energy_pct": 77.52,
+            "global_gram_condition_number": 931.32,
+            "within_domain_top4_sv_ratio_isotropy": 9.93,
+            "within_domain_abs_cosine": 0.8115,
+            "between_domain_abs_cosine": 0.7452,
+            "compatible_shift_input_cosine": 0.8744,
+            "conflicting_shift_input_cosine": 0.7511,
+            "compatibility_contrast_ratio": 1.164
+          },
+          "heldout_domains": {
+            "global_effective_rank": 8.06,
+            "top1_common_mode_energy_pct": 85.63,
+            "global_gram_condition_number": 617.53,
+            "within_domain_top4_sv_ratio_isotropy": 7.75,
+            "within_domain_abs_cosine": 0.8627,
+            "between_domain_abs_cosine": 0.8415,
+            "compatible_shift_input_cosine": 0.9081,
+            "conflicting_shift_input_cosine": 0.8363,
+            "compatibility_contrast_ratio": 1.086
+          }
+        }
+      },
+      "section_4d_sequential_5rule_continual": {
+        "A_conv_train__outer_solver": {
+          "diagonal_acquisition_recovery_pct": -0.01,
+          "final_macro_recovery_pct": 0.1,
+          "average_forgetting_pct": -0.14,
+          "stage_1_to_5_macro_recovery_curve": [
+            -0.89,
+            -0.4,
+            -0.11,
+            0.01,
+            0.1
+          ],
+          "final_per_task_recovery_pct": [
+            0.23,
+            -0.33,
+            0.18,
+            0.09,
+            0.34
+          ]
+        },
+        "B_conv_train__ridge_solver": {
+          "diagonal_acquisition_recovery_pct": 54.51,
+          "final_macro_recovery_pct": 45.3,
+          "average_forgetting_pct": 11.51,
+          "stage_1_to_5_macro_recovery_curve": [
+            107.02,
+            24.14,
+            53.54,
+            45.61,
+            45.3
+          ],
+          "final_per_task_recovery_pct": [
+            42.33,
+            43.89,
+            48.28,
+            44.86,
+            47.14
+          ]
+        },
+        "C_meta_outer_train__outer_solver": {
+          "diagonal_acquisition_recovery_pct": 48.6,
+          "final_macro_recovery_pct": 34.0,
+          "average_forgetting_pct": 18.25,
+          "stage_1_to_5_macro_recovery_curve": [
+            66.13,
+            36.09,
+            41.17,
+            28.87,
+            34.0
+          ],
+          "final_per_task_recovery_pct": [
+            28.92,
+            33.05,
+            32.92,
+            18.69,
+            56.4
+          ]
+        },
+        "D_meta_ridge_train__ridge_solver": {
+          "diagonal_acquisition_recovery_pct": 98.43,
+          "final_macro_recovery_pct": 95.23,
+          "average_forgetting_pct": 4.0,
+          "stage_1_to_5_macro_recovery_curve": [
+            99.96,
+            98.8,
+            100.23,
+            94.22,
+            95.23
+          ],
+          "final_per_task_recovery_pct": [
+            102.05,
+            94.64,
+            86.7,
+            91.47,
+            101.29
+          ]
+        },
+        "Cross_C_meta_outer_train__ridge_solver": {
+          "diagonal_acquisition_recovery_pct": 67.36,
+          "final_macro_recovery_pct": 57.92,
+          "average_forgetting_pct": 11.79,
+          "stage_1_to_5_macro_recovery_curve": [
+            100.93,
+            69.2,
+            74.02,
+            68.35,
+            57.92
+          ],
+          "final_per_task_recovery_pct": [
+            74.02,
+            66.01,
+            66.16,
+            75.8,
+            7.63
+          ]
+        },
+        "Cross_D_meta_ridge_train__outer_solver": {
+          "diagonal_acquisition_recovery_pct": 14.37,
+          "final_macro_recovery_pct": 9.38,
+          "average_forgetting_pct": 6.24,
+          "stage_1_to_5_macro_recovery_curve": [
+            17.07,
+            10.64,
+            11.6,
+            9.25,
+            9.38
+          ],
+          "final_per_task_recovery_pct": [
+            5.13,
+            10.76,
+            11.34,
+            8.39,
+            11.26
+          ]
+        }
+      }
+    }
+  ]
+}

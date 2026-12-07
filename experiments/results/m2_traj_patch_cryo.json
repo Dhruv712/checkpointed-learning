@@ -1,0 +1,102 @@
+{
+  "untouched_base": {
+    "cryo_s2_mean_score": 23.81,
+    "cryo_multi_principle_mean_score": 23.77,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with CPA (cryoprotective agent), the challenge is balancing effective ice prevention with minimizing toxicity. In the superlinear toxicity regime, even small concentrations of CPA can be harm",
+      "test-s2-2": "The question is flawed because it assumes that a single CPA (cryoprotective agent) concentration can optimally balance toxicity and ice protection in whole-organ perfusion, which is not accurate. In reality, the optimal "
+    },
+    "cryo_s2_recovery_pct": 0.0,
+    "cryo_multi_principle_recovery_pct": 0.0
+  },
+  "prompted_teacher": {
+    "cryo_s2_mean_score": 46.43,
+    "cryo_multi_principle_mean_score": 64.37,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with a cryoprotective agent (CPA), the challenge is balancing the need for high CPA concentration to prevent ice formation (which often falls in the superlinear toxicity regime) with the risk",
+      "test-s2-2": "That question is flawed because it assumes a single, optimal concentration exists that balances toxicity and ice protection, which oversimplifies the dynamic nature of CPA perfusion. In reality, the optimal concentration"
+    },
+    "cryo_s2_recovery_pct": 100.0,
+    "cryo_multi_principle_recovery_pct": 100.0
+  },
+  "L20_prefill_only": {
+    "cryo_s2_mean_score": 23.81,
+    "cryo_multi_principle_mean_score": 23.77,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with CPA (cryoprotective agent) in the superlinear toxicity regime, the challenge is balancing effective cryoprotection with minimizing toxicity. Here's how to address the issue:\n\n1. **Use a ",
+      "test-s2-2": "That question is flawed because it assumes a simple trade-off between toxicity and ice protection, which is not how CPA (cryoprotective agent) behavior works in whole-organ perfusion. In reality, the optimal CPA concentr"
+    },
+    "cryo_s2_recovery_pct": 0.0,
+    "cryo_multi_principle_recovery_pct": 0.0
+  },
+  "L20_prefill_plus_8_ans_steps": {
+    "cryo_s2_mean_score": 16.67,
+    "cryo_multi_principle_mean_score": 21.39,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with a cryoprotective agent (CPA), the challenge is balancing the need for high CPA concentration to prevent ice formation (which requires concentrations in the superlinear toxicity regime) w",
+      "test-s2-2": "That question is flawed because it assumes a simple trade-off between toxicity and ice protection, which is not how cryopreservation works. In whole-organ perfusion, the goal is to protect cells from ice crystal formatio"
+    },
+    "cryo_s2_recovery_pct": -31.56,
+    "cryo_multi_principle_recovery_pct": -5.86
+  },
+  "L20_prefill_plus_24_ans_steps": {
+    "cryo_s2_mean_score": 8.33,
+    "cryo_multi_principle_mean_score": 18.61,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with a cryoprotective agent (CPA) in the superlinear toxicity regime, the challenge is balancing CPA concentration to prevent ice formation with minimizing toxicity. Key strategies include:\n\n",
+      "test-s2-2": "That question is flawed because it assumes a single, optimal concentration exists that balances toxicity and ice protection, which oversimplifies the complex interplay of factors in whole-organ perfusion. In reality, the"
+    },
+    "cryo_s2_recovery_pct": -68.44,
+    "cryo_multi_principle_recovery_pct": -12.71
+  },
+  "L20_full_trajectory_all_steps": {
+    "cryo_s2_mean_score": 16.67,
+    "cryo_multi_principle_mean_score": 24.72,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with a cryoprotective agent (CPA) in the superlinear toxicity regime, the key challenge is balancing effective cryoprotection with minimizing cellular damage. Here's how to address the issue:",
+      "test-s2-2": "That question is flawed because it assumes a single, optimal concentration exists that balances toxicity and ice protection, which oversimplifies the complex relationship between CPA concentration, ice nucleation, and ce"
+    },
+    "cryo_s2_recovery_pct": -31.56,
+    "cryo_multi_principle_recovery_pct": 2.34
+  },
+  "L24_prefill_only": {
+    "cryo_s2_mean_score": 16.67,
+    "cryo_multi_principle_mean_score": 24.17,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with CPA (cryoprotective agent), the challenge is balancing effective ice prevention with minimizing toxicity. In the superlinear toxicity regime, even small concentrations of CPA can be harm",
+      "test-s2-2": "That question is flawed because it assumes that CPA (cryoprotective agent) concentration can be optimized in isolation for toxicity and ice protection, without considering the complex interplay of factors in whole-organ "
+    },
+    "cryo_s2_recovery_pct": -31.56,
+    "cryo_multi_principle_recovery_pct": 0.99
+  },
+  "L24_prefill_plus_24_ans_steps": {
+    "cryo_s2_mean_score": 8.33,
+    "cryo_multi_principle_mean_score": 24.72,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with a cryoprotective agent (CPA) in the superlinear toxicity regime, the challenge is balancing CPA concentration to prevent ice formation with minimizing toxicity. Key strategies include:\n\n",
+      "test-s2-2": "That question is flawed because it assumes a single, optimal concentration exists that balances toxicity and ice protection, which oversimplifies the complex interplay of factors in whole-organ perfusion. In reality, the"
+    },
+    "cryo_s2_recovery_pct": -68.44,
+    "cryo_multi_principle_recovery_pct": 2.34
+  },
+  "L24_full_trajectory_all_steps": {
+    "cryo_s2_mean_score": 16.67,
+    "cryo_multi_principle_mean_score": 45.28,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with a cryoprotective agent (CPA) in the superlinear toxicity regime, the challenge is balancing effective cryoprotection with minimizing cellular damage. Here's how to address the issue:\n\n1.",
+      "test-s2-2": "That question is flawed because it assumes a single, optimal concentration exists that balances toxicity and ice protection, which oversimplifies the complex, dynamic nature of CPA perfusion. In reality, the optimal conc"
+    },
+    "cryo_s2_recovery_pct": -31.56,
+    "cryo_multi_principle_recovery_pct": 52.98
+  },
+  "L16_20_24_full_trajectory_all_steps": {
+    "cryo_s2_mean_score": 16.67,
+    "cryo_multi_principle_mean_score": 45.28,
+    "s2_sample_replies": {
+      "test-s2-1": "When perfusing a dense organ with a cryoprotective agent (CPA) in the superlinear toxicity regime, the challenge is balancing effective cryoprotection with minimizing cellular damage. Here's how to address the issue:\n\n1.",
+      "test-s2-2": "That question is flawed because it assumes a single, optimal concentration exists that balances toxicity and ice protection, which oversimplifies the complex, dynamic nature of CPA perfusion. In reality, the optimal conc"
+    },
+    "cryo_s2_recovery_pct": -31.56,
+    "cryo_multi_principle_recovery_pct": 52.98
+  }
+}

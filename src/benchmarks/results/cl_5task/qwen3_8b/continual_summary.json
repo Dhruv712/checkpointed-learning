@@ -1,0 +1,230 @@
+[
+  {
+    "benchmark": "cl_5task",
+    "method": "seq_sft_full",
+    "model": "Qwen/Qwen3-8B",
+    "train_per_task": 60,
+    "epochs_per_task": 5,
+    "acquisition_macro_D": 72.0,
+    "final_macro_score_P": 73.2,
+    "average_forgetting_F": -1.5,
+    "backward_transfer_BWT": 1.5,
+    "final_general_control_kl_div": 0.4303,
+    "final_macro_routing_acc": null,
+    "oracle_final_macro_score_P": null,
+    "oracle_routing_gap": null,
+    "diagonal_task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 62.0,
+      "yahoo": 52.0,
+      "agnews": 84.0,
+      "yelp": 64.0
+    },
+    "final_task_scores": {
+      "dbpedia": 92.0,
+      "amazon": 64.0,
+      "yahoo": 60.0,
+      "agnews": 86.0,
+      "yelp": 64.0
+    },
+    "forgetting_by_task": {
+      "dbpedia": 6.0,
+      "amazon": -2.0,
+      "yahoo": -8.0,
+      "agnews": -2.0
+    },
+    "oracle_task_scores": null
+  },
+  {
+    "benchmark": "cl_5task",
+    "method": "o_lora",
+    "model": "Qwen/Qwen3-8B",
+    "train_per_task": 60,
+    "epochs_per_task": 5,
+    "acquisition_macro_D": 75.6,
+    "final_macro_score_P": 76.0,
+    "average_forgetting_F": -0.5,
+    "backward_transfer_BWT": 0.5,
+    "final_general_control_kl_div": 0.3777,
+    "final_macro_routing_acc": null,
+    "oracle_final_macro_score_P": null,
+    "oracle_routing_gap": null,
+    "diagonal_task_scores": {
+      "dbpedia": 96.0,
+      "amazon": 64.0,
+      "yahoo": 60.0,
+      "agnews": 82.0,
+      "yelp": 76.0
+    },
+    "final_task_scores": {
+      "dbpedia": 96.0,
+      "amazon": 66.0,
+      "yahoo": 62.0,
+      "agnews": 80.0,
+      "yelp": 76.0
+    },
+    "forgetting_by_task": {
+      "dbpedia": 0.0,
+      "amazon": -2.0,
+      "yahoo": -2.0,
+      "agnews": 2.0
+    },
+    "oracle_task_scores": null
+  },
+  {
+    "benchmark": "cl_5task",
+    "method": "slora_pre",
+    "model": "Qwen/Qwen3-8B",
+    "train_per_task": 60,
+    "epochs_per_task": 5,
+    "acquisition_macro_D": 76.0,
+    "final_macro_score_P": 74.4,
+    "average_forgetting_F": 2.0,
+    "backward_transfer_BWT": -2.0,
+    "final_general_control_kl_div": 0.3841,
+    "final_macro_routing_acc": null,
+    "oracle_final_macro_score_P": null,
+    "oracle_routing_gap": null,
+    "diagonal_task_scores": {
+      "dbpedia": 96.0,
+      "amazon": 62.0,
+      "yahoo": 58.0,
+      "agnews": 88.0,
+      "yelp": 76.0
+    },
+    "final_task_scores": {
+      "dbpedia": 90.0,
+      "amazon": 58.0,
+      "yahoo": 62.0,
+      "agnews": 86.0,
+      "yelp": 76.0
+    },
+    "forgetting_by_task": {
+      "dbpedia": 6.0,
+      "amazon": 4.0,
+      "yahoo": -4.0,
+      "agnews": 2.0
+    },
+    "oracle_task_scores": null
+  },
+  {
+    "benchmark": "cl_5task",
+    "method": "seq_rep_align_nullspace",
+    "model": "Qwen/Qwen3-8B",
+    "train_per_task": 60,
+    "epochs_per_task": 5,
+    "acquisition_macro_D": 72.8,
+    "final_macro_score_P": 72.4,
+    "average_forgetting_F": 0.5,
+    "backward_transfer_BWT": -0.5,
+    "final_general_control_kl_div": 0.0615,
+    "final_macro_routing_acc": null,
+    "oracle_final_macro_score_P": null,
+    "oracle_routing_gap": null,
+    "diagonal_task_scores": {
+      "dbpedia": 88.0,
+      "amazon": 64.0,
+      "yahoo": 56.0,
+      "agnews": 82.0,
+      "yelp": 74.0
+    },
+    "final_task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 48.0,
+      "yahoo": 64.0,
+      "agnews": 78.0,
+      "yelp": 74.0
+    },
+    "forgetting_by_task": {
+      "dbpedia": -10.0,
+      "amazon": 16.0,
+      "yahoo": -8.0,
+      "agnews": 4.0
+    },
+    "oracle_task_scores": null
+  },
+  {
+    "benchmark": "cl_5task",
+    "method": "seq_rep_align_neurogenesis",
+    "model": "Qwen/Qwen3-8B",
+    "train_per_task": 60,
+    "epochs_per_task": 5,
+    "acquisition_macro_D": 74.4,
+    "final_macro_score_P": 74.4,
+    "average_forgetting_F": 0.0,
+    "backward_transfer_BWT": -0.0,
+    "final_general_control_kl_div": 0.0,
+    "final_macro_routing_acc": 100.0,
+    "oracle_final_macro_score_P": 74.4,
+    "oracle_routing_gap": 0.0,
+    "diagonal_task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 66.0,
+      "yahoo": 52.0,
+      "agnews": 84.0,
+      "yelp": 72.0
+    },
+    "final_task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 66.0,
+      "yahoo": 52.0,
+      "agnews": 84.0,
+      "yelp": 72.0
+    },
+    "forgetting_by_task": {
+      "dbpedia": 0.0,
+      "amazon": 0.0,
+      "yahoo": 0.0,
+      "agnews": 0.0
+    },
+    "oracle_task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 66.0,
+      "yahoo": 52.0,
+      "agnews": 84.0,
+      "yelp": 72.0
+    }
+  },
+  {
+    "benchmark": "cl_5task",
+    "method": "seq_rep_align_neurogenesis_calibrated",
+    "model": "Qwen/Qwen3-8B",
+    "train_per_task": 60,
+    "epochs_per_task": 5,
+    "acquisition_macro_D": 73.6,
+    "final_macro_score_P": 73.6,
+    "average_forgetting_F": 0.0,
+    "backward_transfer_BWT": -0.0,
+    "final_general_control_kl_div": 0.0,
+    "final_macro_routing_acc": 100.0,
+    "oracle_final_macro_score_P": 73.6,
+    "oracle_routing_gap": 0.0,
+    "diagonal_task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 68.0,
+      "yahoo": 60.0,
+      "agnews": 76.0,
+      "yelp": 66.0
+    },
+    "final_task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 68.0,
+      "yahoo": 60.0,
+      "agnews": 76.0,
+      "yelp": 66.0
+    },
+    "forgetting_by_task": {
+      "dbpedia": 0.0,
+      "amazon": 0.0,
+      "yahoo": 0.0,
+      "agnews": 0.0
+    },
+    "oracle_task_scores": {
+      "dbpedia": 98.0,
+      "amazon": 68.0,
+      "yahoo": 60.0,
+      "agnews": 76.0,
+      "yelp": 66.0
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "benchmark": "cl_5task",
+  "model": "Qwen/Qwen3-32B",
+  "base_zeroshot": {
+    "final_macro_score": 70.4,
+    "task_scores": {
+      "dbpedia": 86.0,
+      "amazon": 66.0,
+      "yahoo": 66.0,
+      "agnews": 62.0,
+      "yelp": 72.0
+    },
+    "general_control_kl_div": 0.0
+  },
+  "teacher_icl_upper_bound": {
+    "final_macro_score": 74.8,
+    "task_scores": {
+      "dbpedia": 94.0,
+      "amazon": 62.0,
+      "yahoo": 70.0,
+      "agnews": 80.0,
+      "yelp": 68.0
+    }
+  }
+}

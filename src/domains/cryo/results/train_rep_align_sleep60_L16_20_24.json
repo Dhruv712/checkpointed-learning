@@ -1,0 +1,100 @@
+{
+  "method": "rep_align",
+  "run_name": "rep_align_sleep60_L16_20_24",
+  "dataset_name": "train_sleep60",
+  "model": "Qwen/Qwen3-4B",
+  "target_layers": [
+    16,
+    20,
+    24
+  ],
+  "n_train": 60,
+  "adapter_dir": "/root/cryo/adapters/rep_align_sleep60_L16_20_24",
+  "history": [
+    {
+      "epoch": 1,
+      "step": 60,
+      "align_loss": 0.59207,
+      "readout_loss": 1.85161,
+      "replay_loss": 0.04877
+    },
+    {
+      "epoch": 2,
+      "step": 120,
+      "align_loss": 0.44926,
+      "readout_loss": 1.26348,
+      "replay_loss": 0.01974
+    },
+    {
+      "epoch": 3,
+      "step": 180,
+      "align_loss": 0.39256,
+      "readout_loss": 0.95303,
+      "replay_loss": 0.01661
+    },
+    {
+      "epoch": 4,
+      "step": 240,
+      "align_loss": 0.3768,
+      "readout_loss": 0.73297,
+      "replay_loss": 0.01502
+    },
+    {
+      "epoch": 5,
+      "step": 300,
+      "align_loss": 0.36911,
+      "readout_loss": 0.59675,
+      "replay_loss": 0.01382
+    },
+    {
+      "epoch": 6,
+      "step": 360,
+      "align_loss": 0.37302,
+      "readout_loss": 0.4917,
+      "replay_loss": 0.01289
+    },
+    {
+      "epoch": 7,
+      "step": 420,
+      "align_loss": 0.36061,
+      "readout_loss": 0.3975,
+      "replay_loss": 0.01235
+    },
+    {
+      "epoch": 8,
+      "step": 480,
+      "align_loss": 0.35308,
+      "readout_loss": 0.34047,
+      "replay_loss": 0.01124
+    },
+    {
+      "epoch": 9,
+      "step": 540,
+      "align_loss": 0.34217,
+      "readout_loss": 0.2938,
+      "replay_loss": 0.01138
+    },
+    {
+      "epoch": 10,
+      "step": 600,
+      "align_loss": 0.31431,
+      "readout_loss": 0.2518,
+      "replay_loss": 0.0109
+    },
+    {
+      "epoch": 11,
+      "step": 660,
+      "align_loss": 0.31119,
+      "readout_loss": 0.21563,
+      "replay_loss": 0.01088
+    },
+    {
+      "epoch": 12,
+      "step": 720,
+      "align_loss": 0.30028,
+      "readout_loss": 0.16401,
+      "replay_loss": 0.0094
+    }
+  ],
+  "summary_file": "/root/cryo/results/train_rep_align_sleep60_L16_20_24.json"
+}

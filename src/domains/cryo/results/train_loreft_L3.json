@@ -1,0 +1,113 @@
+{
+  "method": "loreft",
+  "run_name": "loreft_L3",
+  "model": "Qwen/Qwen3-4B",
+  "target_layers": [
+    3
+  ],
+  "n_train": 15,
+  "adapter_dir": "/root/cryo/adapters/loreft_L3",
+  "history": [
+    {
+      "epoch": 1,
+      "step": 15,
+      "loss": 1.88569
+    },
+    {
+      "epoch": 2,
+      "step": 30,
+      "loss": 1.43292
+    },
+    {
+      "epoch": 3,
+      "step": 45,
+      "loss": 1.35373
+    },
+    {
+      "epoch": 4,
+      "step": 60,
+      "loss": 1.30928
+    },
+    {
+      "epoch": 5,
+      "step": 75,
+      "loss": 1.28703
+    },
+    {
+      "epoch": 6,
+      "step": 90,
+      "loss": 1.26388
+    },
+    {
+      "epoch": 7,
+      "step": 105,
+      "loss": 1.24363
+    },
+    {
+      "epoch": 8,
+      "step": 120,
+      "loss": 1.2313
+    },
+    {
+      "epoch": 9,
+      "step": 135,
+      "loss": 1.21313
+    },
+    {
+      "epoch": 10,
+      "step": 150,
+      "loss": 1.19394
+    },
+    {
+      "epoch": 11,
+      "step": 165,
+      "loss": 1.179
+    },
+    {
+      "epoch": 12,
+      "step": 180,
+      "loss": 1.15782
+    },
+    {
+      "epoch": 13,
+      "step": 195,
+      "loss": 1.27029
+    },
+    {
+      "epoch": 14,
+      "step": 210,
+      "loss": 1.21817
+    },
+    {
+      "epoch": 15,
+      "step": 225,
+      "loss": 1.17443
+    },
+    {
+      "epoch": 16,
+      "step": 240,
+      "loss": 1.14325
+    },
+    {
+      "epoch": 17,
+      "step": 255,
+      "loss": 1.12083
+    },
+    {
+      "epoch": 18,
+      "step": 270,
+      "loss": 1.10288
+    },
+    {
+      "epoch": 19,
+      "step": 285,
+      "loss": 1.0801
+    },
+    {
+      "epoch": 20,
+      "step": 300,
+      "loss": 1.06556
+    }
+  ],
+  "summary_file": "/root/cryo/results/train_loreft_L3.json"
+}
